@@ -1,0 +1,44 @@
+/* Tokens and fonts taken from the site's own CSS (see docs/opendesign/brand-spec.md). */
+@font-face {
+  font-family: SemiSqueezed;
+  src: url("/_nuxt/SemiSqueezedMedium.DVwdXl-1.woff2") format("woff2"),
+    url("/_nuxt/SemiSqueezedMedium.jvqHsRH_.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: Graphik;
+  src: url("/_nuxt/Graphik-Regular-Web.C0YoM5Bw.woff2") format("woff2"),
+    url("/_nuxt/Graphik-Regular-Web.BEFUpiPJ.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: Mono;
+  src: url("/_nuxt/PPNeueMontrealMono-Book.D9DlBA0F.woff2") format("woff2"),
+    url("/_nuxt/PPNeueMontrealMono-Book.DxAIKoty.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --bgcolor: #1a1a1a;
+  --primarycolor: #bababa;
+  --black: #111;
+  --blue: #03049c;
+  --lightgrey: #555d60;
+  --border: 1px solid hsla(0, 0%, 100%, 0.7);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bgcolor);
+  color: var(--primarycolor);
+  font-family: Graphik, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
