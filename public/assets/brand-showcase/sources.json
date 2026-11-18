@@ -1,0 +1,57 @@
+{
+  "collection": "Simple Icons 13.21.0",
+  "collectionLicense": "CC0-1.0",
+  "licenseUrl": "https://github.com/simple-icons/simple-icons/blob/13.21.0/LICENSE.md",
+  "treatment": "Source SVG silhouettes, recolored through existing site foreground; custom local scanline panels.",
+  "use": "Mock brand selection. No client relationship is claimed.",
+  "assets": [
+    {
+      "name": "Apple",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/apple.svg",
+      "localPath": "assets/brand-showcase/apple.svg",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "Spotify",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/spotify.svg",
+      "localPath": "assets/brand-showcase/spotify.svg",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "Netflix",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/netflix.svg",
+      "localPath": "assets/brand-showcase/netflix.svg",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "Meta",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/meta.svg",
+      "localPath": "assets/brand-showcase/meta.svg",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "H&M",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/handm.svg",
+      "localPath": "assets/brand-showcase/handm.svg",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "Nike",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/nike.svg",
+      "localPath": "assets/brand-showcase/nike.svg",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "Adidas",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/adidas.svg",
+      "localPath": "assets/brand-showcase/adidas.svg",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "Dior",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/dior.svg",
+      "localPath": "assets/brand-showcase/dior.svg",
+      "viewBox": "0 0 24 24"
+    }
+  ]
+}

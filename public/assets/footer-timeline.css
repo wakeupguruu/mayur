@@ -1,0 +1,70 @@
+/* Homepage footer only. Glass colors blend; navigation text stays opaque. */
+.footer[data-mj-timeline] {
+ --ft-ink:#f4f6ff;
+ --ft-muted:#ced5ff;
+ --ft-rule:rgba(220,230,255,.32);
+ --ft-row:64px;
+ --ft-label:clamp(176px,16vw,240px);
+ --ft-space:8px;
+ --ft-radius:4px;
+ --ft-speed:200ms;
+ color:var(--ft-ink);
+}
+/* The expanding timeline needs normal flow; the original parallax offset clips it. */
+.footer[data-mj-timeline] .footer__wrapper {padding-bottom:64px;transform:none!important}
+.footer[data-mj-timeline] .layout__second {min-width:0}
+.ft-panel {--ft-spread:1;--ft-detail:1;width:100%;font-family:Mono,monospace;color:var(--ft-ink);border-top:1px solid var(--ft-rule)}
+.ft-heading,.ft-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;font-size:12px;line-height:1.5;letter-spacing:.04em;text-transform:uppercase}
+.ft-heading strong {font-weight:400;display:flex;align-items:center;gap:8px}
+.ft-heading strong::before {content:'';width:8px;height:8px;border:1px solid currentColor;transform:rotate(45deg)}
+.ft-count,.ft-hint {color:var(--ft-muted)}
+.ft-ruler {display:grid;grid-template-columns:calc(var(--ft-label)*var(--ft-spread)) minmax(0,1fr);padding:8px 0 16px;font-size:12px;line-height:1.5;color:var(--ft-muted)}
+.ft-ruler-label {opacity:var(--ft-detail);white-space:nowrap}
+.ft-ticks {display:flex;justify-content:space-between;gap:8px;min-width:0;border-bottom:1px solid var(--ft-rule);padding-bottom:8px;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 1px),rgba(220,230,255,.25) calc(5% - 1px) 5%) bottom / 100% 4px no-repeat}
+.ft-layers {display:grid;gap:calc(var(--ft-space)*var(--ft-spread));background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(220,230,255,.07) calc(10% - 1px) 10%)}
+.ft-layer {--ft-color:130,230,255;--ft-offset:0%;--ft-length:94%;display:grid;grid-template-rows:var(--ft-rows,1fr);min-width:0;min-height:6px}
+.ft-layer-body {display:grid;grid-template-columns:calc(var(--ft-label)*var(--ft-spread)) minmax(0,1fr);min-height:0;overflow:clip}
+.ft-layer:nth-child(2) {--ft-color:192,165,255;--ft-offset:8%;--ft-length:88%}
+.ft-layer:nth-child(3) {--ft-color:255,150,205;--ft-offset:3%;--ft-length:82%}
+.ft-layer:nth-child(4) {--ft-color:135,255,209;--ft-offset:16%;--ft-length:80%}
+.ft-layer:nth-child(5) {--ft-color:255,210,140;--ft-offset:11%;--ft-length:72%}
+.ft-layer:nth-child(6) {--ft-color:160,190,255;--ft-offset:22%;--ft-length:78%}
+.ft-link {display:flex;align-items:center;gap:8px;min-width:0;min-height:var(--ft-row);padding:8px 16px 8px 0;font-family:Graphik,sans-serif;font-size:16px;line-height:1.5;opacity:var(--ft-detail);visibility:hidden;transition:color var(--ft-speed) ease-out}
+.ft-panel[data-expanded] .ft-link {visibility:visible}
+.ft-link::before {content:attr(data-layer);flex:none;color:var(--ft-muted);font:12px/1.5 Mono,monospace}
+.ft-link>span:first-child {display:block;min-width:0;overflow-wrap:anywhere}
+.ft-link .arrow {font-size:16px;flex:none;margin:0 0 0 auto}
+.ft-link:hover {color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ft-link>span {opacity:1!important;translate:none!important;filter:none!important;clip-path:none!important}
+.ft-lane {position:relative;align-self:stretch;min-width:0;pointer-events:none}
+.ft-clip {display:block;position:relative;height:100%;min-height:4px;margin-left:calc(var(--ft-offset)*var(--ft-spread));width:calc(100% - (100% - var(--ft-length))*var(--ft-spread));border:1px solid rgba(var(--ft-color),.7);border-radius:var(--ft-radius);background:linear-gradient(112deg,rgba(var(--ft-color),.5),rgba(var(--ft-color),.12) 35%,rgba(255,255,255,.25) 48%,rgba(var(--ft-color),.12) 60%,rgba(var(--ft-color),.4));box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(var(--ft-color),.4),0 0 16px rgba(var(--ft-color),.08);backdrop-filter:blur(8px);mix-blend-mode:screen}
+.ft-clip::before {content:'';position:absolute;left:8px;top:8px;width:8px;height:8px;border:1px solid rgba(255,255,255,.8);transform:rotate(45deg);opacity:var(--ft-detail)}
+.ft-clip::after {content:'';position:absolute;right:8px;top:0;width:2px;height:100%;background:rgba(255,255,255,.5);opacity:var(--ft-detail)}
+.ft-layer:has(.ft-link:hover) .ft-clip,.ft-layer:has(.ft-link:focus-visible) .ft-clip {border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 0 20px rgba(var(--ft-color),.25)}
+.ft-controls {border-top:1px solid var(--ft-rule);margin-top:16px}
+.ft-toggle {display:flex;align-items:center;justify-content:center;gap:16px;min-height:44px;padding:8px 16px;border:1px solid var(--ft-rule);border-radius:var(--ft-radius);background:transparent;color:var(--ft-ink);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:border-color var(--ft-speed) ease-out,background var(--ft-speed) ease-out}
+.ft-toggle[hidden] {display:none}
+.ft-toggle:hover {background:rgba(230,240,255,.12);border-color:var(--ft-ink)}
+.ft-toggle::after {content:'+';font-size:20px;line-height:1}
+.ft-toggle[aria-expanded='true']::after {content:'\2212'}
+.ft-link:focus-visible,.ft-toggle:focus-visible {outline:2px solid #fff;outline-offset:4px}
+@media(max-width:1000px) {
+ .footer[data-mj-timeline] .layout.no__pt {display:flex;flex-direction:column;gap:32px}
+ .footer[data-mj-timeline] .layout.no__pt>.layout__third,.footer[data-mj-timeline] .layout.no__pt>.layout__second {width:100%;max-width:none}
+ .footer[data-mj-timeline] .address {margin-bottom:0}
+}
+@media(max-width:600px) {
+ .footer[data-mj-timeline] {--ft-label:clamp(168px,55vw,240px);--ft-row:72px;--ft-space:4px}
+ .footer[data-mj-timeline] .footer__wrapper {padding-bottom:48px}
+ .ft-heading,.ft-controls {gap:8px;font-size:11px}
+ .ft-link {font-size:16px;padding-right:8px}
+ .ft-link .arrow {display:none}
+ .ft-ticks>span:nth-child(even) {display:none}
+ .ft-clip::before {left:4px;top:8px;width:4px;height:4px}
+ .ft-controls {align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce) {
+ .ft-panel {--ft-spread:1!important;--ft-detail:1!important;--ft-rows:1fr!important}
+ .ft-link {visibility:visible;transition:none}
+ .ft-toggle {transition:none}
+}

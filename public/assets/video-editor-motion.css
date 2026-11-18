@@ -1,0 +1,30 @@
+/* Motion uses the established typography and palette without changing layout. */
+.ve-reveal,
+.px-readable .ve-reveal{
+ opacity:var(--ve-opacity,1)!important;
+ visibility:visible!important;
+ translate:var(--ve-x,0px) var(--ve-y,0px);
+}
+.ve-reveal[data-ve-motion="wipe"]{clip-path:inset(var(--ve-clip,0%) -2% -14% -2%)}
+.ve-reveal[data-ve-motion="focus"]{filter:blur(var(--ve-blur,0px))}
+.ve-reveal .ve-word{
+ display:inline-block;
+ white-space:nowrap;
+ text-indent:0;
+ opacity:var(--ve-word-opacity,1)!important;
+ translate:0 var(--ve-word-y,0px);
+ filter:blur(var(--ve-word-blur,0px));
+}
+.ve-money{display:inline-flex;align-items:baseline;white-space:nowrap}
+.ve-money-visual{display:inline-flex;align-items:baseline;white-space:pre}
+.ve-money-digit{display:inline-block;position:relative;overflow:hidden;height:1em;line-height:1;vertical-align:baseline}
+.ve-money-sizer{visibility:hidden;line-height:1}
+.ve-money-reel{position:absolute;top:0;left:0;width:100%;height:1em;transform:translateY(var(--ve-roll,-500%));text-align:center}
+.ve-money-reel>span{display:block;height:1em;line-height:1}
+.ve-money-ready{opacity:var(--ve-price-opacity,1);translate:0 var(--ve-price-y,0px)}
+@media(prefers-reduced-motion:reduce){
+ .ve-reveal,.px-readable .ve-reveal{opacity:1!important;translate:none!important;clip-path:none!important;filter:none!important}
+ .ve-reveal .ve-word{opacity:1!important;translate:none!important;filter:none!important}
+ .ve-money-ready{opacity:1!important;translate:none!important}
+ .ve-money-reel{transform:translateY(-500%)!important}
+}

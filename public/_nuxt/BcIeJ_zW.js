@@ -1,0 +1,1 @@
+import{_ as o}from"./DlAUqK2U.js";import{i as r,o as t,Y as c}from"#entry";const s={};function n(e,l){return t(),r("blockquote",null,[c(e.$slots,"default")])}const _=o(s,[["render",n]]);export{_ as default};

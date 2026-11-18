@@ -1,0 +1,35 @@
+/* Local prototype additions; source typography, palette and effects remain bound. */
+:focus-visible{outline:2px solid currentColor!important;outline-offset:5px!important}
+.local-enquiry{width:min(760px,90vw);margin:0 auto;padding:8vw 0}
+.local-enquiry h1{padding:20px 0 28px;font-size:clamp(44px,6vw,86px)}
+.local-enquiry>p{margin-bottom:30px}
+.local-enquiry label{display:block;font-family:Mono,monospace;font-size:16px;margin-top:24px}
+.local-enquiry input,.local-enquiry select,.local-enquiry textarea{display:block;width:100%;min-height:48px;margin-top:10px;background:var(--black);color:var(--primarycolor);border:1px solid currentColor;border-radius:0;padding:12px;font:18px Graphik,sans-serif}
+.local-enquiry textarea{resize:vertical;min-height:130px}
+.local-enquiry button{border:0;border-bottom:1px solid currentColor;width:100%;min-height:52px;margin-top:28px;background:var(--primarycolor);color:var(--black);font:18px Graphik,sans-serif;padding:16px;cursor:pointer}
+.local-enquiry button:hover{background:oklch(96% 0 0);color:var(--black)}
+.local-status{font:16px/1.5 Graphik,sans-serif;margin-top:20px}
+.typeform .static__embed{min-height:100vh;height:auto;padding-top:12vh}
+.local-enquiry .monospace{font-size:12px;line-height:1.5}
+@media(max-width:600px){.local-enquiry{padding:10vh 0}.local-enquiry h1{font-size:48px}}
+/* Embedded previews may capture before the original scroll lifecycle reveals copy. */
+.px-readable [data-splitting],.px-readable .splitting,.px-readable .splitting .line,.px-readable .splitting .line__inner,.px-readable .splitting .char,.px-readable .splitting .word,.px-readable .layout,.px-readable .marqueeText{visibility:visible!important;opacity:1!important}
+.px-readable .splitting .line__inner,.px-readable .splitting .char,.px-readable .splitting .word{transform:none!important}
+.px-readable .homeHeroIntro>.marqueeText{position:absolute;top:10vh}
+.px-readable .marqueeText{--marquee-line-scale:1}
+.px-readable .mini-video__button video{opacity:1!important}
+.px-hero-wordmark{display:block!important;width:100%!important;height:auto!important;max-height:32vh;object-fit:contain!important}
+/* Either renderer can mount after the flat fallback was inserted. */
+.logo3d__canvas:has(canvas)>.px-hero-wordmark{display:none!important}
+/* Home intro: light foreground maintains contrast on the requested slate field. */
+.home .section__lightgrey{--color:var(--primarycolor)}
+.home .section__lightgrey .marqueeText:after,.home .section__lightgrey .marqueeText:before{border-color:currentColor}
+.home .section__lightgrey .button:hover{color:var(--black);background-color:var(--primarycolor)}
+.home .section__lightgrey .button:focus-visible{outline-color:var(--primarycolor)}
+.home .logo3d__canvas canvas{display:block;width:100%;height:100%}
+/* Uppercase wordmark retains the previous responsive logo dimensions. */
+header .logo svg.mj-wordmark{width:clamp(154px,16vw,240px);height:auto;overflow:visible}
+.mj-wordmark path,.mj-marquee-wordmark path{fill:currentColor}
+.mj-marquee-name{display:inline-flex;align-items:center}
+.mj-marquee-wordmark{display:block;width:64vw;height:auto;flex:none;overflow:visible}
+@media(max-width:600px){header .logo svg.mj-wordmark{width:160px}.mj-marquee-wordmark{width:96vw}}

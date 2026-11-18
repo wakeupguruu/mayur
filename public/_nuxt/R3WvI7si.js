@@ -1,0 +1,1 @@
+import{p as t,i as e,o,b as r}from"#entry";import{_ as n}from"./DlAUqK2U.js";const a=t("img/pxpush.svg"),c={},i={class:"smallprint"};function l(m,s){return o(),e("div",i,[...s[0]||(s[0]=[r("img",{src:a,alt:"PX PUSH"},null,-1)])])}const f=n(c,[["render",l]]);export{f as default};
