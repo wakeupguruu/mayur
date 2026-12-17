@@ -179,7 +179,7 @@
     let lastKey = '';
     function layout() {
       const short = innerWidth > 600 && innerHeight < 800;
-      const key = crowd.clientWidth + (short ? 's' : '');
+      const key = crowd.clientWidth + (short ? 's' : '') + (innerWidth > 600 && innerHeight < 500 ? innerHeight : '');
       if (key === lastKey) return;
       lastKey = key;
       width = crowd.clientWidth;
@@ -187,7 +187,10 @@
       stopWave();
       const phone = width <= 600;
       const tablet = width <= 1000;
-      const columns = phone ? 8 : tablet ? 15 : short ? 23 : 19;
+      // A phone turned sideways: enough people across that nobody is taller than 17% of the screen.
+      const low = !phone && innerHeight < 500;
+      const usual = phone ? 8 : tablet ? 15 : short ? 23 : 19;
+      const columns = low ? Math.max(usual, Math.ceil(width * 1.95 / (innerHeight * 0.17))) : usual;
       const rows = phone ? 4 : short ? 3 : 4;
       const artistRows = phone ? 4 : tablet ? 3 : 2;
       const step = width / columns;
