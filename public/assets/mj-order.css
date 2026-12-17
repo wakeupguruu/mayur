@@ -110,3 +110,27 @@
   margin-top: calc(var(--mj-join) - 28px);
 }
 
+/* ---------- Working together ---------- */
+/* Room between the lines, so the tails of g and y stay clear of the letters below. */
+#__nuxt .benefits__title h4 {
+  line-height: 1.04;
+}
+
+/* Every title on one line: in the list they stack up with only that line showing. */
+#__nuxt .benefits__items--text p.lead {
+  white-space: nowrap;
+}
+
+/* Narrower column beside the photo. */
+@media (max-width: 1279px) {
+  #__nuxt .benefits__items--text p.lead {
+    font-size: 3.5vw;
+  }
+}
+
+@media (max-width: 600px) {
+  #__nuxt .benefits__items--text p.lead {
+    font-size: 6.4vw;
+  }
+}
+
