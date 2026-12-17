@@ -242,6 +242,10 @@
     }
     layout();
     new ResizeObserver(layout).observe(crowd);
+    // A change of height alone (a phone turning, or settling after it opens) counts too.
+    addEventListener('resize', layout);
+    addEventListener('load', layout);
+    setTimeout(layout, 1500);
     document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.mj-crowd button')) show(null); });
 
     let played = false;
