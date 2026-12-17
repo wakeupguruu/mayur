@@ -1,4 +1,4 @@
-/* Let's talk page: blue, like the menu. Markup comes from mj-start.js. */
+/* Let's talk page: blue, like the menu. Markup: app/(talk)/lets-talk. */
 #__nuxt .static__embed {
   width: 100%;
   height: auto;
@@ -27,20 +27,16 @@
 .mj-talk .marqueeText {
   position: relative;
   top: 0;
-  --marquee-line-scale: 1;
+  /* The lines are there from the first frame; !important stops the site script redrawing them. */
+  --marquee-line-scale: 1 !important;
   --mj-title-shift: -.28vw; /* same space above and below the letters */
 }
 
-.mj-talk .marqueeText::before,
-.mj-talk .marqueeText::after {
-  animation: mj-talk-line .8s cubic-bezier(.16, 1, .3, 1) both;
-}
 
 .mj-talk .marqueeText__track {
   animation: mj-talk-move var(--time, 8s) linear infinite;
 }
 
-@keyframes mj-talk-line { from { transform: scaleX(0); } }
 @keyframes mj-talk-move { to { transform: translateX(-12.5%); } } /* one of eight */
 
 /* ---------- Form: lines instead of boxes ---------- */
@@ -252,7 +248,7 @@
 }
 
 /* At the end of the form the screen stays still for a little more scrolling, then moves on to
-   the footer. mj-start.js sets where it stops. */
+   the footer. app/_site/TalkStage.tsx sets where it stops. */
 .mj-talk-hold::after {
   content: "";
   display: block;
@@ -262,3 +258,6 @@
 #__nuxt .mj-talk {
   position: sticky;
 }
+
+/* The page around the form. */
+body.typeform{background-color:var(--blue)}.static__embed{height:98vh;width:100vw}.static [data-tf-widget]{height:98vh!important}.static.typeform .mobilenav,.static.typeform .mobilenav__backdrop{z-index:100000}.static.typeform header{z-index:100001}@media (min-width:1000px){.static.typeform header .layout__second{width:calc(47vw + 360px)}.static.typeform header .layout__third{width:10vw}}
