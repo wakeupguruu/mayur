@@ -12,7 +12,7 @@
  const talk=!filePreview&&location.protocol!=='file:'?base+'lets-talk':'';
  if(talk&&route==='start'&&location.pathname.replace(/\/$/,'')===talk)document.addEventListener('readystatechange',()=>history.replaceState(history.state,'',initial),{once:true}); // just before the router starts
  const baseTag=document.createElement('base');baseTag.href=directory.href;document.head.appendChild(baseTag);
- const files={'':'index.html',about:'about.html',journal:'journal.html',start:'start.html',terms:'terms.html',privacy:'privacy.html'};
+ const files={'':'index.html',about:'about.html',start:'start.html',terms:'terms.html',privacy:'privacy.html'};
  if(filePreview){
   // Nuxt writes pretty URLs after startup; static previews only serve actual files.
   for(const method of ['pushState','replaceState']){
@@ -30,7 +30,7 @@
   }
  }
 
- const moved={'terms.html':'terms','privacy.html':'privacy','start.html':'lets-talk','about.html':'about'}; // now Next.js pages
+ const moved={'terms.html':'terms','privacy.html':'privacy','start.html':'lets-talk','about.html':'about','journal.html':'journal'}; // now Next.js pages
  const nativeFetch=window.fetch.bind(window);
  window.fetch=function(input,options){
   const address=typeof input==='string'?input:input instanceof URL?input.href:input.url;

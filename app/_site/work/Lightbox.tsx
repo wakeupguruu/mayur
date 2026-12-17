@@ -6,12 +6,6 @@ import { films } from "./films";
 import { Player, type PlayerHandle } from "./Player";
 import { Receipt } from "./Receipt";
 
-declare global {
-  interface Window {
-    MJBack?: { open: (close: () => void) => () => void };
-  }
-}
-
 export type Opened = { index: number; tile: HTMLElement; from: DOMRect; still: HTMLCanvasElement | null };
 
 /** Moves el from one screen box to another; null means its own place. */

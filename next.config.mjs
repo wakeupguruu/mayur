@@ -6,7 +6,6 @@
  */
 export const SITE_PAGES = {
   "/": "/index.html",
-  "/journal": "/journal.html",
 };
 
 /** @type {import('next').NextConfig} */
@@ -17,15 +16,12 @@ const nextConfig = {
     return {
       beforeFiles: [
         ...Object.entries(SITE_PAGES).map(([source, destination]) => ({ source, destination })),
-        // Journal articles are a child route of /journal in the Nuxt router; the
-        // journal document boots the app and the client router opens the article.
-        { source: "/journal/:slug", destination: "/journal.html" },
       ],
     };
   },
-  // /work, /about, /lets-talk, /terms and /privacy are React pages under app/; these are their old addresses.
+  // /journal, /work, /about, /lets-talk, /terms and /privacy are React pages under app/; these are their old addresses.
   async redirects() {
-    return Object.entries({ "/start": "/lets-talk", "/start.html": "/lets-talk", "/terms.html": "/terms", "/privacy.html": "/privacy", "/about.html": "/about", "/work.html": "/work" })
+    return Object.entries({ "/start": "/lets-talk", "/start.html": "/lets-talk", "/terms.html": "/terms", "/privacy.html": "/privacy", "/about.html": "/about", "/work.html": "/work", "/journal.html": "/journal" })
       .map(([source, destination]) => ({ source, destination, permanent: false }));
   },
   async headers() {

@@ -21,9 +21,6 @@ function open(url, page = '', navigate = null) {
 const preview = 'http://127.0.0.1:51420/api/projects/project-id/raw/';
 // Reopening a preview must request an existing HTML file, never its unserved directory.
 assert.deepEqual(open(preview + 'index.html?edit=1#footer'), []);
-for (const page of ['journal']) {
- assert.deepEqual(open(preview + page + '.html', page), []);
-}
 // Keep canonical routes for the standalone server and keep file URLs untouched.
 assert.deepEqual(open('http://127.0.0.1:8123/index.html?edit=1#footer'), ['/?edit=1#footer']);
 assert.deepEqual(open('http://127.0.0.1:8123/start.html?plan=Film', 'start'), ['/start?plan=Film']);
@@ -31,8 +28,7 @@ assert.deepEqual(open('file:///C:/project/index.html'), []);
 // The client router must accept each actual entry filename after URL preservation.
 const bundle = fs.readFileSync(path.join(__dirname, '../public/_nuxt/OS4hgONa.js'), 'utf8');
 for (const [name, route, file] of [
- ['index','/','index.html'],
- ['journal','/journal','journal.html']
+ ['index','/','index.html']
 ]) assert.ok(bundle.includes(`name:"${name}",path:"${route}",alias:"/${file}",`));
 assert.ok(local.includes("if(route==='start')mountForm();"));
 // Startup routing and later navigation keep a reloadable HTML address.
@@ -49,9 +45,6 @@ assert.ok(!bundle.includes('Press CTRL+ALT+DEL'));
 for (const origin of ['http://127.0.0.1:51420', 'od://app']) {
  const base = origin + '/api/projects/project-id/preview/session-id/';
  assert.deepEqual(open(base + 'index.html?edit=1#footer'), []);
- for (const page of ['journal']) {
-  assert.deepEqual(open(base + page + '.html', page), []);
- }
  for (const method of ['replaceState', 'pushState']) {
   assert.deepEqual(open(base + 'index.html', '', {method, url: base}), [base + 'index.html']);
   assert.deepEqual(open(base + 'index.html', '', {method, url: base + 'about?x=1#details'}), [base + 'about.html?x=1#details']);
@@ -59,7 +52,7 @@ for (const origin of ['http://127.0.0.1:51420', 'od://app']) {
 }
 // The preview scopes external script URLs with query parameters. Startup must
 // use #entry too, so components and startup share one Vue/Nuxt module instance.
-for (const file of ['index.html', ...['journal'].map(page => page + '.html')]) {
+for (const file of ['index.html']) {
  const html = fs.readFileSync(path.join(__dirname, '..', 'public', file), 'utf8');
  const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]);
  assert.equal(map.imports['#entry'], './_nuxt/OS4hgONa.js');

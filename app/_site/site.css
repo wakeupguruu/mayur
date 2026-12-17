@@ -124,3 +124,15 @@ body { timeline-scope: --footer; }
 @media (max-width: 600px) {
   .about .about__intro p.lead { line-height: 1.067; }
 }
+
+/* ---------- Edit notes ---------- */
+/* Its one section fills the screen, so these strips wait for the first scroll instead of
+   starting 35% of a screen early. Where the screen is shorter than the section (at least 560px),
+   they start by the difference, up to that 35%. */
+@supports (animation-timeline: view()) {
+  .journal .mj-notes > .site-joins > div {
+    animation-range:
+      entry-crossing calc(100% - min(35vh, max(0px, 560px - 100vh)) + 110vh * var(--after) * .1 / 1.4)
+      entry-crossing calc(100% - min(35vh, max(0px, 560px - 100vh)) + 110vh * (var(--after) * .1 + .5) / 1.4);
+  }
+}
