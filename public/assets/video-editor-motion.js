@@ -98,7 +98,7 @@
      animation.fromTo(words,{'--ve-word-opacity':0,'--ve-word-y':'7px','--ve-word-blur':'3px'},{'--ve-word-opacity':1,'--ve-word-y':'0px','--ve-word-blur':'0px',duration:.55,ease:'power2.out',stagger:{amount:Math.min(.75,words.length*.022),from:'start'}},0);
     }else{
      const start={'--ve-opacity':0,'--ve-y':mode==='wipe'?'16px':'8px'},end={'--ve-opacity':1,'--ve-y':'0px',duration:mode==='focus'?.9:.7,ease:'power3.out'};
-     if(mode==='wipe'){start['--ve-clip']='100%';end['--ve-clip']='0%';}
+     if(mode==='wipe'){start['--ve-clip']='88%';end['--ve-clip']='0%';}
      if(mode==='focus'){start['--ve-blur']='4px';end['--ve-blur']='0px';}
      if(mode==='drift'){start['--ve-x']='18px';end['--ve-x']='0px';}
      if(element.matches('li'))end.delay=Array.from(element.parentElement.children).indexOf(element)%5*.045;
