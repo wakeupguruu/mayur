@@ -318,8 +318,10 @@
     // site's smooth-scroll listeners, so stopping here stops them too.
     function blockScroll(e) {
       if (!isOpen()) return;
-      e.preventDefault();
       e.stopPropagation();
+      // A sideways swipe on a trackpad is the browser's Back, which closes the menu.
+      if (e.type === 'wheel' && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
     }
     addEventListener('wheel', blockScroll, { capture: true, passive: false });
     addEventListener('touchmove', blockScroll, { capture: true, passive: false });
