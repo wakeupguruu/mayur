@@ -29,6 +29,12 @@
   .marqueeText__name {
     font-size: 17.06vw;
   }
+
+  /* The lines stand 4vw above and below the letters at every width, as the letters scale. */
+  #__nuxt .marqueeText {
+    --mj-title-shift: calc(5px - 2.23vw);
+    height: calc(8px + 23.77vw);
+  }
 }
 
 /* Strips between sections, as on the homepage: mj-strips.js sets how far each has closed. */
