@@ -33,12 +33,10 @@
   if(address&&address.startsWith('/__nuxt_content/'))return nativeFetch(new URL(address.slice(1),directory),options);
   return nativeFetch(input,options);
  };
- function mountForm(){
-  const slot=document.querySelector('.static__embed--content');if(!slot||slot.querySelector('form'))return;
-  slot.removeAttribute('data-tf-live');
-  slot.innerHTML='<form class="local-enquiry" data-od-id="start-enquiry-form"><p class="monospace">YOUR NEXT VIDEO STARTS HERE</p><h1>Tell me about your video.</h1><p>What are you making, who is it for and when do you need it? A few useful details will help shape the edit.</p><label>Your name<input name="name" autocomplete="name" required data-od-id="enquiry-name"></label><label>Email address<input name="email" type="email" autocomplete="email" required data-od-id="enquiry-email"></label><label>Editing support<select name="membership" data-od-id="enquiry-plan"><option>Regular edits</option><option>More to make</option><option>Film package</option></select></label><label>About your video<textarea name="brief" rows="4" placeholder="The idea, footage, finished length and delivery date" required data-od-id="enquiry-brief"></textarea></label><p class="monospace">This preview saves your brief in this browser session. It does not send it.</p><button type="submit" class="button" data-od-id="enquiry-submit"><span>Save my brief</span><span aria-hidden="true">↗</span></button><p class="local-status" role="status" aria-live="polite"></p></form>';
-  const selected=new URLSearchParams(location.search).get('plan');if(selected&&['Regular edits','More to make','Film package'].includes(selected))slot.querySelector('select').value=selected;
-  slot.querySelector('form').addEventListener('submit',function(event){event.preventDefault();if(!this.reportValidity())return;const data=Object.fromEntries(new FormData(this));try{sessionStorage.setItem('pxpush-local-enquiry',JSON.stringify(data));this.querySelector('.local-status').textContent='Your brief is saved in this browser session. Nothing has been sent and no booking has been made.';}catch{this.querySelector('.local-status').textContent='Your brief is complete, but this browser could not save it. Nothing has been sent.';}});
+ // The page itself is built by mj-start.js. Nuxt calls this once it has taken over (hydrated).
+ function mountForm(hydrated){
+  const slot=document.querySelector('.static__embed--content');if(!slot||!window.MJStart)return;
+  slot.removeAttribute('data-tf-live');window.MJStart(slot,hydrated);
  }
  function inspect(){
   document.querySelectorAll('section,header,main,h1,h2,h3,h4,a,button,input,select,textarea,.pricing__box,.benefits__items--item').forEach((node,i)=>{if(!node.dataset.odId)node.dataset.odId='pxpush-'+node.tagName.toLowerCase()+'-'+i;});
