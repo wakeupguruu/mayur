@@ -3,8 +3,8 @@
  *
  * When a piece opens full screen, a small receipt prints once beside the player:
  * title, client, each role as a line item, runtime, format and a barcode with the
- * clip name. It never covers the video, never moves again after printing, and is
- * hidden on small screens, where the lightbox bar already shows the same details.
+ * clip name. It never covers the video and never moves again after printing. On phones
+ * it sits under the player, shortened to a small slip for vertical films.
  *
  * Data comes from the WORK entry the lightbox opened (via the "wm:open" event), so
  * there is nothing to fill in here. The clip name matches camera-overlay.js.
