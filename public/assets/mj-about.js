@@ -18,7 +18,15 @@
     const row = document.createElement('div');
     row.className = 'mj-about-row monospace';
     row.innerHTML = '<span><b>Scroll</b> <b>↓</b></span><ul><li>Concerts</li><li>Events</li><li>Brand reels</li></ul>';
-    opening.append(document.querySelector('.wrapper > .marqueeText'), row);
+    opening.append(row);
+    // The site slides the title in when the page opens, then slides in everything inside the intro.
+    // Move the title into the intro only after both are set up, or it slides in twice.
+    const title = document.querySelector('.wrapper > .marqueeText');
+    const moveTitle = () => {
+      if (!document.body.classList.contains('loaded') && performance.now() - started < 15000) { setTimeout(moveTitle, 50); return; }
+      setTimeout(() => opening.append(title), 100);
+    };
+    moveTitle();
     const text = intro.querySelector('p.lead');
     const list = row.querySelector('ul');
     const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
