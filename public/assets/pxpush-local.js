@@ -47,6 +47,7 @@
  }
  function ensureReadable(){
   document.documentElement.classList.add('px-readable');
+  if(route==='')return; // the homepage has no hero logo
   const hero=document.querySelector('.logo3d--hero .logo3d__canvas');
   if(hero&&!hero.querySelector('canvas')&&!hero.querySelector('img')){
    const image=document.createElement('img');const isHome=route==='';image.src=new URL(isHome?'assets/mj-monogram.svg':'assets/mayur-joshi-wordmark.svg',directory).href;image.alt=isHome?'GX chrome monogram':'Mayur Joshi';image.width=isHome?107:410;image.height=isHome?56:60;image.className='px-hero-wordmark';hero.appendChild(image);
