@@ -324,6 +324,7 @@
 
    const close=()=>{
     if(closing)return;closing=true;
+    leaveStep?.();
     document.removeEventListener('keydown',onKey,true);
     controls?.destroy();
     document.documentElement.style.overflow=previousOverflow;
@@ -338,6 +339,7 @@
     }
     tile.focus({preventScroll:true});
    };
+   const leaveStep=window.MJBack?.open(close);// Back closes the film (mj-back.js)
    const onKey=e=>{
     if(e.key==='Escape'){if(document.fullscreenElement)return;e.preventDefault();e.stopPropagation();close();return;}
     if(e.key==='Tab'){
