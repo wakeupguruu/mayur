@@ -23,5 +23,3 @@ header .logo svg.mj-wordmark{width:clamp(154px,16vw,240px);height:auto;overflow:
 .mj-marquee-name{display:inline-flex;align-items:center}
 .mj-marquee-wordmark{display:block;width:64vw;height:auto;flex:none;overflow:visible}
 @media(max-width:600px){header .logo svg.mj-wordmark{width:160px}.mj-marquee-wordmark{width:96vw}}
-/* Narrow screens: the wordmark grows with the window, so its frame must too, or the bottom line strikes through it. */
-@media(max-width:600px){.marqueeText:has(.mj-marquee-wordmark){height:max(100px,calc(22vw + 15px))}}
