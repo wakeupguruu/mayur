@@ -89,3 +89,17 @@
  .is-tall .wm-rc__row:nth-child(2){order:1} /* the job number goes last */
 }
 
+/* On its side: the receipt stands beside the player, as on a laptop. */
+@media (max-width:899px) and (orientation:landscape), (max-height:500px) and (orientation:landscape){
+ .wm-box.has-receipt{
+  --rc-h:calc(100svh - 72px);--rc-vw:calc(92vw - 190px - 16px);
+  grid-template-columns:auto 190px;align-items:start;column-gap:16px;
+ }
+ .wm-rc{--rc-w:190px}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .wm-rc :is(.wm-rc__head,.wm-rc__foot){display:none}
+ .wm-rc__paper{padding:10px 12px 14px;line-height:1.45}
+ .wm-rc__rule{margin:6px 0}
+ .wm-rc__code{height:22px;margin:8px 0 2px}
+}
