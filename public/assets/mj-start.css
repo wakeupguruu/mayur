@@ -1,0 +1,251 @@
+/* Let's talk page: blue, like the menu. Markup comes from mj-start.js. */
+#__nuxt .static__embed {
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  padding: 0;
+}
+
+.static.typeform header {
+  z-index: 10;
+}
+
+.mj-talk {
+  position: relative;
+  padding: 6vw 0 9vw;
+  background: var(--blue);
+  color: var(--primarycolor);
+  --color: var(--primarycolor);
+  --color-bg-overlay: #111;
+}
+
+.mj-talk > .overlay {
+  bottom: -1px; /* no hairline above the footer */
+}
+
+/* ---------- Title: the lines draw, the words are in place from the start and keep moving ---------- */
+.mj-talk .marqueeText {
+  position: relative;
+  top: 0;
+  --marquee-line-scale: 1;
+  --mj-title-shift: -.28vw; /* same space above and below the letters */
+}
+
+.mj-talk .marqueeText::before,
+.mj-talk .marqueeText::after {
+  animation: mj-talk-line .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.mj-talk .marqueeText__track {
+  animation: mj-talk-move var(--time, 8s) linear infinite;
+}
+
+@keyframes mj-talk-line { from { transform: scaleX(0); } }
+@keyframes mj-talk-move { to { transform: translateX(-12.5%); } } /* one of eight */
+
+/* ---------- Form: lines instead of boxes ---------- */
+.mj-talk__body {
+  animation: mj-talk-in .9s cubic-bezier(.16, 1, .3, 1) .5s both;
+}
+
+@keyframes mj-talk-in { from { opacity: 0; translate: 0 24px; } }
+
+.mj-talk p.lead {
+  margin-bottom: 5vw;
+}
+
+.mj-talk form {
+  margin: 0;
+}
+
+.mj-talk__field {
+  position: relative;
+  margin: 0;
+  padding: 1.3vw 0 0;
+  border: 0;
+  border-top: 1px solid rgba(186, 186, 186, .55);
+}
+
+/* The line above a field turns white, left to right, while you are in it. */
+.mj-talk__field::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.mj-talk__field:focus-within::before {
+  transform: scaleX(1);
+}
+
+.mj-talk__field > .monospace {
+  display: block;
+  float: none;
+  padding: 0;
+  font-size: max(12px, .85vw);
+  letter-spacing: 0;
+}
+
+.mj-talk__field > .monospace span {
+  display: inline-block;
+  width: 5.5em;
+  opacity: .6;
+}
+
+/* A legend sits on its fieldset's border unless it floats. */
+.mj-talk__field > legend.monospace {
+  float: left;
+  width: 100%;
+}
+
+.mj-talk__field > input,
+.mj-talk__field > textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: .7vw 0 1.3vw;
+  border: 0;
+  border-radius: 0;
+  outline: none !important; /* the white line shows the focus */
+  background: none;
+  color: #fff;
+  font: 400 2.8vw / 1.1 SemiSqueezed, sans-serif;
+  caret-color: #fff;
+  resize: none;
+  overflow: hidden;
+}
+
+.mj-talk ::placeholder {
+  color: var(--primarycolor);
+  opacity: .5;
+}
+
+.mj-talk input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  box-shadow: inset 0 0 0 100px var(--blue);
+}
+
+.mj-talk__kinds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+  clear: both;
+  padding: 1.2vw 0 1.6vw;
+}
+
+.mj-talk__kinds label {
+  position: relative;
+  cursor: pointer;
+}
+
+.mj-talk__kinds input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Black slides in under the mouse, as on the questions; the chosen one is filled light. */
+.mj-talk__kinds span,
+.mj-talk__send button {
+  background-color: transparent;
+  background-image: linear-gradient(#111, #111);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 0;
+  transition: background-size .2s ease-out, background-color .2s, color .2s;
+}
+
+.mj-talk__kinds span {
+  display: block;
+  padding: .9vw 1vw;
+  border: 1px solid rgba(186, 186, 186, .55);
+  font: 400 1.75vw / 1.1 SemiSqueezed, sans-serif;
+  white-space: nowrap;
+}
+
+.mj-talk__kinds input:checked + span {
+  border-color: var(--primarycolor);
+  background-color: var(--primarycolor);
+  color: var(--blue);
+}
+
+.mj-talk__kinds input:focus-visible + span {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.mj-talk__send {
+  display: flex;
+  gap: 1vw;
+}
+
+.mj-talk__send button {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  padding: 1.3vw 1.2vw;
+  border: 1px solid var(--primarycolor);
+  border-radius: 0;
+  color: var(--primarycolor);
+  font: 400 2.1vw / 1.1 SemiSqueezed, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mj-talk__send button:first-child {
+  background-color: var(--primarycolor);
+  color: var(--blue);
+}
+
+@media (hover: hover) {
+  .mj-talk__kinds label:hover input:not(:checked) + span,
+  .mj-talk__send button:hover {
+    background-size: 100% 100%;
+    color: #fff;
+  }
+}
+
+.mj-talk__status {
+  min-height: 1.4em;
+  margin: 1.2vw 0 0;
+  font-size: max(12px, .85vw);
+  letter-spacing: 0;
+}
+
+@media (max-width: 1300px) {
+  .mj-talk__kinds span { font-size: max(1.75vw, 18px); }
+}
+
+@media (max-width: 900px) {
+  .mj-talk__kinds { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .mj-talk { padding: 84px 0 70px; }
+  #__nuxt .mj-talk .marqueeText { --mj-title-shift: calc(5px - 1.28vw); }
+  .mj-talk__body.layout { padding-top: 30px; }
+  .mj-talk .layout__third.monospace { padding-bottom: 20px; }
+  .mj-talk p.lead { margin-bottom: 44px; }
+  .mj-talk__field { padding-top: 14px; }
+  .mj-talk__field > input,
+  .mj-talk__field > textarea { padding: 8px 0 18px; font-size: 26px; }
+  .mj-talk__kinds { gap: 8px; padding: 12px 0 22px; }
+  .mj-talk__kinds span { padding: 13px 12px; font-size: 20px; }
+  .mj-talk__send { flex-direction: column; gap: 8px; }
+  .mj-talk__send button { padding: 16px 14px; font-size: 24px; }
+  .mj-talk__status { margin-top: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-talk *, .mj-talk *::before, .mj-talk *::after { animation: none !important; }
+}
