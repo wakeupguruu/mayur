@@ -248,7 +248,12 @@
   }
 }
 
-/* The lines between the questions: 2px, because at 1px some of them drop out, in a random-looking pattern. */
+/* 2px like the title lines: at 1px this one flickers against the screen lines while scrolling. */
+.about .team__founderHeader {
+  border-width: 2px 0;
+}
+
+/* The lines between the questions too: at 1px some of them drop out, in a random-looking pattern. */
 .about .faqs .faqs__list::after {
   border-bottom-width: 2px;
 }
