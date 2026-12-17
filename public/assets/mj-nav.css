@@ -19,6 +19,9 @@
   --mjn-sweep: #01014f;
   --mjn-ink: #f3f3f3;
   --mjn-muted: rgba(243, 243, 243, 0.55);
+  --mjn-soft: rgba(243, 243, 243, 0.75);
+  --mjn-rule: rgba(243, 243, 243, 0.35);
+  --line: clamp(1px, 0.11vw, 2px); /* the Menu icon's two lines */
   --mjn-x: 3vw;                    /* left edge, matches the site's .layout padding */
 }
 
@@ -62,20 +65,21 @@ header .logo svg.mj-wordmark {
   z-index: 22;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.35em;
   padding: 8px 10px 8px 0;
   border: 0;
   background: none;
   color: var(--mjn-ink);
-  font: 400 clamp(18px, 1.45vw, 28px) / 1 SemiSqueezed, sans-serif;
+  font: 400 clamp(25px, 2.2vw, 46px) / 1 SemiSqueezed, sans-serif;
   letter-spacing: 0.02em;
   cursor: pointer;
 }
 
 .mjn-button__icon {
+  --gap: 0.34em;                   /* from the top of one line to the bottom of the other */
   position: relative;
-  width: 32px;
-  height: 9px;
+  width: 1.2em;
+  height: var(--gap);
 }
 
 .mjn-button__icon::before,
@@ -84,7 +88,7 @@ header .logo svg.mj-wordmark {
   position: absolute;
   left: 0;
   width: 100%;
-  height: 1px;
+  height: var(--line);
   background: currentColor;
   transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -93,8 +97,8 @@ header .logo svg.mj-wordmark {
 .mjn-button__icon::after  { bottom: 0; width: 62%; }
 
 /* Open: the two lines meet into one, like the reference's single "— Close". */
-.mjn-open .mjn-button__icon::before { transform: translateY(4px); }
-.mjn-open .mjn-button__icon::after  { transform: translateY(-4px); width: 100%; }
+.mjn-open .mjn-button__icon::before { transform: translateY(calc((var(--gap) - var(--line)) / 2)); }
+.mjn-open .mjn-button__icon::after  { transform: translateY(calc((var(--line) - var(--gap)) / 2)); width: 100%; }
 
 .mjn-button:hover .mjn-button__icon::after { width: 100%; }
 
@@ -262,9 +266,11 @@ header .logo svg.mj-wordmark {
 }
 
 .mjn__index {
-  font: 400 clamp(11px, 0.8vw, 13px) / 1 Mono, monospace;
-  color: var(--mjn-muted);
-  transform: translateY(-1.6em);
+  /* A quarter of the link's size, raised so the number and the word share one top edge. */
+  font: 400 max(13px, 0.26em) / 1 Mono, monospace;
+  min-width: 1.35em;               /* same for every number, so the words line up */
+  color: var(--mjn-soft);
+  transform: translateY(-0.75em);
 }
 
 /* Hover: a thin line draws under the word, left to right. */
@@ -312,7 +318,7 @@ header .logo svg.mj-wordmark {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  font: 400 12px / 1.6 Mono, monospace;
+  font: 400 clamp(12px, 0.85vw, 16px) / 1.5 Mono, monospace;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--mjn-muted);
@@ -325,13 +331,52 @@ header .logo svg.mj-wordmark {
   opacity: 0;
 }
 
-.mjn__side a {
-  color: var(--mjn-ink);
-  text-decoration: none;
+/* Very wide screens: clear of the Close button, which grows with the window. */
+.mjn__side-top {
+  margin-top: max(0px, 2.2vw - 40px);
 }
 
-.mjn__side a:hover {
-  text-decoration: underline;
+/* Service details and Privacy: a line above each, like the rows on the pages. */
+.mjn__side-bottom {
+  width: min(100%, max(220px, 24vw));
+}
+
+.mjn__side a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: clamp(7px, 1.5svh, 15px) 0;
+  border-top: 1px solid var(--mjn-rule);
+  color: var(--mjn-ink);
+  font: 400 clamp(22px, 1.9vw, 38px) / 1 SemiSqueezed, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color 0.3s;
+}
+
+.mjn__side a:last-child {
+  padding-bottom: 0;
+}
+
+.mjn__side svg {
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mjn__side a:hover,
+.mjn__side a:focus-visible {
+  border-color: var(--mjn-ink);
+  outline: none;
+}
+
+.mjn__side a:hover svg,
+.mjn__side a:focus-visible svg {
+  transform: translateX(4px);
 }
 
 /* Short screens: the five links shrink so they all fit between the panel's paddings.
@@ -354,7 +399,9 @@ header .logo svg.mj-wordmark {
   }
 
   .mjn-button__icon {
-    width: 24px;
+    --gap: 9px;
+    --line: 1px;
+    width: 26px;
   }
 
   /* As wide as it can be while centred beside the Menu button. */
@@ -376,19 +423,46 @@ header .logo svg.mj-wordmark {
   }
 
   /* With no "Close" word, the open icon is an X. */
-  .mjn-open .mjn-button__icon::before { transform: translateY(4px) rotate(45deg); }
-  .mjn-open .mjn-button__icon::after { transform: translateY(-4px) rotate(-45deg); }
+  .mjn-open .mjn-button__icon::before { transform: translateY(calc((var(--gap) - var(--line)) / 2)) rotate(45deg); }
+  .mjn-open .mjn-button__icon::after { transform: translateY(calc((var(--line) - var(--gap)) / 2)) rotate(-45deg); }
 
   .mjn__inner {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr auto;
-    padding-top: 110px;
-    padding-bottom: 28px;
+    gap: 16px;
+    padding-top: 92px;
+    padding-bottom: 20px;
   }
 
   .mjn__side {
     order: 2;
-    flex-direction: row;
-    gap: 24px;
+    gap: 14px;
+  }
+
+  /* One line of small print, then the two pages side by side. */
+  .mjn__side-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    white-space: nowrap;
+    font-size: clamp(10px, 3.1vw, 12px);
+  }
+
+  .mjn__side-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .mjn__side a,
+  .mjn__side a:last-child {
+    min-height: 44px;
+    padding: 0;
+    font-size: clamp(17px, 5.5vw, 24px);
+  }
+
+  .mjn__side svg {
+    display: none;
   }
 }

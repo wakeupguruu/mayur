@@ -106,6 +106,7 @@
       const a = document.createElement('a');
       a.href = item.href;
       a.textContent = item.label;
+      a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 8h13M9 3l5 5-5 5"/></svg>');
       bottom.appendChild(a);
     });
 
