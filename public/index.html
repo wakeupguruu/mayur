@@ -69,33 +69,10 @@
  clip-path:none!important;
  filter:none!important;
 }
-#intro p[data-mj-intro-reveal] .line__inner,
-#intro p[data-mj-intro-reveal] .word,
-#intro p[data-mj-intro-reveal] .char{
- opacity:1!important;
- visibility:visible!important;
- transform:none!important;
- translate:none!important;
- clip-path:none!important;
- filter:none!important;
-}
 @media(prefers-reduced-motion:reduce){
  #intro p[data-mj-intro-reveal]{opacity:1!important}
 }
-</style><style id="mj-benefit-random-motion-style">
-h4[data-mj-benefit-random-reveal]{opacity:1!important;visibility:visible!important}
-h4[data-mj-benefit-random-reveal] .mj-benefit-word{
- display:inline-block;
- white-space:nowrap;
- opacity:var(--mj-benefit-opacity,1)!important;
- visibility:visible!important;
- transform:translate3d(0,var(--mj-benefit-y,0px),0)!important;
-}
-@media(prefers-reduced-motion:reduce){
- h4[data-mj-benefit-random-reveal] .mj-benefit-word{opacity:1!important;transform:none!important}
-}
-</style>
-<style id="mj-package-line-texture-style">
+</style><style id="mj-package-line-texture-style">
 /* Only the two rules framing the Packages marquee. */
 [data-mj-package-line-texture][data-mj-edge-active]:before,
 [data-mj-package-line-texture][data-mj-edge-active]:after{
@@ -323,72 +300,6 @@ h4[data-mj-benefit-random-reveal] .mj-benefit-word{
   addEventListener('pagehide',()=>observer.disconnect(),{once:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
-})();
-</script>
-<script id="mj-benefit-random-motion">
-(function(){
- 'use strict';
- async function initialize(){
-  const title=document.querySelector('.benefits__title');
-  if(!title)return;
-  let gsap,ScrollTrigger;
-  try{
-   const runtime=await import(new URL('./_nuxt/OS4hgONa.js',document.baseURI).href);
-   gsap=runtime.g;ScrollTrigger=runtime.S;
-   if(!gsap?.fromTo||!ScrollTrigger?.create)return;
-   gsap.registerPlugin(ScrollTrigger);
-   await document.fonts.ready;
-   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  }catch(error){return;}
-  const media=gsap.matchMedia();
-  media.add('(prefers-reduced-motion: no-preference)',()=>{
-   let record=null,frame=0,closed=false;
-   function clear(){
-    if(!record)return;
-    record.tween.scrollTrigger?.kill();record.tween.kill();
-    record.words.forEach(word=>{
-     word.style.removeProperty('--mj-benefit-opacity');
-     word.style.removeProperty('--mj-benefit-y');
-    });
-    record=null;
-   }
-   function prepare(){
-    frame=0;if(closed)return;
-    const heading=title.querySelector('h4[data-od-id="home-h4-36"],h4[data-mj-benefit-random-reveal]');
-    if(!heading){clear();return;}
-    if(record&&record.heading===heading&&record.words.every(word=>heading.contains(word)))return;
-    clear();
-    heading.setAttribute('data-mj-benefit-random-reveal','');
-    heading.removeAttribute('data-splitting');
-    heading.removeAttribute('effect__titleRandom');
-    const fragment=document.createDocumentFragment(),words=[];
-    for(const token of (heading.textContent.match(/\S+|\s+/g)||[])){
-     if(/^\s+$/.test(token))fragment.appendChild(document.createTextNode(token));
-     else{
-      const word=document.createElement('span');
-      word.className='mj-benefit-word';word.textContent=token;
-      words.push(word);fragment.appendChild(word);
-     }
-    }
-    heading.replaceChildren(fragment);
-    if(!words.length)return;
-    const tween=gsap.fromTo(words,{'--mj-benefit-opacity':0,'--mj-benefit-y':'12px'},{
-     '--mj-benefit-opacity':1,'--mj-benefit-y':'0px',
-     duration:.5,ease:'power2.out',stagger:{amount:.9,from:'random'},overwrite:'auto',
-     scrollTrigger:{id:'mj-benefit-random-words',trigger:heading,
-      start:'top 90%',end:'bottom top',once:false,
-      toggleActions:'restart reset restart reset'}
-    });
-    record={heading,words,tween};
-    requestAnimationFrame(()=>{if(record?.tween===tween)tween.scrollTrigger?.refresh();});
-   }
-   const observer=new MutationObserver(()=>{if(!frame&&!closed)frame=requestAnimationFrame(prepare);});
-   observer.observe(title,{childList:true,subtree:true});prepare();
-   return()=>{closed=true;cancelAnimationFrame(frame);observer.disconnect();clear();};
-  },title);
-  addEventListener('pagehide',()=>media.revert(),{once:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
 })();
 </script>
 <script id="mj-package-line-texture">
