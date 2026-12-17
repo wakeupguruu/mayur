@@ -1,0 +1,139 @@
+/* Homepage hero: video background, title and subtitle, mini video reveal (hero-video.js). */
+
+/* The video replaces the cloud scene. */
+.banner__hero .home-cloud-canvas {
+  display: none;
+}
+
+/* Visible from the first paint: the site holds it at opacity 0 for about 3 seconds.
+   The fade on scroll is on .banner__hero--wrapper, so it still works. */
+section .banner__hero {
+  background: #111;
+  opacity: 1 !important;
+}
+
+.mj-hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.mj-hero-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Slight darkening: an even tint, deeper at the top (nav) and bottom (copy). */
+.mj-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 23.6%, transparent 38.2%, rgba(0, 0, 0, 0.65)),
+    rgba(0, 0, 0, 0.2);
+}
+
+/* The copy below replaces the site's small intro paragraph. */
+section .banner__hero > p {
+  display: none;
+}
+
+/* Golden ratio (1.618) throughout:
+   type     title = subtitle x 1.618 four times over
+   columns  title 61.8% / subtitle 38.2%
+   Sides use the site's 3vw margin, and both columns end on the same baseline. */
+.mj-hero-copy {
+  --phi: 1.618;
+  --sub: clamp(18px, 1.75vw, 34px);
+  position: absolute;
+  z-index: 3;
+  left: 3vw;
+  right: 3vw;
+  bottom: 3vw;
+  display: grid;
+  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  align-items: end;
+  align-items: last baseline;
+  color: #fff;
+  text-align: left;
+}
+
+.mj-hero-title {
+  font-family: SemiSqueezed, sans-serif;
+  font-weight: 400;
+  /* 10.6vw keeps the name inside its column. */
+  font-size: min(10.6vw, calc(var(--sub) * var(--phi) * var(--phi) * var(--phi) * var(--phi)));
+  line-height: 0.86; /* capitals have no tails, so the lines can sit close */
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.014em currentColor;
+}
+
+.mj-hero-title span,
+.mj-hero-subtitle span {
+  display: block;
+}
+
+.mj-hero-subtitle {
+  font-family: Graphik, sans-serif;
+  font-weight: 400;
+  font-size: var(--sub);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Mini video: same reveal as the Film package frame. The bottom edge stays put and
+   the frame uncovers upwards with scroll, while the picture settles from a slight
+   zoom. No fading. */
+#__nuxt .homeMiniVideo {
+  --mini-video-sticky-height: 17vw; /* frame height + bottom margin */
+  width: 24.3vw; /* the site's 15vw x 1.618 */
+  visibility: hidden;
+}
+
+#__nuxt .homeMiniVideo.mj-mini-on {
+  visibility: visible;
+}
+
+#__nuxt .homeMiniVideo .mini-video__button {
+  clip-path: inset(calc((1 - var(--mj-mini-in, 0)) * 100%) 0 0 0 round var(--radius)) !important;
+}
+
+#__nuxt .homeMiniVideo .mini-video__button video {
+  transform: scale(calc(1.18 - 0.18 * var(--mj-mini-in, 0)));
+}
+
+/* Sit on the 3vw bottom margin, like the Film package frame. */
+@media (min-width: 601px) {
+  #__nuxt .homeMiniVideo {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 3vw;
+  }
+}
+
+/* "Scroll to see the work" has no use once the visitor is already scrolling. */
+#__nuxt .homeMiniVideo .homeMiniVideo__text {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  #__nuxt .homeMiniVideo {
+    width: 24.3vh;
+  }
+
+  .mj-hero-copy {
+    left: 20px;
+    right: 20px;
+    bottom: 32px;
+    grid-template-columns: 1fr;
+    row-gap: calc(var(--sub) / var(--phi));
+  }
+
+  .mj-hero-title {
+    font-size: 16vw;
+  }
+}
