@@ -1,0 +1,362 @@
+/*
+ * Layered top drawer (mj-nav.js).
+ * Opening: cream, red and blue layers drop from the top one after another, a
+ * dark blue band sweeps down through the blue panel, then the links rise in.
+ * Closing runs it in reverse. All motion is driven from mj-nav.js (Web
+ * Animations), so this file only holds the resting (closed) state and layout.
+ *
+ * Everything moves with transform only, which the GPU animates off the main
+ * thread, so the WebGL logo and smooth scroll cannot make it stutter. The blue
+ * panel slides down while its frame slides up by the same amount, so the
+ * links stay still and the panel's bottom edge works as a moving mask.
+ */
+
+:root {
+  --mjn-h: min(68svh, 720px);      /* height of the open panel */
+  --mjn-layer-1: var(--cream, #bab5a6);
+  --mjn-layer-2: var(--red, #ff001a);
+  --mjn-panel: var(--blue, #03049c);
+  --mjn-sweep: #01014f;
+  --mjn-ink: #f3f3f3;
+  --mjn-muted: rgba(243, 243, 243, 0.55);
+  --mjn-x: 3vw;                    /* left edge, matches the site's .layout padding */
+}
+
+/* The site's own nav is replaced by the drawer: links and old mobile menu go,
+   the logo moves to the centre so the Menu button can sit on the left. */
+header .nav,
+header .menu,
+.mobilenav,
+.mobilenav__backdrop {
+  display: none !important;
+}
+
+header {
+  pointer-events: none;
+}
+
+header a {
+  pointer-events: auto;
+}
+
+header .layout {
+  justify-content: center;
+}
+
+header .layout__third {
+  display: flex;
+  justify-content: center;
+  width: auto;
+}
+
+header .logo svg.mj-wordmark {
+  width: clamp(190px, 19vw, 380px);
+}
+
+/* ---------- Menu button ---------- */
+.mjn-button {
+  position: fixed;
+  top: max(3.35vw, 34px); /* the logo's centre line */
+  translate: 0 -50%;
+  left: var(--mjn-x);
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 0;
+  border: 0;
+  background: none;
+  color: var(--mjn-ink);
+  font: 400 clamp(18px, 1.45vw, 28px) / 1 SemiSqueezed, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.mjn-button__icon {
+  position: relative;
+  width: 32px;
+  height: 9px;
+}
+
+.mjn-button__icon::before,
+.mjn-button__icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mjn-button__icon::before { top: 0; }
+.mjn-button__icon::after  { bottom: 0; width: 62%; }
+
+/* Open: the two lines meet into one, like the reference's single "— Close". */
+.mjn-open .mjn-button__icon::before { transform: translateY(4px); }
+.mjn-open .mjn-button__icon::after  { transform: translateY(-4px); width: 100%; }
+
+.mjn-button:hover .mjn-button__icon::after { width: 100%; }
+
+/* Label swaps by rolling: Menu slides up and out, Close rolls in from below. */
+.mjn-button__label {
+  position: relative;
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.mjn-button__label span {
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mjn-button__label span + span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateY(110%);
+}
+
+.mjn-open .mjn-button__label span:first-child { transform: translateY(-110%); }
+.mjn-open .mjn-button__label span + span { transform: translateY(0); }
+
+.mjn-button:focus-visible {
+  outline: 1px solid var(--mjn-ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Bar mode (later): a full-width bar; a press anywhere opens. ---------- */
+.mjn-bar {
+  display: none;
+}
+
+[data-mjn-mode="bar"] .mjn-bar {
+  position: fixed;
+  top: 1vw;
+  left: calc(var(--mjn-x) - 14px);
+  right: calc(var(--mjn-x) - 14px);
+  z-index: 19;
+  display: block;
+  height: calc(2.6vw + 22px);
+  border-radius: 999px;
+  background: rgba(186, 181, 166, 0.92);
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+[data-mjn-mode="bar"].mjn-open .mjn-bar { opacity: 0; }
+[data-mjn-mode="bar"] .mjn-button { color: #111; }
+[data-mjn-mode="bar"].mjn-open .mjn-button { color: var(--mjn-ink); }
+
+/* ---------- Drawer ---------- */
+.mjn {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mjn-open .mjn,
+.mjn-closing .mjn {
+  visibility: visible;
+}
+
+.mjn-open .mjn {
+  pointer-events: auto;
+}
+
+.mjn__dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+}
+
+.mjn__layer,
+.mjn__panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(-100%);
+  will-change: transform;
+}
+
+/* Earlier layers end a few pixels lower, so they stay as hairlines under the panel. */
+.mjn__layer--1 { height: calc(var(--mjn-h) + 7px); background: var(--mjn-layer-1); }
+.mjn__layer--2 { height: calc(var(--mjn-h) + 3px); background: var(--mjn-layer-2); }
+
+.mjn__panel {
+  height: var(--mjn-h);
+  background: var(--mjn-panel);
+  color: var(--mjn-ink);
+  overflow: hidden;
+}
+
+.mjn__frame {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  will-change: transform;
+}
+
+/* The band is 40% of the panel tall; JS moves and scales it from its top edge. */
+.mjn__sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  z-index: 2;
+  background: var(--mjn-sweep);
+  transform: scaleY(0);
+  transform-origin: top;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.mjn__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 4vw;
+  height: 100%;
+  padding: calc(1.5vw + 70px) var(--mjn-x) 3vw;
+}
+
+/* Main links */
+.mjn__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mjn__links li {
+  overflow: hidden;      /* the mask each link rises out of */
+  padding-bottom: 0.06em;
+}
+
+.mjn__link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  color: var(--mjn-ink);
+  font: 400 clamp(42px, 5.4vw, 104px) / 1 SemiSqueezed, sans-serif;
+  text-decoration: none;
+  transform: translateY(110%);
+  will-change: transform;
+}
+
+.mjn__index {
+  font: 400 clamp(11px, 0.8vw, 13px) / 1 Mono, monospace;
+  color: var(--mjn-muted);
+  transform: translateY(-1.6em);
+}
+
+/* Hover: a thin line draws under the word, left to right. */
+.mjn__word {
+  position: relative;
+}
+
+.mjn__word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.mjn__link:hover .mjn__word::after,
+.mjn__link:focus-visible .mjn__word::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.mjn__link:focus-visible {
+  outline: none;
+}
+
+.mjn__index {
+  position: relative;
+}
+
+/* Current page: a green rec dot hangs left of the number, so words stay aligned. */
+.mjn__link[aria-current="page"] .mjn__index::before {
+  content: "\25CF";
+  position: absolute;
+  right: calc(100% + 0.5em);
+  color: var(--green, #0f0);
+}
+
+/* Side column */
+.mjn__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font: 400 12px / 1.6 Mono, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mjn-muted);
+}
+
+.mjn__side p,
+.mjn__side a {
+  display: block;
+  margin: 0;
+  opacity: 0;
+}
+
+.mjn__side a {
+  color: var(--mjn-ink);
+  text-decoration: none;
+}
+
+.mjn__side a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --mjn-h: max(60svh, 430px); /* 430px: the least that holds the links and the small print */
+    --mjn-x: 20px;
+  }
+
+  .mjn-button {
+    top: clamp(32px, 9.5vw, 37px);
+    gap: 8px;
+  }
+
+  .mjn-button__icon {
+    width: 24px;
+  }
+
+  /* As wide as it can be while centred beside the Menu button. */
+  header .logo svg.mj-wordmark {
+    width: clamp(120px, calc(100vw - 206px), 190px);
+  }
+
+  .mjn__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    padding-top: 110px;
+    padding-bottom: 28px;
+  }
+
+  .mjn__side {
+    order: 2;
+    flex-direction: row;
+    gap: 24px;
+  }
+}
