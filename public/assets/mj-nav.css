@@ -347,6 +347,23 @@ header .logo svg.mj-wordmark {
     width: clamp(120px, calc(100vw - 206px), 190px);
   }
 
+  /* Icon only, on every page, so the centred logo has clear space on both sides.
+     The word stays in the page for screen readers. */
+  .mjn-button {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  .mjn-button__label {
+    position: absolute;
+    width: 1px;
+    clip-path: inset(50%);
+  }
+
+  /* With no "Close" word, the open icon is an X. */
+  .mjn-open .mjn-button__icon::before { transform: translateY(4px) rotate(45deg); }
+  .mjn-open .mjn-button__icon::after { transform: translateY(-4px) rotate(-45deg); }
+
   .mjn__inner {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr auto;
