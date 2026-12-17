@@ -257,3 +257,13 @@
 .about .faqs .faqs__list::after {
   border-bottom-width: 2px;
 }
+
+/* The line under "Inside the edit": large enough to read, in the paragraph font. */
+#__nuxt .about .team__intro p.monospace,
+.about #__nuxt .team__intro p.monospace,
+#__nuxt .team__intro p.monospace {
+  font-family: "MJ Lead", Graphik, sans-serif;
+  font-size: clamp(20px, 2.2vw, 34px);
+  line-height: 1.35;
+  text-transform: none;
+}
