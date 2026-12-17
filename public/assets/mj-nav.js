@@ -129,6 +129,7 @@
     let state = 'closed'; // closed | opening | open | closing
     let run = 0;          // increments on every toggle; stale finish handlers ignore themselves
     let lastFocus = null;
+    let leaveStep = () => {}; // tells mj-back.js that the menu has closed
 
     // Freeze an element where it is now, drop its animations, and animate on from there.
     function go(el, frames, opts) {
@@ -157,6 +158,7 @@
       const fromRest = state === 'closed';
       const id = ++run;
       state = 'opening';
+      leaveStep = window.MJBack ? window.MJBack.open(close) : leaveStep;
       lastFocus = document.activeElement;
       root.classList.remove('mjn-closing');
       root.classList.add('mjn-open');
@@ -215,6 +217,7 @@
       if (state === 'closed' || state === 'closing') return;
       const id = ++run;
       state = 'closing';
+      leaveStep();
       root.classList.add('mjn-closing');
       root.classList.remove('mjn-open');
       button.setAttribute('aria-expanded', 'false');
@@ -257,6 +260,7 @@
       if (state === 'closed') return;
       run += 1;
       state = 'closed';
+      leaveStep();
       root.classList.remove('mjn-open', 'mjn-closing');
       button.setAttribute('aria-expanded', 'false');
       button.removeAttribute('aria-label');
@@ -287,7 +291,7 @@
       if (!closed) return; // already on the way
       const id = run;
       const go = () => { if (id === run) window.MJCurtain.go(a.dataset.mjTo || a.href); };
-      closed.then(go, go);
+      closed.then(() => window.MJBack && window.MJBack.ready()).then(go, go);
     }));
 
     const isOpen = () => state === 'open' || state === 'opening';
