@@ -241,7 +241,7 @@
 
       if (lastFocus === button || drawer.contains(document.activeElement)) button.focus({ preventScroll: true });
 
-      last.finished.then(() => {
+      return last.finished.then(() => {
         if (id !== run) return;
         state = 'closed';
         root.classList.remove('mjn-closing');
@@ -260,9 +260,17 @@
     bar.addEventListener('click', toggle);
     dim.addEventListener('click', close);
 
-    // A link to the page you are on just closes the menu.
-    links.forEach((a) => a.addEventListener('click', (e) => {
-      if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); close(); }
+    // A link to the page you are on just closes the menu. Any other: close, then the dark
+    // screen of mj-curtain.js, then the page. New-tab clicks are left to the browser.
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => {
+      if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); close(); return; }
+      if (!window.MJCurtain || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const closed = close();
+      if (!closed) return; // already on the way
+      const id = run;
+      const go = () => { if (id === run) window.MJCurtain.go(a.dataset.mjTo || a.href); };
+      closed.then(go, go);
     }));
 
     const isOpen = () => state === 'open' || state === 'opening';
