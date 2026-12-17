@@ -21,7 +21,7 @@ for (const [route, file] of Object.entries(routes)) {
   const type = res.headers.get("content-type") ?? "";
   if (res.status !== 200) fail(`${route} → HTTP ${res.status}`);
   else if (!type.includes("text/html")) fail(`${route} → content-type ${type}`);
-  else if (!html.includes('id="__nuxt"') || !html.includes("assets/pxpush-local.js")) fail(`${route} did not serve ${file}`);
+  else if (!(file === "/work.html" ? html.includes("data-all-reels") : html.includes('id="__nuxt"') && html.includes("assets/pxpush-local.js"))) fail(`${route} did not serve ${file}`);
   else console.log(`  ✓ ${route} → ${file}`);
   for (const [, ref] of html.matchAll(/(?:src|href|poster)="\.\/([^"#?]+)/g)) assets.add("/" + ref);
 }
