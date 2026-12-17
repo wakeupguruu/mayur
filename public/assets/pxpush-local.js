@@ -63,12 +63,15 @@
  // Full document navigation uses local screen files; this also survives a refresh.
  document.addEventListener('click',function(event){
   const a=event.target.closest('a');if(!a||!a.hasAttribute('href')||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||a.target==='_blank')return;
+  // Menu links: note where this one should lead and leave the click to mj-nav.js, which
+  // closes the menu and plays the change of page first.
+  const move=url=>{if(a.closest('.mjn')){a.dataset.mjTo=String(url);return;}event.preventDefault();event.stopImmediatePropagation();if(window.MJCurtain)window.MJCurtain.go(url);else location.assign(url);};
   if(a.classList.contains('start')||/^get started/i.test(a.textContent.trim())){
-   event.preventDefault();event.stopImmediatePropagation();location.assign(new URL(talk||'pxpush-start.html',directory));return;
+   move(new URL(talk||'pxpush-start.html',directory));return;
   }
   const url=new URL(a.href,location.href);if(url.origin!==location.origin||url.hash)return;
-  if(talk&&url.pathname===talk){event.preventDefault();event.stopImmediatePropagation();location.assign(url);return;}
+  if(talk&&url.pathname===talk){move(url);return;}
   const local=url.pathname.startsWith(base)?url.pathname.slice(base.length):url.pathname.slice(1);
-  const screen=Object.hasOwn(files,local)?files[local]:Object.values(files).includes(local)?local:null;if(screen){event.preventDefault();event.stopImmediatePropagation();location.assign(new URL(screen,directory));}
+  const screen=Object.hasOwn(files,local)?files[local]:Object.values(files).includes(local)?local:null;if(screen)move(new URL(screen,directory));
  },true);
 })();
