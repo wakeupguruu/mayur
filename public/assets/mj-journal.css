@@ -1,0 +1,358 @@
+/* Edit notes page: one blue screen with six tiles, then the footer. Loads after mj-pages.css.
+   mj-journal.js opens a tile into the full note. */
+.journal .topOverlay {
+  display: none;
+}
+
+.mj-notes {
+  --gap: clamp(6px, .65vw, 12px);
+  --color-bg-overlay: #111; /* the strips: the footer's black */
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  padding: max(6.7vw, 88px) 3vw calc(3vw - 8px);
+  box-sizing: border-box;
+  background: var(--blue);
+  color: #f3f3f3;
+}
+
+/* The page's heading, for screen readers and search. */
+.mj-notes__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The strips span the screen, not the padded area. */
+.mj-notes > .overlay {
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+}
+
+/* One screen tall, so the strips can only start with the first scroll: the name waits a little. */
+.journal #__nuxt .footer {
+  --mj-runway: 24vh;
+}
+
+/* ---------- Tiles ---------- */
+.mj-notes__tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Three to a row: a fourth never fits, and the tile in use takes the room left over. */
+.mj-tile {
+  flex: 1 1 26%;
+  min-width: 0;
+  height: calc((100% - var(--gap)) / 2);
+  transition: flex-grow .6s cubic-bezier(.16, 1, .3, 1);
+  animation: mj-tile-in .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.mj-tile:nth-child(1), .mj-tile:nth-child(6) { flex-grow: 2.4; }
+.mj-tile:nth-child(2) { animation-delay: .07s; }
+.mj-tile:nth-child(3), .mj-tile:nth-child(4) { animation-delay: .14s; }
+.mj-tile:nth-child(5) { animation-delay: .21s; }
+.mj-tile:nth-child(6) { animation-delay: .28s; }
+
+@keyframes mj-tile-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.mj-tile a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: clamp(12px, 1.15vw, 22px);
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius, 4px);
+  background: #000;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mj-tile img {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15) brightness(.62);
+  transition: filter .45s;
+}
+
+/* Blue ink: the photo's blacks become the page's blue. */
+.mj-tile a::before,
+.mj-tile a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--blue);
+  mix-blend-mode: screen;
+  transition: opacity .45s;
+}
+
+/* A shade behind the words. */
+.mj-tile a::after {
+  z-index: -1;
+  background: 
+    linear-gradient(rgba(0, 0, 30, .6), transparent 30%),
+    linear-gradient(to top, rgba(0, 0, 30, .88), rgba(0, 0, 30, .55) 45%, transparent 80%);
+  mix-blend-mode: normal;
+}
+
+.mj-tile__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mj-tile__plus {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  transition: rotate .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.mj-tile__plus::before,
+.mj-tile__plus::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.mj-tile__plus::after {
+  rotate: 90deg;
+}
+
+/* Fixed widths, so the words do not wrap again while a tile grows. */
+.mj-tile__title {
+  display: block;
+  max-width: 23vw;
+  font: 400 clamp(24px, 2.35vw, 52px) / 1.04 SemiSqueezed, sans-serif;
+  text-wrap: balance;
+}
+
+.mj-tile__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .5s cubic-bezier(.16, 1, .3, 1), opacity .3s;
+}
+
+.mj-tile__more > span {
+  width: 24vw;
+  min-height: 0;
+  overflow: hidden;
+  font-size: clamp(12px, .92vw, 18px);
+  line-height: 1.45;
+  text-transform: none;
+}
+
+.mj-tile__more > span::before {
+  content: "";
+  display: block;
+  height: .8em;
+}
+
+.mj-tile a:focus-visible {
+  outline-offset: -6px !important;
+}
+
+/* In use: full colour, wider, with the summary. */
+.mj-notes__tiles:has(a:focus-visible) .mj-tile { flex-grow: 1; }
+.mj-notes__tiles .mj-tile:has(a:focus-visible) { flex-grow: 5; }
+.mj-tile a:focus-visible img { filter: none; }
+.mj-tile a:focus-visible::before { opacity: 0; }
+.mj-tile a:focus-visible .mj-tile__plus { rotate: 90deg; }
+.mj-tile a:focus-visible .mj-tile__more { grid-template-rows: 1fr; opacity: 1; }
+
+@media (hover: hover) {
+  html:not(.mj-scrolling) .mj-notes__tiles:has(a:hover) .mj-tile { flex-grow: 1; }
+  html:not(.mj-scrolling) .mj-notes__tiles .mj-tile:has(a:hover) { flex-grow: 5; }
+  html:not(.mj-scrolling) .mj-tile a:hover img { filter: none; }
+  html:not(.mj-scrolling) .mj-tile a:hover::before { opacity: 0; }
+  html:not(.mj-scrolling) .mj-tile a:hover .mj-tile__plus { rotate: 90deg; }
+  html:not(.mj-scrolling) .mj-tile a:hover .mj-tile__more { grid-template-rows: 1fr; opacity: 1; }
+}
+
+/* ---------- An open note: the tile grown over the whole grid ---------- */
+.mj-note {
+  position: absolute;
+  z-index: 2;
+  top: max(6.7vw, 88px);
+  right: 3vw;
+  bottom: calc(3vw - 8px);
+  left: 3vw;
+  overflow: hidden;
+  border-radius: var(--radius, 4px);
+  background: #c9c9c4;
+  color: #111;
+}
+
+.mj-note[hidden] {
+  display: none;
+}
+
+.mj-note:focus,
+.mj-note:focus-visible {
+  outline: none !important;
+}
+
+.mj-note__photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mj-note__page {
+  position: absolute;
+  inset: 0 0 0 44%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mj-note__bar,
+.mj-note__foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 2vw, 40px);
+}
+
+.mj-note button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mj-note button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mj-note__bar {
+  padding-top: 6px;
+}
+
+.mj-note__read {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, .35) transparent;
+  overscroll-behavior: contain;
+  padding: clamp(8px, 1.2vh, 24px) clamp(16px, 2vw, 40px) 16px;
+}
+
+.mj-note__read h2 {
+  max-width: 15em;
+  margin: 0 0 .55em;
+  padding: 0;
+  font: 400 clamp(30px, min(3.5vw, 7vh), 90px) / 1.02 SemiSqueezed, sans-serif;
+}
+
+.mj-note__read p {
+  max-width: 40em;
+  margin: 0 0 .85em;
+  padding: 0;
+  font: 400 clamp(16px, min(1.5vw, 3vh), 34px) / 1.42 Graphik, sans-serif;
+}
+
+.mj-note__read p:last-child {
+  margin-bottom: 0;
+}
+
+.mj-note__foot {
+  margin: 0 clamp(16px, 2vw, 40px);
+  padding: 4px 0;
+  border-top: 1px solid rgba(0, 0, 0, .35);
+}
+
+/* Upright screens: two to a row, and the photo above the words. */
+@media (max-width: 600px), (max-aspect-ratio: 1/1) {
+  .mj-tile,
+  .mj-tile:nth-child(n) {
+    flex: 1 1 40%;
+    height: calc((100% - var(--gap) * 2) / 3);
+  }
+
+  .mj-tile__title {
+    max-width: none;
+    font-size: clamp(20px, 3.6vw, 38px);
+  }
+
+  .mj-tile__more > span {
+    width: auto;
+    font-size: clamp(12px, 1.7vw, 16px);
+  }
+
+  .mj-note__photo {
+    width: 100%;
+    height: 30%;
+  }
+
+  .mj-note__page {
+    inset: 30% 0 0;
+  }
+
+  .mj-note__read h2 {
+    font-size: clamp(30px, 5.4vw, 60px);
+  }
+
+  .mj-note__read p {
+    font-size: clamp(16px, 2.6vw, 28px);
+  }
+}
+
+@media (max-width: 600px) {
+  .mj-notes {
+    padding: 84px 12px 12px;
+  }
+
+  .mj-note {
+    top: 84px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .mj-note__photo { height: 24%; }
+  .mj-note__page { inset: 24% 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mj-tile { animation: none; }
+  .mj-tile, .mj-tile * { transition: none; }
+}
