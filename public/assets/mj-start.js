@@ -47,7 +47,7 @@
   const footer = () => `
     <div class="footer__wrapper"><div class="footer__logoStack"></div>
       <div class="layout no__pt">
-        <div class="layout__third monospace"><div class="address">MAYUR JOSHI<br>VIDEO EDITOR<br>Story. Rhythm. Detail.</div></div>
+        <div class="layout__third monospace"><div class="address">MAYUR JOSHI<br>Story. Rhythm. Detail.</div></div>
         <div class="layout__second"><div class="buttons">${FOOTER.map(([label, href]) => `<a href="${href}" class="button button__half"><span>${label}</span><span class="arrow">${href[0] === '#' ? '↑' : '↗'}</span></a>`).join('')}</div></div>
       </div>
     </div>`;
