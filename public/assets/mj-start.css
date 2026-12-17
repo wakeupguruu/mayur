@@ -250,3 +250,15 @@
 @media (prefers-reduced-motion: reduce) {
   .mj-talk *, .mj-talk *::before, .mj-talk *::after { animation: none !important; }
 }
+
+/* At the end of the form the screen stays still for a little more scrolling, then moves on to
+   the footer. mj-start.js sets where it stops. */
+.mj-talk-hold::after {
+  content: "";
+  display: block;
+  height: 20vh;
+}
+
+#__nuxt .mj-talk {
+  position: sticky;
+}

@@ -138,7 +138,17 @@
     finished = true;
     const talk = slot.querySelector('.mj-talk');
     const strips = MJStrips.make();
+    strips.dataset.mjStart = '1'; // not before the footer is in view, so the send buttons stay clear
     talk.append(strips);
+    const hold = document.createElement('div');
+    hold.className = 'mj-talk-hold';
+    talk.before(hold);
+    hold.append(talk);
+    // Stick once the bottom of the form reaches the bottom of the screen.
+    const stick = () => { talk.style.top = Math.min(0, innerHeight - talk.offsetHeight) + 'px'; };
+    addEventListener('resize', stick);
+    new ResizeObserver(stick).observe(talk);
+    stick();
     const end = document.createElement('section');
     end.className = 'section no__p footer mj-footer';
     end.innerHTML = footer();
