@@ -41,6 +41,7 @@
   const slot=document.querySelector('.static__embed--content');if(!slot||!window.MJStart)return;
   slot.removeAttribute('data-tf-live');window.MJStart(slot,hydrated);
  }
+ let logoAsked=false;
  function inspect(){
   document.querySelectorAll('section,header,main,h1,h2,h3,h4,a,button,input,select,textarea,.pricing__box,.benefits__items--item').forEach((node,i)=>{if(!node.dataset.odId)node.dataset.odId='pxpush-'+node.tagName.toLowerCase()+'-'+i;});
   document.querySelectorAll('a[href^="/cdn-cgi/l/email-protection#"]').forEach(a=>{const hex=a.hash.slice(1),key=parseInt(hex.slice(0,2),16);a.href='mailto:'+Array.from({length:(hex.length-2)/2},(_,i)=>String.fromCharCode(parseInt(hex.slice(i*2+2,i*2+4),16)^key)).join('');});
@@ -54,8 +55,9 @@
   if(hero&&!hero.querySelector('canvas')&&!hero.querySelector('img')){
    const image=document.createElement('img');const isHome=route==='';image.src=new URL(isHome?'assets/mj-monogram.svg':'assets/mayur-joshi-wordmark.svg',directory).href;image.alt=isHome?'GX chrome monogram':'Mayur Joshi';image.width=isHome?107:410;image.height=isHome?56:60;image.className='px-hero-wordmark';hero.appendChild(image);
   }
-  if(route===''&&hero&&!hero.querySelector('canvas')){
-   import(new URL('assets/mj-3d.js',directory).href).then(module=>module.mountMJLogo(hero)).catch(error=>console.warn('MJ 3D logo initialization:',error));
+  if(route===''&&hero&&!hero.querySelector('canvas')&&!logoAsked){
+   logoAsked=true; // after the opening animation, if one is playing (mj-intro.js)
+   Promise.resolve(window.MJIntro&&window.MJIntro.done).then(()=>import(new URL('assets/mj-3d.js',directory).href).then(module=>module.mountMJLogo(hero))).catch(error=>console.warn('MJ 3D logo initialization:',error));
   }
  }
  window.PXLocal={base,mountForm(){window.PXLocal.hydrated=true;if(talk)history.replaceState(history.state,'',talk+location.search+location.hash);mountForm(true);}};
