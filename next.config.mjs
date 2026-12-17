@@ -6,7 +6,6 @@
  */
 export const SITE_PAGES = {
   "/": "/index.html",
-  "/work": "/work.html",
   "/journal": "/journal.html",
 };
 
@@ -24,9 +23,9 @@ const nextConfig = {
       ],
     };
   },
-  // /about, /lets-talk, /terms and /privacy are React pages under app/; these are their old addresses.
+  // /work, /about, /lets-talk, /terms and /privacy are React pages under app/; these are their old addresses.
   async redirects() {
-    return Object.entries({ "/start": "/lets-talk", "/start.html": "/lets-talk", "/terms.html": "/terms", "/privacy.html": "/privacy", "/about.html": "/about" })
+    return Object.entries({ "/start": "/lets-talk", "/start.html": "/lets-talk", "/terms.html": "/terms", "/privacy.html": "/privacy", "/about.html": "/about", "/work.html": "/work" })
       .map(([source, destination]) => ({ source, destination, permanent: false }));
   },
   async headers() {

@@ -129,6 +129,12 @@ function revealFooter(signal: AbortSignal) {
   signal.addEventListener("abort", () => seen.disconnect());
 }
 
+/** Only the shared scripts, for a page with no scrolling effects of its own. */
+export function Scripts({ names }: { names: string[] }) {
+  useEffect(() => loadScripts(names), [names]);
+  return null;
+}
+
 /** Everything on a page that moves. It draws nothing itself. */
 export function Effects({ scripts }: { scripts: string[] }) {
   useEffect(() => {
