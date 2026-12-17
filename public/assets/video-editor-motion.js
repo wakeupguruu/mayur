@@ -1,7 +1,7 @@
 (function(){
  'use strict';
  const targetSelector='main h1,main h2,main h3,main h4,main h5,main p,main li,main span.block,header .nav>a,.button>span:first-child,.local-enquiry label,.address';
- const excluded='.ft-panel,.marqueeText,.logo3d,.homeMiniVideo__text,.homeworks__skimCursor,.local-status,[aria-live],script,style,svg,[data-mj-intro-reveal],[data-mj-benefit-random-reveal]';
+ const excluded='.about__intro,.static,.mj-talk,.mj-notes,.team__founderHeader,.mj-about-row,.ft-panel,.marqueeText,.logo3d,.homeMiniVideo__text,.homeworks__skimCursor,.local-status,[aria-live],script,style,svg,[data-mj-intro-reveal],[data-mj-benefit-random-reveal],[data-mj-scrub]';
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  async function initialize(){
   let gsap;
