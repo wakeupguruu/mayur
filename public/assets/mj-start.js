@@ -31,7 +31,7 @@
               <div class="mj-talk__kinds">${KINDS.map((kind) => `<label><input type="radio" name="kind" value="${kind}" required><span>${kind}</span></label>`).join('')}</div>
             </fieldset>
             ${field(2, 'name', 'Your name', '<input id="talk-name" name="name" autocomplete="name" required>')}
-            ${field(3, 'reach', 'Email or phone number', '<input id="talk-reach" name="reach" autocomplete="email" required>')}
+            ${field(3, 'email', 'Email (optional)', '<input id="talk-email" name="email" type="email" autocomplete="email">')}
             ${field(4, 'when', 'When do you need it? (optional)', '<input id="talk-when" name="when" autocomplete="off">')}
             ${field(5, 'about', 'About the video', '<textarea id="talk-about" name="about" rows="3" placeholder="What you shot, where it will be posted, a reel you like" required></textarea>')}
             <div class="mj-talk__send">
@@ -62,7 +62,7 @@
       `What: ${data.kind}`,
       data.when && `When: ${data.when}`,
       `About: ${data.about}`,
-      `Reach me: ${data.reach}`,
+      data.email && `Email: ${data.email}`,
     ].filter(Boolean).join('\n');
     const way = event.submitter ? event.submitter.value : WHATSAPP ? 'whatsapp' : 'email';
     if (way === 'whatsapp' && WHATSAPP) {
