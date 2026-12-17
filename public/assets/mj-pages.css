@@ -1,0 +1,43 @@
+/* Shared by the pages other than the homepage (About, Let's talk). Loads after mj-design,
+   mj-nav, mj-fonts-cinematic and mj-crowd. */
+
+/* No 3D PX logo. Hidden here because Nuxt owns the element. */
+.logo3d--hero {
+  display: none !important;
+}
+
+:root {
+  --mj-title-shift: -1.29vw; /* same space above and below the letters */
+}
+
+/* Moving titles: the logo lettering, at the size of the homepage's MAYUR GRAPHIXER strip. */
+.marqueeText__name {
+  font-family: "Westgate", sans-serif;
+  font-size: 11.4vw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  transform: translateY(var(--mj-title-shift));
+}
+
+@media (max-width: 600px) {
+  :root {
+    --mj-title-shift: -.95vw;
+  }
+
+  .marqueeText__name {
+    font-size: 17.06vw;
+  }
+}
+
+/* Strips between sections, as on the homepage: mj-strips.js sets how far each has closed. */
+#__nuxt .mj-strips {
+  z-index: 11;
+}
+
+#__nuxt .mj-strips > div {
+  transform: scaleY(var(--mj-strip, 0)) !important;
+  transform-origin: 50% 100% !important;
+  opacity: 1 !important;
+}
