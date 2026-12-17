@@ -327,6 +327,14 @@ header .logo svg.mj-wordmark {
   text-decoration: underline;
 }
 
+/* Short screens: the five links shrink so they all fit between the panel's paddings.
+   A sixth link needs 6.42 here (1.07 a line). */
+@media (min-width: 601px) {
+  .mjn__link {
+    font-size: min(clamp(42px, 5.4vw, 104px), calc((var(--mjn-h) - 4.5vw - 70px) / 5.35));
+  }
+}
+
 @media (max-width: 600px) {
   :root {
     --mjn-h: max(60svh, 430px); /* 430px: the least that holds the links and the small print */
