@@ -1,0 +1,87 @@
+/* Fonts and hero styling that the fonts branch adds on top of design/home.
+   The other additions are mj-order.css and mj-order.js (section order), their tags
+   in index.html, and the swapped "01 Selected work" / "02 About the edit" labels in
+   index.html and _nuxt/D51e8WyG*.js. Put these back after copying from design/home. */
+
+/* Text fonts: ABC Favorit (Dinamo) TRIAL files, for local evaluation only.
+   The trial EULA (s8.8) allows only deciding whether to buy and pitching
+   directions; the site needs a paid Dinamo web licence (WOFF2) before launch.
+   The files are git-ignored and loaded as OTF without conversion (s9).
+   This sheet loads after the site's own @font-face rules, so redefining the
+   same family names here swaps the font everywhere without touching the HTML:
+     Graphik      (body)          -> Favorit Book / Light
+     SemiSqueezed (headings)      -> Favorit Condensed Medium
+     Mono, GeistMono (labels)     -> Diatype Mono Regular */
+@font-face {
+  font-family: Graphik;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/dinamo-trial/ABCFavoritTrial-Book.otf") format("opentype");
+}
+
+@font-face {
+  font-family: Graphik;
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/dinamo-trial/ABCFavoritTrial-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: SemiSqueezed;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/dinamo-trial/ABCFavoritCondensedTrial-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: Mono;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/dinamo-trial/ABCDiatypeMonoTrial-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: GeistMono;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/dinamo-trial/ABCDiatypeMonoTrial-Regular.otf") format("opentype");
+}
+
+/* Hero tagline: Arizona Flare Light (Dinamo trial). */
+@font-face {
+  font-family: "MJ Arizona";
+  font-display: swap;
+  src: url("./fonts/dinamo-trial/ABCArizonaFlareTrial-Light.otf") format("opentype");
+}
+
+.mj-hero-subtitle {
+  font-family: "MJ Arizona", serif;
+  font-size: clamp(26px, 2.8vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  max-width: 7.9em; /* breaks after "The night ends." */
+}
+
+/* Hero without the big name: the logo already says it. The heading stays for
+   screen readers. */
+.mj-hero-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.mj-hero-copy {
+  grid-template-columns: 1fr;
+}
+
+/* No cursor hover effect: hide the site's original grid-squares cursor. */
+.cursor {
+  display: none !important;
+}
