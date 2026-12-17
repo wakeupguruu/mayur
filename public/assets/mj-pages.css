@@ -37,6 +37,13 @@
   }
 }
 
+/* Privacy and Service details: the title clears the larger logo, as on About. */
+@media (min-width: 601px) {
+  .static .wrapper > .marqueeText {
+    top: 6vw;
+  }
+}
+
 /* The site's entrance lifts the title in once the page is loaded. Until then it would stand
    there finished, and seem to arrive twice. (Shown after 6 s if that never comes.) */
 body:not(.loaded) .wrapper .marqueeText:not(.mj-talk *) .marqueeText__title {
