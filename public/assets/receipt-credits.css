@@ -1,0 +1,63 @@
+/* Receipt credits (receipt-credits.js): a quiet credits slip beside the lightbox player.
+   Same type and greys as the mosaic's timecode and tags. Prints once, then stays still. */
+.wm-rc{
+ --rc-w:clamp(200px,15vw,240px);
+ /* Text is dimmed, not the slip, so the solid paper hides the page behind it. */
+ --rc-ink:rgba(242,242,242,.72);
+ --rc-paper:#151515;
+ display:none;
+}
+
+@media (min-width:900px){
+ /* Player and receipt side by side, tops aligned, centred as one group. */
+ .wm-box.has-receipt{
+  grid-template-columns:auto var(--rc-w,clamp(200px,15vw,240px));
+  justify-content:center;align-content:center;align-items:start;
+  column-gap:clamp(20px,2vw,36px);
+ }
+ /* Give the receipt its column by narrowing the player's maximum width. */
+ .wm-box.has-receipt .wm-box__frame video{max-width:calc(92vw - clamp(200px,15vw,240px) - clamp(20px,2vw,36px))}
+ .wm-box.has-receipt .wm-box__frame iframe{width:min(calc(92vw - clamp(200px,15vw,240px) - clamp(20px,2vw,36px)),calc(80vh * 16 / 9))}
+ .wm-box.has-receipt .wm-box__frame[data-format="v"] iframe{width:min(calc(92vw - clamp(200px,15vw,240px) - clamp(20px,2vw,36px)),calc(80vh * 9 / 16))}
+
+ .wm-rc{
+  display:block;width:var(--rc-w);
+ }
+ .wm-rc:hover{--rc-ink:#f2f2f2}
+}
+
+.wm-rc__paper{
+ position:relative;
+ padding:16px 16px 22px;
+ background:var(--rc-paper);
+ border:1px solid rgba(255,255,255,.08);border-bottom:0;
+ color:var(--rc-ink);
+ font-family:var(--mono,monospace);font-size:11px;line-height:1.55;
+ text-transform:uppercase;letter-spacing:.03em;font-variant-numeric:tabular-nums;
+ /* Torn bottom edge. */
+ -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,
+  conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) bottom/10px 6px repeat-x;
+         mask:linear-gradient(#000 0 0) top/100% calc(100% - 6px) no-repeat,
+  conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) bottom/10px 6px repeat-x;
+}
+/* Scanlines, as on the work tiles. */
+.wm-rc__paper::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+}
+.wm-rc p{margin:0}
+.wm-rc__head{text-align:center;opacity:.55;margin-bottom:8px!important}
+.wm-rc__title{font-size:12px;margin-bottom:4px!important}
+.wm-rc__row{display:flex;justify-content:space-between;gap:12px}
+.wm-rc__row span:first-child{opacity:.55}
+.wm-rc__rule{border:0;border-top:1px dashed rgba(255,255,255,.22);margin:9px 0}
+.wm-rc__code{display:flex;justify-content:center;height:30px;margin:12px 0 4px;opacity:.8}
+.wm-rc__code i{display:block;height:100%;background:var(--rc-ink)}
+.wm-rc__clip{text-align:center;opacity:.55;letter-spacing:.2em}
+.wm-rc__foot{text-align:center;opacity:.4;margin-top:10px!important}
+
+/* Prints once, line by line, a moment after the player opens. */
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+ .wm-rc__paper{animation:wm-rc-print 1.1s steps(16,end) .7s both}
+}
+@keyframes wm-rc-print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
