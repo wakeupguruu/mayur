@@ -6,6 +6,7 @@
  */
 export const SITE_PAGES = {
   "/": "/index.html",
+  "/work": "/work.html",
   "/about": "/pxpush-about.html",
   "/journal": "/pxpush-journal.html",
   "/lets-talk": "/pxpush-start.html",
