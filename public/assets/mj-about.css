@@ -1,0 +1,249 @@
+/* About page, matched to the homepage. Loads after mj-pages.css. */
+
+/* No photos. Hidden here because Nuxt owns the element. */
+.about .team__imageFrame {
+  display: none !important;
+}
+
+/* Opening: one full screen on every device, held still for a moment while the three lines at
+   the bottom rise to the paragraph. The title belongs to it, so it never stays behind the sections below.
+   mj-about.js moves the title inside and adds the bottom row. */
+.about .wrapper > .marqueeText,
+#__nuxt .about__intro .marqueeText {
+  position: absolute !important;
+  top: 6vw;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.about .about__intro {
+  --title-end: 19.2vw; /* the line under the title */
+  --row: calc(3vw + 46px); /* bottom row */
+  height: 160vh;
+  height: 160svh;
+  padding: 0;
+}
+
+.about .about__intro .section__header,
+.about .about__intro > .topOverlay {
+  display: none;
+}
+
+/* The text stands a little above the middle, where there is height to spare. */
+#__nuxt .about__intro > .layout {
+  position: sticky;
+  top: 0;
+  align-content: center;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--title-end);
+  padding-bottom: calc(var(--row) + clamp(0px, (100vh - 46vw) * .35, 16vh));
+}
+
+.about .about__intro p.lead {
+  margin-bottom: 0;
+  font-size: max(2.8vw, min(3.5vw, 5.3vh)); /* larger on taller screens */
+}
+
+.mj-about-row {
+  position: absolute;
+  right: 3vw;
+  bottom: 3vw;
+  left: 3vw;
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+}
+
+.mj-about-row > span {
+  width: 33%;
+}
+
+.mj-about-row ul {
+  display: flex;
+  gap: 1vw;
+  width: 66%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mj-about-row li {
+  flex: 1;
+  padding-top: 12px;
+  font-size: 1.3em;
+  transform: translateY(calc(var(--mj-up, 0) * -1px));
+  border-top: var(--borderFade);
+}
+
+.mj-about-row > span {
+  align-self: flex-end;
+  overflow: hidden;
+}
+
+/* "Scroll" leaves upwards and its arrow drops away as soon as the visitor scrolls. */
+.mj-about-row b {
+  display: inline-block;
+  font-weight: inherit;
+  opacity: calc(1 - var(--mj-gone, 0));
+  transform: translateY(calc(var(--mj-gone, 0) * -120%));
+}
+
+.mj-about-row b + b {
+  transform: translateY(calc(var(--mj-gone, 0) * 120%));
+}
+
+/* Paragraphs: the arrow sits in the gap before the first word, not on top of it. */
+.about p.lead.lead__indent.ve-reveal > .ve-word:first-child {
+  margin-left: var(--lead-indent);
+}
+
+/* Blue section: small titles in the logo lettering, like the big ones, with the same space
+   above and below the letters. No empty screen where the photos were. */
+.about .team__founderHeader h3 {
+  --shift: -.155em; /* centres the capitals in their line */
+  position: relative;
+  top: var(--shift);
+  font-family: "Westgate", sans-serif;
+  font-size: 7vw;
+  font-weight: 700;
+  line-height: .69; /* exactly as high as a capital */
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.about .team__founderHeader {
+  padding: 1.7vw 0;
+}
+
+/* Drawn by mj-about.js, in step with the big titles. */
+.about .team__founderHeader {
+  clip-path: inset(0 calc((1 - var(--mj-in, 0)) * 100%) 0 0) !important;
+}
+
+/* The questions stand on the homepage's slate grey, so the strips into the black footer show. */
+.about {
+  --lightgrey: #555d60;
+}
+
+.about .faqs {
+  --background: var(--lightgrey);
+  --color-bg-overlay: #111;
+  position: relative;
+  background: var(--lightgrey);
+  color: var(--primarycolor);
+}
+
+.about .faqs .opacity__50 {
+  opacity: .8;
+}
+
+.about .faqs .more {
+  opacity: .6;
+}
+
+/* Pointing at a question: the bar that slides in is black, with white text on top. Only when
+   the mouse itself moves there, not when the page scrolls under it (mj-pointer.js). */
+#__nuxt .faqs .accordion li {
+  isolation: isolate;
+}
+
+#__nuxt .faqs .accordion li::before {
+  z-index: 0;
+  background-color: #111;
+  mix-blend-mode: normal;
+  transform: scaleY(0);
+  transition: transform .2s ease-out;
+}
+
+@media (hover: hover) {
+  html:not(.mj-scrolling) #__nuxt .faqs .accordion li:not(.selected):hover {
+    color: #fff;
+  }
+
+  html:not(.mj-scrolling) #__nuxt .faqs .accordion li:not(.selected):hover::before {
+    transform: scaleY(1);
+  }
+
+  html:not(.mj-scrolling) #__nuxt .faqs .accordion li:not(.selected):hover :is(.opacity__50, .more) {
+    opacity: 1;
+  }
+}
+
+.about .faqs > .overlay {
+  bottom: -1px; /* no hairline above the footer */
+}
+
+.about .team > .overlay {
+  --color-bg-overlay: var(--lightgrey);
+}
+
+.about .team__founder {
+  min-height: 0;
+  padding-bottom: 6vw;
+}
+
+.about .team {
+  padding-bottom: 10vw;
+}
+
+/* Upright tablets have a lot of height to fill. */
+@media (min-width: 601px) and (max-aspect-ratio: 1/1) {
+  .about .about__intro p.lead {
+    font-size: 5vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .about .wrapper > .marqueeText,
+  #__nuxt .about__intro .marqueeText {
+    top: 84px;
+  }
+
+  .about .about__intro {
+    --title-end: calc(92px + 19.8vw); /* top, then the lines of mj-pages.css */
+    --row: 70px;
+  }
+
+  .mj-about-row li {
+    font-size: 1.15em;
+  }
+
+  #__nuxt .about__intro > .layout {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+
+  .about .about__intro p.lead {
+    font-size: min(30px, 3.6vh);
+  }
+
+  .about .about__intro .layout__third.monospace {
+    padding-bottom: 24px;
+  }
+
+  .mj-about-row {
+    right: 20px;
+    bottom: 24px;
+    left: 20px;
+  }
+
+  .mj-about-row > span {
+    display: none;
+  }
+
+  .mj-about-row ul {
+    gap: 10px;
+    width: 100%;
+  }
+
+  .about .team__founderHeader h3 {
+    font-size: 15.5vw;
+  }
+
+  .about .team__founderHeader {
+    padding: 18px 0;
+  }
+}
