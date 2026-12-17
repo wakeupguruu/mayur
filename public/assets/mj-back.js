@@ -47,6 +47,11 @@
     if (stray) sync();
   }, true);
 
+  // Arriving at a page with the browser's Back or Forward shows it from the top, not where it was
+  // left. Closing the menu or a video with Back stays on the page, so it is not affected.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  addEventListener('pageshow', (e) => { if (e.persisted) scrollTo(0, 0); }); // kept in memory as it was
+
   window.MJBack = {
     // url: address while it is open. under: address to go back to, if not the current one.
     open(close, { url, under } = {}) {
