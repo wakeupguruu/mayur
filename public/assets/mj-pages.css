@@ -37,6 +37,17 @@
   }
 }
 
+/* The site's entrance lifts the title in once the page is loaded. Until then it would stand
+   there finished, and seem to arrive twice. (Shown after 6 s if that never comes.) */
+body:not(.loaded) .wrapper .marqueeText:not(.mj-talk *) .marqueeText__title {
+  visibility: hidden;
+  animation: mj-title-fallback 0s 6s forwards;
+}
+
+@keyframes mj-title-fallback {
+  to { visibility: visible; }
+}
+
 /* Strips between sections, as on the homepage: mj-strips.js sets how far each has closed. */
 #__nuxt .mj-strips {
   z-index: 11;
