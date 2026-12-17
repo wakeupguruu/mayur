@@ -1,0 +1,57 @@
+/* Homepage design changes on the design/home branch. */
+
+/* Logo font: Westgate Bold by Giang Nguyen, Behalf Studio / Republish
+   (SIL Open Font License, from Westgate-v2.0-1.zip). */
+@font-face {
+  font-family: "Westgate";
+  src: url("./fonts/Westgate-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+/* "MAYUR GRAPHIXER" inside the header, intro and footer wordmark masks.
+   The mask box is 1130 x 185 (x 40..1170, y 438..623). The name is 4.587em wide
+   and its ink is 0.69em tall, so 244px fills it; the shift centres it vertically. */
+.mj-name {
+  font-family: "Westgate", sans-serif;
+  font-size: 244px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transform: translateY(25.5px);
+}
+
+/* Scrolling name strip: sized so the letters keep the strip's original height. */
+.mj-marquee-wordmark {
+  width: 52.8vw;
+}
+
+@media (max-width: 600px) {
+  .mj-marquee-wordmark {
+    width: 79vw;
+  }
+}
+
+/* Hero: remove the "Video That Holds Your Attention" marquee strip (and its
+   top and bottom rules). It is position: fixed, so nothing else moves. */
+.homeHeroIntro > .marqueeText {
+  display: none !important;
+}
+
+/* Hero: remove the 3D chrome monogram. Hidden here rather than cut from the
+   markup, because Nuxt owns that element. pxpush-local.js skips loading it. */
+.home .logo3d--hero {
+  display: none !important;
+}
+
+/* Film package frame: a brand film (film-package.js) instead of the still images. */
+section .branding__image {
+  display: none;
+}
+
+.mj-film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
