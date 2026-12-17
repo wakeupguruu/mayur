@@ -21,7 +21,8 @@ window.MJStrips = (function () {
         const each = slow ? 0.1 : 0.04;
         // A join that is already on screen when the page opens starts from there.
         // The slow ones start before that, so strips show before the footer does.
-        const from = Math.min(height * (slow ? 1.35 : 1), bottom + scrollY);
+        const start = Number(join.dataset.mjStart) || (slow ? 1.35 : 1); // screen heights
+        const from = Math.min(height * start, bottom + scrollY);
         const distance = slow ? height * 1.1 : Math.min(height * 0.8, from);
         // Closed strips overlap by 3%, or the section behind shows through as hairlines.
         const last = join.children.length - 1;
