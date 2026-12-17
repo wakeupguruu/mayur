@@ -136,6 +136,7 @@ h4[data-mj-benefit-random-reveal] .mj-benefit-word{
 }
 </style>
 <link rel="stylesheet" href="./assets/video-editor-motion.css">
+<link rel="preload" href="./assets/fonts/Westgate-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./assets/mj-design.css">
 <style id="mj-hero-title-case">.homeHeroIntro > .marqueeText .marqueeText__name{text-transform:capitalize}</style>
 <style id="mj-hero-taper-style">
 /* Keep the hero anchored while its text and frame fade together. */
@@ -230,16 +231,16 @@ h4[data-mj-benefit-random-reveal] .mj-benefit-word{
 <script>window.__NUXT__={};window.__NUXT__.config={public:{gtag:{enabled:false,initMode:"auto",id:"",initCommands:[],config:{},tags:[],loadingStrategy:"defer",url:""},content:{wsUrl:""},mdc:{components:{prose:true,map:{}},headings:{anchorLinks:{h1:false,h2:false,h3:false,h4:false,h5:false,h6:false}}}},app:{baseURL:window.PXLocal.base,buildId:"f03bfce6-d120-43b3-935f-067703ad0aa0",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script id="mj-home-wordmark-guard">
 (function(){
  'use strict';
- const headerContent="\u003ctitle>Mayur Graphixer\u003c/title>\u003cdefs>\u003cfilter id=\"mj-graphixer-header-ink\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" color-interpolation-filters=\"sRGB\">\u003cfeColorMatrix type=\"matrix\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.2126 -.7152 -.0722 0 1\"/>\u003cfeComponentTransfer>\u003cfeFuncA type=\"linear\" slope=\"1.3\" intercept=\"-.08\"/>\u003c/feComponentTransfer>\u003c/filter>\u003cmask id=\"mj-graphixer-header-mask\" maskUnits=\"userSpaceOnUse\" x=\"40\" y=\"438\" width=\"1370\" height=\"185\" style=\"mask-type:alpha\">\u003cimage href=\"./Mayur-Graphixer-Wordmark.png\" x=\"0\" y=\"0\" width=\"1448\" height=\"1086\" filter=\"url(#mj-graphixer-header-ink)\"/>\u003c/mask>\u003c/defs>\u003crect x=\"40\" y=\"438\" width=\"1370\" height=\"185\" fill=\"currentColor\" mask=\"url(#mj-graphixer-header-mask)\"/>";
- const footerContent="\u003ctitle>Mayur Graphixer\u003c/title>\u003cdefs>\u003cfilter id=\"mj-graphixer-footer-ink\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" color-interpolation-filters=\"sRGB\">\u003cfeColorMatrix type=\"matrix\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.2126 -.7152 -.0722 0 1\"/>\u003cfeComponentTransfer>\u003cfeFuncA type=\"linear\" slope=\"1.3\" intercept=\"-.08\"/>\u003c/feComponentTransfer>\u003c/filter>\u003cmask id=\"mj-graphixer-footer-mask\" maskUnits=\"userSpaceOnUse\" x=\"40\" y=\"438\" width=\"1370\" height=\"185\" style=\"mask-type:alpha\">\u003cimage href=\"./Mayur-Graphixer-Wordmark.png\" x=\"0\" y=\"0\" width=\"1448\" height=\"1086\" filter=\"url(#mj-graphixer-footer-ink)\"/>\u003c/mask>\u003c/defs>\u003crect x=\"40\" y=\"438\" width=\"1370\" height=\"185\" fill=\"currentColor\" mask=\"url(#mj-graphixer-footer-mask)\"/>";
+ const headerContent="\u003ctitle>Mayur Graphixer\u003c/title>\u003cdefs>\u003cfilter id=\"mj-graphixer-header-ink\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" color-interpolation-filters=\"sRGB\">\u003cfeColorMatrix type=\"matrix\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.2126 -.7152 -.0722 0 1\"/>\u003cfeComponentTransfer>\u003cfeFuncA type=\"linear\" slope=\"1.3\" intercept=\"-.08\"/>\u003c/feComponentTransfer>\u003c/filter>\u003cmask id=\"mj-graphixer-header-mask\" maskUnits=\"userSpaceOnUse\" x=\"40\" y=\"438\" width=\"1130\" height=\"185\" style=\"mask-type:alpha\">\u003ctext class=\"mj-name\" x=\"605\" y=\"588\" text-anchor=\"middle\" fill=\"#fff\">MAYUR GRAPHIXER</text>\u003c/mask>\u003c/defs>\u003crect x=\"40\" y=\"438\" width=\"1130\" height=\"185\" fill=\"currentColor\" mask=\"url(#mj-graphixer-header-mask)\"/>";
+ const footerContent="\u003ctitle>Mayur Graphixer\u003c/title>\u003cdefs>\u003cfilter id=\"mj-graphixer-footer-ink\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" color-interpolation-filters=\"sRGB\">\u003cfeColorMatrix type=\"matrix\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.2126 -.7152 -.0722 0 1\"/>\u003cfeComponentTransfer>\u003cfeFuncA type=\"linear\" slope=\"1.3\" intercept=\"-.08\"/>\u003c/feComponentTransfer>\u003c/filter>\u003cmask id=\"mj-graphixer-footer-mask\" maskUnits=\"userSpaceOnUse\" x=\"40\" y=\"438\" width=\"1130\" height=\"185\" style=\"mask-type:alpha\">\u003ctext class=\"mj-name\" x=\"605\" y=\"588\" text-anchor=\"middle\" fill=\"#fff\">MAYUR GRAPHIXER</text>\u003c/mask>\u003c/defs>\u003crect x=\"40\" y=\"438\" width=\"1130\" height=\"185\" fill=\"currentColor\" mask=\"url(#mj-graphixer-footer-mask)\"/>";
  let frame=0;
  function apply(svg,kind){
   const prefix='mj-graphixer-'+kind;
   if(svg.dataset.mjGraphixer===kind&&svg.querySelector('rect[mask="url(#'+prefix+'-mask)"]'))return;
   // Update in place so the existing footer trail animation retains its SVG references.
   svg.innerHTML=kind==='header'?headerContent:footerContent;
-  svg.setAttribute('width','1370');svg.setAttribute('height','185');
-  svg.setAttribute('viewBox','40 438 1370 185');
+  svg.setAttribute('width','1130');svg.setAttribute('height','185');
+  svg.setAttribute('viewBox','40 438 1130 185');
   svg.setAttribute('role','img');svg.setAttribute('aria-label','Mayur Graphixer');
   svg.dataset.mjGraphixer=kind;
   if(!svg.classList.contains('footer__logo--trail'))svg.dataset.odId='home-'+kind+'-graphixer-wordmark';
@@ -445,7 +446,7 @@ h4[data-mj-benefit-random-reveal] .mj-benefit-word{
 <script id="mj-intro-graphixer-guard">
 (function(){
  'use strict';
- const artwork="\u003ctitle>Mayur Graphixer\u003c/title>\u003cdefs>\u003cfilter id=\"mj-graphixer-intro-0-ink\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" color-interpolation-filters=\"sRGB\">\u003cfeColorMatrix type=\"matrix\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.2126 -.7152 -.0722 0 1\"/>\u003cfeComponentTransfer>\u003cfeFuncA type=\"linear\" slope=\"1.3\" intercept=\"-.08\"/>\u003c/feComponentTransfer>\u003c/filter>\u003cmask id=\"mj-graphixer-intro-0-mask\" maskUnits=\"userSpaceOnUse\" x=\"40\" y=\"438\" width=\"1370\" height=\"185\" style=\"mask-type:alpha\">\u003cimage href=\"./Mayur-Graphixer-Wordmark.png\" x=\"0\" y=\"0\" width=\"1448\" height=\"1086\" filter=\"url(#mj-graphixer-intro-0-ink)\"/>\u003c/mask>\u003c/defs>\u003crect x=\"40\" y=\"438\" width=\"1370\" height=\"185\" fill=\"currentColor\" mask=\"url(#mj-graphixer-intro-0-mask)\"/>";
+ const artwork="\u003ctitle>Mayur Graphixer\u003c/title>\u003cdefs>\u003cfilter id=\"mj-graphixer-intro-0-ink\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" color-interpolation-filters=\"sRGB\">\u003cfeColorMatrix type=\"matrix\" values=\"0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.2126 -.7152 -.0722 0 1\"/>\u003cfeComponentTransfer>\u003cfeFuncA type=\"linear\" slope=\"1.3\" intercept=\"-.08\"/>\u003c/feComponentTransfer>\u003c/filter>\u003cmask id=\"mj-graphixer-intro-0-mask\" maskUnits=\"userSpaceOnUse\" x=\"40\" y=\"438\" width=\"1130\" height=\"185\" style=\"mask-type:alpha\">\u003ctext class=\"mj-name\" x=\"605\" y=\"588\" text-anchor=\"middle\" fill=\"#fff\">MAYUR GRAPHIXER</text>\u003c/mask>\u003c/defs>\u003crect x=\"40\" y=\"438\" width=\"1130\" height=\"185\" fill=\"currentColor\" mask=\"url(#mj-graphixer-intro-0-mask)\"/>";
  let frame=0;
  function install(){
   const track=document.querySelector('#intro .marqueeText__track');if(!track)return;
@@ -455,8 +456,8 @@ h4[data-mj-benefit-random-reveal] .mj-benefit-word{
     const prefix='mj-graphixer-intro-'+index;
     if(svg.dataset.mjIntroGraphixer===String(index)&&svg.querySelector('rect[mask="url(#'+prefix+'-mask)"]'))return;
     svg.innerHTML=artwork.replaceAll('mj-graphixer-intro-0',prefix);
-    svg.setAttribute('width','1370');svg.setAttribute('height','185');
-    svg.setAttribute('viewBox','40 438 1370 185');
+    svg.setAttribute('width','1130');svg.setAttribute('height','185');
+    svg.setAttribute('viewBox','40 438 1130 185');
     svg.setAttribute('aria-label','Mayur Graphixer');svg.setAttribute('role','img');
     svg.dataset.mjIntroGraphixer=String(index);svg.dataset.odId='intro-graphixer-wordmark-'+index;
     svg.parentElement.setAttribute('aria-label','Mayur Graphixer');
