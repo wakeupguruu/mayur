@@ -134,3 +134,31 @@
   }
 }
 
+/* The cards stack with CSS on every screen. The site's own script did it only in desktop browsers,
+   parked the first card under the logo and let go before the last card had landed. */
+#__nuxt .benefits__items--item {
+  --slot: 1;
+  --step: max(10lvh, 48px, 6.2vw); /* room for one title line, tails of g and y included */
+  --hold: calc((5 - var(--slot)) * var(--step)); /* so all five leave together; takes up no room */
+  position: sticky;
+  z-index: 3; /* above the section's top shade */
+  top: calc(max(10lvh, 72px) + (var(--slot) - 1) * var(--step) + 6px); /* below the logo */
+  margin-bottom: var(--hold);
+  transform: none !important;
+}
+
+#__nuxt .benefits__items--item + .benefits__items--item {
+  margin-top: calc(-1 * var(--step) - var(--hold));
+}
+
+#__nuxt .benefits__items--item:nth-child(2) { --slot: 2; }
+#__nuxt .benefits__items--item:nth-child(3) { --slot: 3; }
+#__nuxt .benefits__items--item:nth-child(4) { --slot: 4; }
+#__nuxt .benefits__items--item:nth-child(5) { --slot: 5; }
+
+/* Room for the last card to land before the strips start (mj-order.js: 1.35 screens). */
+#__nuxt .benefits__items::after {
+  content: "";
+  display: block;
+  height: max(0px, calc(90lvh - 320px));
+}
