@@ -40,6 +40,7 @@
     const tiles = stage.querySelector('.mj-notes__tiles');
     let open = -1;
     let closing = false;
+    let leaveStep = () => {}; // tells mj-back.js that the note has closed
 
     // Inside the note, the place of a tile.
     const place = (index) => {
@@ -77,6 +78,7 @@
     function show(index) {
       if (open >= 0) return;
       note.hidden = false;
+      leaveStep = MJBack.open(hide, { url: list[index].file, under: '/journal' });
       fill(index);
       tiles.inert = true;
       note.focus({ preventScroll: true });
@@ -88,7 +90,7 @@
       if (open < 0 || closing) return;
       closing = true;
       const index = open;
-      history.replaceState(history.state, '', '/journal');
+      leaveStep(); // and with it goes the note's address
       play(page, { opacity: [1, 0] }, { duration: 180, fill: 'forwards' });
       await grow(index, true);
       page.getAnimations().forEach((a) => a.cancel());
