@@ -272,7 +272,8 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 0, 0, .35) transparent;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: contain; /* sideways stays free for the Back swipe */
+  overscroll-behavior-x: auto !important; /* the site's scroller sets contain */
   padding: clamp(8px, 1.2vh, 24px) clamp(16px, 2vw, 40px) 16px;
 }
 
