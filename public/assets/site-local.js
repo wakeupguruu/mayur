@@ -53,7 +53,7 @@
  window.SiteLocal={base,mountForm(){window.SiteLocal.hydrated=true;if(talk)history.replaceState(history.state,'',talk+location.search+location.hash);mountForm(true);}};
  // The video far down the homepage is fetched and started only as it comes near. It is never
  // paused from here: the site moves it about as it scrolls.
- addEventListener('DOMContentLoaded',()=>{const near=new IntersectionObserver(all=>all.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);e.target.querySelectorAll('video[data-mj-near]').forEach(v=>v.play().catch(()=>{}));}),{rootMargin:'300% 0%'});document.querySelectorAll('video[data-mj-near]').forEach(v=>near.observe(v.closest('section')||v.parentElement));});
+ addEventListener('DOMContentLoaded',()=>{const near=new IntersectionObserver(all=>all.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);e.target.querySelectorAll('video[data-mj-near]').forEach(v=>v.play().catch(()=>{}));}),{rootMargin:'100% 0%'});const watch=()=>document.querySelectorAll('video[data-mj-near]').forEach(v=>near.observe(v.closest('section')||v.parentElement));Promise.resolve(window.MJLoad&&window.MJLoad.hero).then(watch);});
  addEventListener('DOMContentLoaded',()=>{inspect();new MutationObserver(inspect).observe(document.body,{childList:true,subtree:true});setTimeout(ensureReadable,2200);});
  // Full document navigation uses local screen files; this also survives a refresh.
  document.addEventListener('click',function(event){

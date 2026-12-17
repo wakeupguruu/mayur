@@ -29,13 +29,13 @@
   const media = document.createElement('div');
   media.className = 'mj-hero-media';
   media.setAttribute('aria-hidden', 'true');
-  const video = document.createElement('video');
+  let video = document.createElement('video'); // swapped for the sharper copy, see upgrade()
   video.muted = video.loop = video.playsInline = true;
   video.preload = reduced.matches ? 'none' : 'auto';
   function pickCut() {
     const cut = portrait.matches ? REEL_PORTRAIT : REEL;
     video.poster = cut + '.webp';
-    video.src = cut + '.mp4';
+    video.src = cut + '.mp4?v=2'; // raise after replacing the file
   }
   pickCut();
   video.tabIndex = -1;
@@ -62,6 +62,31 @@
     subtitle.append(line, ' ');
   });
   copy.append(title, subtitle);
+
+  // mj-load.js hands over the 1080p film once it is wholly here. It takes over where the loop
+  // starts again: the old film holds its last frame until the new one is showing, so nothing
+  // blinks or waits.
+  function upgrade(url) {
+    if (portrait.matches || reduced.matches) return;
+    const sharp = document.createElement('video');
+    sharp.muted = sharp.loop = sharp.playsInline = true;
+    sharp.preload = 'auto';
+    sharp.tabIndex = -1;
+    sharp.style.opacity = '0';
+    sharp.src = url;
+    sharp.addEventListener('canplaythrough', () => {
+      const soft = video;
+      soft.after(sharp);
+      soft.loop = false;
+      soft.addEventListener('ended', () => {
+        if (portrait.matches) { soft.loop = true; sharp.remove(); sync(); return; } // turned upright meanwhile
+        sharp.addEventListener('playing', () => { sharp.style.opacity = ''; soft.remove(); soft.removeAttribute('src'); soft.load(); }, { once: true });
+        video = sharp;
+        sync();
+      }, { once: true });
+    }, { once: true });
+  }
+  window.MJHero = { upgrade };
 
   function sync() {
     if (visible && !reduced.matches) video.play().catch(() => {});

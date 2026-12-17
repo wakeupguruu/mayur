@@ -177,6 +177,7 @@
     let smooth = 0;
     const WAIT_AT = 650; // the logo has appeared and not yet moved
     const LATEST = 1800; // ms after the address was opened: rise by now, settled or not
+    const PATIENCE = 4500; // and this much longer at most, while the title film is still arriving (mj-load.js)
     const tick = (now) => {
       if (done) return;
       // A busy page slows the animation down instead of making it jump.
@@ -186,7 +187,8 @@
       // while the logo stands still, then rise once the frames arrive on time again.
       const started = document.body.classList.contains('loaded');
       smooth = started && step < 40 ? smooth + 1 : 0;
-      if (clock > WAIT_AT && smooth < 8 && performance.now() < LATEST) clock = WAIT_AT;
+      const short = !!window.MJLoad && !window.MJLoad.ready() && performance.now() < PATIENCE;
+      if (clock > WAIT_AT && ((smooth < 8 && performance.now() < LATEST) || short)) clock = WAIT_AT;
       // Past the limit, skip what is left of the wait: a busy page counts the clock slowly.
       if (performance.now() >= LATEST) clock = Math.max(clock, WAIT_AT);
       last = now;

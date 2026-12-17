@@ -1,7 +1,7 @@
 // Smoke-checks a running server (npm run dev / npm start):
 //   - every site route returns the right HTML document
 //   - every local asset referenced by those documents resolves
-//   - unknown routes fall through to the React 404 page
+//   - unknown routes get the 404 page
 // Usage: node scripts/verify-site.mjs [baseUrl]   (default http://localhost:3000)
 import { SITE_PAGES } from "../next.config.mjs";
 
@@ -39,7 +39,7 @@ console.log(`  ✓ ${ok}/${assets.size} referenced local assets resolve`);
 const missing = await fetch(new URL("/definitely-not-a-page", base));
 const body = await missing.text();
 if (missing.status !== 404 || !body.includes("make the cut.")) fail(`404 page → HTTP ${missing.status}`);
-else console.log("  ✓ unknown routes render the React 404 page");
+else console.log("  ✓ unknown addresses show the 404 page");
 
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed against ${base}`);

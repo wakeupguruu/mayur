@@ -31,6 +31,12 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // Films, pictures and fonts: kept for a day, then shown from the saved copy while a newer
+      // one is fetched in the background. Without this every visit asks the server again.
+      ...["/img/:path*", "/assets/fonts/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      })),
       {
         source: "/_nuxt/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

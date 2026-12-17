@@ -1,3 +1,23 @@
+// The "page not found" screen, sent as a finished page like the others, so it shows at once.
+// Site pages are rewritten to /public documents before routing (next.config.mjs) and static
+// files are served from /public first, so only genuinely unknown addresses arrive here.
+const PAGE = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1a1a">
+<meta name="robots" content="noindex">
+<title>404, media offline | Mayur Joshi</title>
+<link rel="icon" href="/favicon.png">
+<script src="/assets/mj-curtain.js" data-arrive></script>
+<script src="/assets/mj-back.js"></script>
+<link rel="stylesheet" href="/assets/mj-nav.css">
+<link rel="stylesheet" href="/assets/mj-fonts-cinematic.css">
+<style>
+:root { --primarycolor: #bababa; --black: #111; --border: 1px solid hsla(0, 0%, 100%, 0.7); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #1a1a1a; color: var(--primarycolor); -webkit-font-smoothing: antialiased; }
 @font-face {
   font-family: "MJ Title";
   src: url("/assets/fonts/Westgate-Bold.woff2") format("woff2");
@@ -27,7 +47,6 @@
   display: flex;
   flex-direction: column;
   gap: clamp(14px, 2.4vh, 28px);
-  /* out of sight until the page-change screen is up, so it does not flash first */
   animation: appear 0s 0.6s both;
   min-height: 100vh;
   min-height: 100svh;
@@ -167,11 +186,6 @@
   outline: none;
 }
 
-@keyframes appear {
-  from {
-    visibility: hidden;
-  }
-}
 
 @media (max-width: 600px) {
   .page {
@@ -200,4 +214,38 @@
   .screen {
     background: url("/img/home/reel.webp") center / cover;
   }
+}
+</style>
+<script src="/assets/mj-nav.js" data-mode="button" defer></script>
+<script src="/assets/mj-404.js" defer></script>
+<script src="/assets/mj-credits.js" defer></script>
+</head>
+<body>
+<main class="page">
+      <header class="top">
+        <a href="/" class="name">Mayur Graphixer</a>
+        <p class="code" aria-hidden="true">TC 00:04:04:00</p>
+      </header>
+
+      <section class="stage">
+        <div class="screen" aria-hidden="true">
+          <video class="reel" autoplay muted loop playsinline poster="/img/home/reel.webp">
+            <source src="/img/home/reel-portrait.mp4" type="video/mp4" media="(max-aspect-ratio: 1/1)">
+            <source src="/img/home/reel.mp4" type="video/mp4">
+          </video>
+          <div class="number">404</div>
+        </div>
+        <h1 class="title">This one didn't make the cut.</h1>
+        <p class="copy">The page you asked for is offline, moved or never shot.</p>
+        <a href="/" class="back">
+          Back to home <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+</main>
+</body>
+</html>
+`;
+
+export function GET() {
+  return new Response(PAGE, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }

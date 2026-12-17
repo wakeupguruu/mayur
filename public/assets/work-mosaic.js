@@ -83,6 +83,9 @@
   if(item[key]&&!/^https?:/.test(item[key]))item[key]+='?v='+VERSION;
  }));
 
+ // For mj-load.js, which fetches these ahead of time on the homepage.
+ window.MJReels={shown:ITEMS,other:ALL?[]:MORE.map(item=>({poster:item.poster+'?v='+VERSION,preview:item.preview+'?v='+VERSION}))};
+
  const FPS=25,SLATS=6;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const noHover=matchMedia('(hover: none)');
@@ -221,7 +224,8 @@
   function stop(tile){
    const video=tile.querySelector('video');
    video.pause();
-   try{video.currentTime=0;}catch(e){}
+   // Drop the file as well, so a half-loaded preview does not slow down what comes next.
+   video.removeAttribute('src');video.load();
    tile.classList.remove('is-playing');
    setText(tile.querySelector('.wm__time'),timecode(ITEMS[tile.dataset.index].duration||0));
    if(current===tile)current=null;
@@ -301,6 +305,9 @@
    box.innerHTML='<button class="wm-box__close" type="button">Close ✕</button><div class="wm-box__frame" data-format="'+(item.format==='v'?'v':'h')+'">'+player+'<div class="wm-box__bar"><span>'+esc(item.title)+'</span><span>'+esc(item.role)+'</span></div></div>';
    const previousOverflow=document.documentElement.style.overflow;
    document.documentElement.style.overflow='hidden';
+   // Everything else that was playing waits until the film is closed.
+   const others=[...document.querySelectorAll('video')].filter(v=>!v.paused&&!box.contains(v));
+   others.forEach(v=>v.pause());
    document.body.appendChild(box);
    requestAnimationFrame(()=>box.classList.add('is-open'));
    const controls=embed?null:wirePlayer(box.querySelector('.wm-pl'));
@@ -330,7 +337,7 @@
     document.documentElement.style.overflow=previousOverflow;
     box.classList.remove('is-open');
     video?.pause();
-    const done=()=>{box.remove();tile.classList.remove('is-away');};
+    const done=()=>{box.remove();tile.classList.remove('is-away');others.forEach(v=>v.play().catch(()=>{}));};
     if(reduced.matches)setTimeout(done,300);
     else{
      box.classList.add('is-flying');

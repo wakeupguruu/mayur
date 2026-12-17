@@ -80,7 +80,7 @@
       // for a few frames in a row to arrive on time.
       smooth = ready && now - last < 40 ? smooth + 1 : 0;
       last = now;
-      if (smooth < 6 && waited < 3500) { requestAnimationFrame(check); return; }
+      if (smooth < 6 && waited < 1500) { requestAnimationFrame(check); return; }
       slide('0%', '100%', 650).then(() => {
         curtain.classList.remove('is-on');
         clear();
@@ -100,7 +100,14 @@
       leaving = true;
       waiting += 1;
       cover();
-      slide('100%', '0%', 500).then(() => location.assign(url), () => location.assign(url));
+      // Once covered: stop the downloads made ahead of time so the next page has the connection,
+      // and ask again if it has not arrived after a while, instead of leaving a dark screen.
+      const leave = () => {
+        dispatchEvent(new Event('mj:leave'));
+        location.assign(url);
+        setTimeout(() => { if (leaving) location.assign(url); }, 8000);
+      };
+      slide('100%', '0%', 500).then(leave, leave);
     },
   };
 

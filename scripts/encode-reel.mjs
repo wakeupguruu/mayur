@@ -95,11 +95,11 @@ const part = (name, frames, args, graph) => {
   if (got !== frames) throw new Error(`${name}: expected ${frames} frames, got ${got}`);
   return out;
 };
-const assemble = (name, parts, crf, kbps) => {
+const assemble = (name, parts, crf, kbps, filter = "null") => {
   const list = join(tmp, name + ".txt");
   writeFileSync(list, parts.map((p) => `file '${p.replaceAll("\\", "/")}'`).join("\n"));
   const out = join(home, name + ".mp4");
-  ffmpeg("-f", "concat", "-safe", "0", "-i", list, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-maxrate", kbps + "k", "-bufsize", kbps * 2 + "k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-map_metadata", "-1", out);
+  ffmpeg("-f", "concat", "-safe", "0", "-i", list, "-an", "-vf", filter, "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-maxrate", kbps + "k", "-bufsize", kbps * 2 + "k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-map_metadata", "-1", out);
   ffmpeg("-i", out, "-frames:v", "1", "-c:v", "libwebp", "-quality", "80", join(home, name + ".webp"));
   console.log("  ✓ " + name);
 };
@@ -114,10 +114,10 @@ try {
     const stack = beat.trio.map((_, p) => `[b${p}][p${p}]overlay=x=${p * 640}:eof_action=repeat` + (p < 2 ? `[b${p + 1}]` : ""));
     return part("w" + i, TRIO, [before, ...beat.trio].flatMap(open), [under, ...panels, ...stack].join(";"));
   });
-  assemble("reel", wide, 25, 3500);
+  assemble("reel", wide, 26, 1900, "scale=1280:-2"); // light enough to play while it downloads
 
   const tall = REEL.flatMap((beat) => beat.trio ?? [beat]).map((shot, i) => part("p" + i, PORTRAIT, open(shot), `[0:v]${fill(shot, 720, 1280)},${at(0)}`));
-  assemble("reel-portrait", tall, 26, 2000);
+  assemble("reel-portrait", tall, 28, 1200);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }
