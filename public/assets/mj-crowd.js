@@ -122,6 +122,7 @@
       const widest = Math.max(...words.map((word) => word.width)) / 1000;
       // Small enough for a whole row of names to be up side by side, where there is room.
       const em = Math.max(width <= 600 ? 26 : 30, Math.min(64, width * 0.032, (width / perRow * 0.96 - 20) / widest));
+      let above = 0; // how far the highest name reaches over the top of the crowd
       stars = artists.map((li, i) => {
         const word = words[i];
         const el = document.createElement('div');
@@ -133,11 +134,14 @@
         const h = (0.71 + NAME_MAX) * em + 16;
         const left = Math.max(12, Math.min(width - w - 12, li.x + li.size * 0.46 - w / 2));
         const top = li.y - li.size * 0.11 - h;
+        above = Math.max(above, -top);
         el.style.cssText = `left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px`;
         const star = { li, el, word, box: { left, top, right: left + w, bottom: top + h }, open: 0, up: false };
         paint(star);
         return star;
       });
+      // Keeps the names clear of the footer links. The phone layout has its own room.
+      crowd.style.marginTop = width > 600 ? Math.ceil(above) + 'px' : '';
     }
 
     // The wave: once the crowd is in view every artist stands up in turn, left to right, the
