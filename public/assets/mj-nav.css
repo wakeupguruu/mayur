@@ -167,6 +167,13 @@ header .logo svg.mj-wordmark {
   pointer-events: auto;
 }
 
+/* The homepage's brand strip stands above the screen-line effect (z-index 101), and so above the
+   drawer too. It goes just under the drawer until that has closed again. */
+.mjn-open [data-mj-brand-showcase] .mj-brand-viewport,
+.mjn-closing [data-mj-brand-showcase] .mj-brand-viewport {
+  z-index: 19;
+}
+
 .mjn__dim {
   position: absolute;
   inset: 0;
