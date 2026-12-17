@@ -7,3 +7,13 @@
     height: calc(8px + 23.77vw);
   }
 }
+
+/* Terms and Privacy: the title stays put while the text scrolls up. The text passes over it. */
+.static__wrapper--inner {
+  position: relative;
+  z-index: 4;
+}
+/* ...and it is all there from the first frame: lines and words. */
+body.static .marqueeText {
+  --marquee-line-scale: 1;
+}

@@ -1,0 +1,62 @@
+/* Movement and hover for the pages that are React components. */
+.marqueeText__track {
+  animation: site-marquee var(--time, 8s) linear infinite;
+}
+
+@keyframes site-marquee {
+  to { transform: translateX(-12.5%); } /* one of eight */
+}
+
+.button::before {
+  transition: transform .1s ease-in-out;
+  transform-origin: 50% 0;
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  transform: scaleY(1);
+  transform-origin: 50% 100%;
+  transition: transform .2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeText__track { animation: none; }
+}
+
+/* ---------- Strips before the footer (Strips.tsx) ---------- */
+body { timeline-scope: --footer; }
+#__nuxt .footer { view-timeline: --footer block; }
+
+#__nuxt .site-strips {
+  grid-template-columns: 100%; /* full-width bars */
+  bottom: -1px; /* no hairline above the footer */
+  z-index: 11;
+}
+
+.site-strips > div {
+  transform-origin: 50% 100%;
+}
+
+@supports (animation-timeline: view()) {
+  /* They start as the footer reaches the bottom of the screen, and take 1.1 screens of scrolling.
+     Each bar starts a little after the one below it. */
+  .site-strips > div {
+    --screen: 110vh;
+    animation: site-strip cubic-bezier(.25, .46, .45, .94) both;
+    animation-timeline: --footer;
+    animation-range:
+      cover calc(var(--screen) * var(--after) * .1 / 1.4)
+      cover calc(var(--screen) * (var(--after) * .1 + .5) / 1.4);
+  }
+}
+
+/* Closed bars overlap by 3%, or the section behind shows through as hairlines. */
+@keyframes site-strip {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1.03); }
+}
+
+/* They close in the colour of the footer. */
+.static__wrapper--inner {
+  --color-bg-overlay: #111;
+}

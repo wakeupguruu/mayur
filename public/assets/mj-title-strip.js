@@ -73,6 +73,7 @@
     addEventListener('resize', update);
     addEventListener('load', () => {
       update();
+      if (window.SiteOwn) return; // React pages: no Nuxt runtime to ask
       import(new URL('./_nuxt/OS4hgONa.js', document.baseURI).href)
         .then((runtime) => { gsap = runtime.g; update(); setTimeout(update, 2500); })
         .catch(() => {}); // Work page: no site runtime, no titles

@@ -1,0 +1,41 @@
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import "./site.css";
+
+export const siteMetadata: Metadata = {
+  metadataBase: new URL("https://mayurgraphixer.com"),
+  icons: { icon: "/favicon.png" },
+};
+
+export const siteViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1a1a1a" };
+
+/** Style sheets shared with the pages that are still HTML files; the order matters. */
+const before = ["/assets/site-base.css", "/_nuxt/entry.CQSbLAcy.css", "/_nuxt/default.Z9wDiTTt.css"];
+const after = [
+  "/assets/site-local.css", "/assets/video-editor-motion.css", "/assets/mj-design.css",
+  "/assets/mj-nav.css", "/assets/mj-crowd.css", "/assets/mj-pages.css",
+];
+const last = ["/assets/mj-fonts-cinematic.css", "/assets/mj-title-strip.css"];
+
+type Props = { bodyClass: string; styles?: string[]; own?: string[]; children: ReactNode };
+
+/** The <html> of a page. `styles` go with the built styles, `own` with the page's own. */
+export function Document({ bodyClass, styles = [], own = [], children }: Props) {
+  const sheets = [...before, ...styles, "/_nuxt/Footer.MRJrKAf5.css", ...after, ...own, ...last];
+  return (
+    // The shared scripts add classes and attributes of their own to these elements.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* The change-of-page animation and Back button have to run before anything is drawn. */}
+        <script src="/assets/mj-curtain.js" />
+        <script src="/assets/mj-back.js" />
+        <script dangerouslySetInnerHTML={{ __html: "window.SiteOwn = true" }} />
+        {sheets.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        <link rel="preload" href="/assets/fonts/Westgate-Bold.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <script src="/assets/mj-fontshare.js" defer />
+        <script src="/assets/mj-title-strip.js" defer />
+      </head>
+      <body className={bodyClass} suppressHydrationWarning>{children}</body>
+    </html>
+  );
+}
