@@ -2,6 +2,16 @@ import { FooterWordmark } from "./logos";
 
 export type FooterLink = { label: string; href: string; newTab?: boolean; current?: boolean; title?: string };
 
+/** The links under the footer on most pages; `path` marks the page being read. */
+export const siteLinks = (path: string): FooterLink[] => [
+  { label: "Ask for a showreel", href: "/lets-talk", newTab: true },
+  { label: "Discuss a project", href: "/lets-talk", newTab: true },
+  { label: "Share your brief", href: "/lets-talk", newTab: true },
+  { label: "Talk to Mayur", href: "/lets-talk", title: "Send us an email" },
+  { label: "Service details", href: "/terms", current: path === "/terms" },
+  { label: "Privacy", href: "/privacy", current: path === "/privacy" },
+];
+
 type Props = { links: FooterLink[]; className: string; logo?: boolean; tagline?: boolean };
 
 export function Footer({ links, className, logo, tagline }: Props) {

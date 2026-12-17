@@ -1,13 +1,7 @@
-/* About page, matched to the homepage. Loads after mj-pages.css. */
-
-/* No photos. Hidden here because Nuxt owns the element. */
-.about .team__imageFrame {
-  display: none !important;
-}
+/* About page (app/(about)), matched to the homepage. Loads after mj-pages.css. */
 
 /* Opening: one full screen on every device, held still for a moment while the three lines at
-   the bottom rise to the paragraph. The title belongs to it, so it never stays behind the sections below.
-   mj-about.js moves the title inside and adds the bottom row. */
+   the bottom rise to the paragraph. The title belongs to it, so it never stays behind the sections below. */
 .about .wrapper > .marqueeText,
 #__nuxt .about__intro .marqueeText {
   position: absolute !important;
@@ -71,7 +65,7 @@
 .mj-about-row li {
   flex: 1;
   padding-top: 12px;
-  font-size: 1.3em;
+  font-size: 1.5em;
   transform: translateY(calc(var(--mj-up, 0) * -1px));
   border-top: var(--borderFade);
 }
@@ -116,7 +110,7 @@
   padding: 1.7vw 0;
 }
 
-/* Drawn by mj-about.js, in step with the big titles. */
+/* Drawn by AboutMotion.tsx (--mj-in), in step with the big titles. */
 .about .team__founderHeader {
   clip-path: inset(0 calc((1 - var(--mj-in, 0)) * 100%) 0 0) !important;
 }
@@ -206,7 +200,7 @@
   }
 
   .mj-about-row li {
-    font-size: 1.15em;
+    font-size: 1.3em;
   }
 
   #__nuxt .about__intro > .layout {

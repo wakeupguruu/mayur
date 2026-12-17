@@ -30,7 +30,7 @@
   }
  }
 
- const moved={'terms.html':'terms','privacy.html':'privacy','start.html':'lets-talk'}; // now Next.js pages
+ const moved={'terms.html':'terms','privacy.html':'privacy','start.html':'lets-talk','about.html':'about'}; // now Next.js pages
  const nativeFetch=window.fetch.bind(window);
  window.fetch=function(input,options){
   const address=typeof input==='string'?input:input instanceof URL?input.href:input.url;

@@ -13,7 +13,7 @@ const fail = (msg) => {
 };
 
 // null: a React page under app/, not a file in public/
-const routes = { ...SITE_PAGES, "/journal/example-article": "/journal.html", "/lets-talk": null, "/terms": null, "/privacy": null };
+const routes = { ...SITE_PAGES, "/journal/example-article": "/journal.html", "/lets-talk": null, "/terms": null, "/privacy": null, "/about": null };
 const assets = new Set();
 
 for (const [route, file] of Object.entries(routes)) {

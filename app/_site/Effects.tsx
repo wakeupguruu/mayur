@@ -5,7 +5,7 @@ import { useEffect } from "react";
 declare global {
   interface Window {
     SiteScripts?: "loading" | "ready";
-    MJStrips?: { (overlays: Element[], slow: Element): () => void; make(): HTMLElement };
+    MJStrips?: { (overlays: Element[], slow: Element | Element[]): () => void; make(): HTMLElement };
   }
 }
 

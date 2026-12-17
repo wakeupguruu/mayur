@@ -60,3 +60,67 @@ body { timeline-scope: --footer; }
 .static__wrapper--inner {
   --color-bg-overlay: #111;
 }
+
+/* ---------- Strips between sections and before the footer on About (Strips.tsx) ---------- */
+/* Each follows its own overlay, which stands on the bottom edge of its section. */
+#__nuxt .site-joins {
+  view-timeline: --join block;
+  grid-template-columns: 100%;
+  bottom: -1px;
+  z-index: 11;
+}
+
+.site-joins > div {
+  transform-origin: 50% 100%;
+}
+
+@supports (animation-timeline: view()) {
+  /* "entry-crossing 100%" is the moment the section's end reaches the bottom of the screen.
+     Between sections the bars take 80% of a screen of scrolling from there. */
+  .site-joins > div {
+    animation: site-strip cubic-bezier(.22, 1, .36, 1) both;
+    animation-timeline: --join;
+    animation-range:
+      entry-crossing calc(100% + 80vh * var(--after) * .04 / .86)
+      entry-crossing calc(100% + 80vh * (var(--after) * .04 + .5) / .86);
+  }
+
+  /* Before the footer: slower, and started while the end is still 35% of a screen below. */
+  .site-joins--footer > div {
+    animation-timing-function: cubic-bezier(.5, 1, .89, 1);
+    animation-range:
+      entry-crossing calc(100% - 35vh + 110vh * var(--after) * .1 / 1.4)
+      entry-crossing calc(100% - 35vh + 110vh * (var(--after) * .1 + .5) / 1.4);
+  }
+}
+
+/* ---------- About ---------- */
+.about .marqueeText { --marquee-line-scale: 1; }
+/* The filter also keeps the long run of words inside the strip: without one, the page is several screens wide. */
+.about section > .marqueeText { filter: blur(0px); }
+
+/* words that move one by one (Words.tsx) */
+.ab-word { display: inline-block; white-space: nowrap; text-indent: 0; }
+.about .team__intro .block { perspective: 1000px; }
+.about .team__intro .ab-word { transform-origin: 50% 100%; }
+
+.about .accordion__content { transition: height .5s cubic-bezier(.16, 1, .3, 1); }
+
+/* the opening comes in once, from the first frame */
+.about__intro .marqueeText__title, .about__intro p.lead { animation: about-in .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes about-in { from { opacity: 0; translate: 0 24px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .about__intro .marqueeText__title, .about__intro p.lead { animation: none; }
+  .about .team__founderHeader { --mj-in: 1; }
+  .about .accordion__content { transition: none; }
+}
+
+/* the old page broke this paragraph into line boxes, which stood a little taller */
+.about .about__intro p.lead { line-height: 1.028; }
+
+/* The live page cuts these into single letters, which switches kerning off and sets them a touch wider. */
+.about .ab-word, .about .team__founderHeader h3 { font-kerning: none; }
+@media (max-width: 600px) {
+  .about .about__intro p.lead { line-height: 1.067; }
+}
