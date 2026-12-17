@@ -9,8 +9,8 @@
   const SPILL = 100; // letters may stick out of their box by this much
   const WHOLE = 'h1,h2,h3,h4,h5,h6,p,blockquote,.marqueeText'; // faded as one piece
   const MEDIA = 'img,video,canvas,iframe,picture';
-  // The big footer title rests just under the logo at the end of the page, so it is left solid.
-  const SKIP = 'header,.footer h2,.mjn,script,style,noscript,svg,[aria-live]';
+  // The footer is where the page comes to rest, so nothing in it is faded.
+  const SKIP = 'header,.footer,.mjn,script,style,noscript,svg,[aria-live]';
   const CARDS = '.benefits__items--item'; // rows with their own background: only their line fades
   const inks = new WeakMap();
   let texts = [];
