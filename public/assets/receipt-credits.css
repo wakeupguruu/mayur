@@ -76,3 +76,16 @@
  .wm-rc{--rc-w:min(92vw,280px)}
 }
 
+/* Upright, tall film (or a short screen): a small slip, so the film stays big. */
+@media (max-width:899px) and (orientation:portrait){
+ .wm-box.has-receipt.is-tall{--rc-h:max(120px,calc(100svh - 86px - 146px))}
+ .is-tall .wm-rc{--rc-w:min(92vw,400px)}
+ .is-tall .wm-rc__paper{display:grid;grid-template-columns:1.5fr 1fr .9fr;gap:8px 12px;padding:12px 14px 18px}
+ .is-tall :is(.wm-rc__head,.wm-rc__clip,.wm-rc__foot,.wm-rc__rule){display:none}
+ .is-tall .wm-rc__title{grid-area:1/1/2/4;align-self:center;margin:0 130px 0 0!important;line-height:1.25}
+ .is-tall .wm-rc__code{grid-area:1/1/2/4;justify-self:end;align-self:center;justify-content:flex-start;max-width:120px;overflow:hidden;height:26px;margin:0}
+ .is-tall .wm-rc__code i{flex:none}
+ .is-tall .wm-rc__row{flex-direction:column;justify-content:flex-start;gap:0;line-height:1.35;min-width:0}
+ .is-tall .wm-rc__row:nth-child(2){order:1} /* the job number goes last */
+}
+

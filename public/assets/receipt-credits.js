@@ -64,6 +64,9 @@
   if(!item||!box)return;
   const clip=tile?.dataset.clip||'A001C'+pad((index||0)+1,3);
   box.classList.add('has-receipt');
+  const small=()=>box.classList.toggle('is-tall',item.format==='v'||innerHeight<640);
+  small();
+  new ResizeObserver(small).observe(box);
   box.appendChild(receipt(item,index||0,clip));
  });
 })();
