@@ -1,0 +1,153 @@
+/* Homepage footer: the wordmark, the links, then a crowd. The artists Mayur has worked with
+   stand among the fans in the front rows. Markup comes from mj-crowd.js. */
+#__nuxt .footer {
+  --background: #111;
+  --bgcolor: #111;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 5;
+  min-height: 0;
+  /* Extra black before the wordmark, for pages where the strips cannot get a head start. */
+  --mj-runway: 0vh;
+  box-shadow: 0 -2px 0 #111; /* covers the join with the section above */
+  padding-top: calc(var(--mj-runway) + clamp(12px, 1.2vw, 24px)) !important;
+  background: #111;
+  overflow: hidden;
+}
+
+/* The wordmark starts short at the top of the footer and pushes the links and the crowd down
+   as it grows (--mj-rise, from mj-crowd.js), so there is never a gap above it. */
+#__nuxt .footer .footer__wrapper {
+  position: relative;
+  z-index: 2;
+  height: auto;
+  padding-bottom: 18px; /* names of the second row stay clear of the links */
+  transform: translateY(calc(var(--mj-rise, 0) * -1px)) !important;
+}
+
+/* The wordmark, drawn by mj-stretch.js so its letters grow instead of being copied. */
+#__nuxt .footer .footer__logoStack {
+  display: none;
+}
+
+.mj-title {
+  margin: 0 0 clamp(20px, 2vw, 44px);
+  padding: 0 3vw;
+  color: var(--grey);
+  opacity: .7;
+}
+
+.mj-title svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* One logo at a time: the header's steps aside while the footer's big one passes it. */
+header .logo {
+  transition: opacity .35s;
+}
+
+html.mj-footer-title header .logo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mj-crowd {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 100%;
+  height: calc(var(--h) * 1px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateY(calc(var(--mj-rise, 0) * -1px));
+}
+
+.mj-crowd li {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  z-index: var(--z);
+  width: calc(var(--w) * 1px);
+  pointer-events: none;
+}
+
+.mj-crowd img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.mj-crowd button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* An artist who is pointed at, or whose turn it is in the wave, stands up a little, still
+   behind the row in front (--lift goes 0 to 1 in mj-crowd.js). */
+.mj-crowd button img {
+  transform: translateY(calc(var(--lift, 0) * var(--w) * -.17px));
+}
+
+/* Only the head and chest react, so neighbours do not steal each other's hover. */
+.mj-crowd button::after {
+  content: "";
+  position: absolute;
+  inset: 9% 35% 50% 27%;
+  pointer-events: auto;
+}
+
+/* The name grows letter by letter, like the wordmark. */
+.mj-crowd__name {
+  position: absolute;
+  z-index: 100;
+  left: 0;
+  top: 0;
+  padding: 8px 10px;
+  background: #111;
+  color: #d6d6d6;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.mj-crowd__name svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 600px) {
+  #__nuxt .footer .footer__wrapper {
+    padding-bottom: 30px;
+  }
+
+  #__nuxt .footer .address {
+    margin-bottom: 24px;
+  }
+
+  #__nuxt .footer .layout,
+  #__nuxt .footer .layout__third {
+    row-gap: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .mj-crowd {
+    padding-top: 24px;
+    box-sizing: content-box;
+  }
+
+  .mj-crowd li {
+    margin-top: 24px;
+  }
+}
