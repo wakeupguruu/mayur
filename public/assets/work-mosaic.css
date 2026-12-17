@@ -1,0 +1,225 @@
+/* Selected work mosaic: mixed 16:9 and 9:16 tiles, revealed on scroll, preview on hover. */
+.wm{
+ --wm-gap:clamp(6px,.6vw,12px);
+ --wm-ink:#f2f2f2;
+ --wm-tile:#111;
+ --wm-shutter:#1a1a1a;
+ --wm-accent:#03049c;
+ position:relative;
+ padding:2vw 3vw 4vw;
+ color:var(--wm-ink);
+}
+.wm__body{container-type:inline-size}
+.wm__head{
+ display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+ margin:0 0 1.2vw;
+ font-family:var(--mono,monospace);font-size:clamp(11px,.8vw,14px);text-transform:uppercase;letter-spacing:.02em;
+ color:inherit;opacity:.7;
+}
+.wm__head span:last-child{opacity:.55}
+/* Tiles are placed by layout() in work-mosaic.js, each in the exact shape of its video. */
+.wm__grid{position:relative;column-gap:var(--wm-gap)}
+.wm__tile{
+ position:absolute;overflow:hidden;
+ border-radius:var(--radius,.5vw);
+ background:var(--wm-tile);
+ cursor:pointer;
+ isolation:isolate;
+ outline:none;
+}
+
+.wm__media,.wm__media img,.wm__media video{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+}
+.wm__media{transform:scale(1.001);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
+.wm__media video{opacity:0;transition:opacity .35s}
+.wm__tile.is-playing .wm__media video{opacity:1}
+.wm__tile:hover .wm__media,.wm__tile:focus-visible .wm__media,.wm__tile.is-playing .wm__media{transform:scale(1.04)}
+.wm__grid:has(.wm__tile.is-playing) .wm__tile:not(.is-playing) .wm__media{filter:grayscale(.8) brightness(.55)}
+
+/* Scanlines echo the site's CRT texture. */
+.wm__tile::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);
+ opacity:.5;transition:opacity .4s;
+}
+.wm__tile.is-playing::before{opacity:.15}
+
+.wm__info{
+ position:absolute;inset:auto 0 0 0;z-index:2;
+ display:flex;flex-direction:column;gap:.35em;
+ padding:clamp(10px,1.1vw,20px);
+ background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0));
+ pointer-events:none;
+}
+.wm__title{
+ font-family:SemiSqueezed,sans-serif;text-transform:uppercase;line-height:.9;
+ font-size:clamp(20px,2.2vw,40px);
+}
+.wm__tile[data-featured] .wm__title{font-size:clamp(26px,3.6vw,68px)}
+.wm__tc{
+ position:absolute;top:clamp(8px,.9vw,16px);left:clamp(8px,.9vw,16px);z-index:2;
+ display:flex;align-items:center;gap:.5em;
+ font-family:var(--mono,monospace);font-size:clamp(10px,.72vw,13px);
+ font-variant-numeric:tabular-nums;
+ padding:.3em .55em;border-radius:3px;background:rgba(0,0,0,.45);
+ pointer-events:none;
+}
+.wm__dot{width:.55em;height:.55em;border-radius:50%;background:#bababa}
+.wm__tile.is-playing .wm__dot{background:#ff001a;animation:wm-blink 1s steps(2,end) infinite}
+.wm__kind{
+ position:absolute;top:clamp(8px,.9vw,16px);right:clamp(8px,.9vw,16px);z-index:2;
+ font-family:var(--mono,monospace);font-size:clamp(10px,.72vw,13px);text-transform:uppercase;
+ padding:.3em .55em;border-radius:3px;background:rgba(255,255,255,.85);color:#111;
+ pointer-events:none;
+}
+.wm__tile:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--wm-accent)}
+@keyframes wm-blink{50%{opacity:0}}
+
+/* Entrance: each tile is covered by a shutter made of horizontal slats that pull away
+   in a stagger, while the footage settles from a slight zoom. */
+.wm__shutter{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;pointer-events:none}
+.wm__shutter i{flex:1;background:var(--wm-shutter);transform-origin:right center;margin-bottom:-1px}
+.wm.is-armed .wm__tile:not(.is-in) .wm__media{transform:scale(1.25)}
+.wm.is-armed .wm__tile:not(.is-in) .wm__info,.wm.is-armed .wm__tile:not(.is-in) .wm__tc,.wm.is-armed .wm__tile:not(.is-in) .wm__kind{opacity:0;transform:translateY(12px)}
+.wm__info,.wm__tc,.wm__kind{transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.wm__tile.is-in .wm__info,.wm__tile.is-in .wm__tc,.wm__tile.is-in .wm__kind{transition-delay:calc(var(--wm-delay,0ms) + 550ms)}
+.wm__tile.is-in .wm__media{transition:transform 1.4s cubic-bezier(.16,.84,.24,1) var(--wm-delay,0ms),filter .6s}
+.wm__tile.is-in:hover .wm__media,.wm__tile.is-in.is-playing .wm__media{transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
+.wm.is-armed .wm__shutter i{transform:scaleX(1);transition:transform .75s cubic-bezier(.76,0,.24,1)}
+.wm__tile.is-in .wm__shutter i{transform:scaleX(0);transition-delay:calc(var(--wm-delay,0ms) + var(--wm-slat,0ms))}
+.wm:not(.is-armed) .wm__shutter{display:none}
+
+/* Link from the homepage picks to every film. */
+.wm__all{
+ display:block;width:max-content;margin:clamp(20px,2.4vw,44px) auto 0;padding:.8em 1.5em;
+ font-family:var(--mono,monospace);font-size:clamp(12px,.9vw,15px);text-transform:uppercase;
+ color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:999px;
+}
+.wm__all:hover,.wm__all:focus-visible{background:#f2f2f2;border-color:#f2f2f2;color:#111}
+
+/* Lightbox */
+.wm-box{
+ position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+ background:rgba(10,10,10,0);padding:4vh 4vw;
+ transition:background-color .45s;
+}
+.wm-box.is-open{background:rgba(10,10,10,.92)}
+.wm-box:not(.is-open){pointer-events:none}
+/* The player itself travels from the tile (see fly() in work-mosaic.js); the rest fades in around it. */
+.wm-box__bar,.wm-box__close,.wm-box .wm-rc{transition:opacity .3s .25s}
+.wm-box:not(.is-open) :is(.wm-box__bar,.wm-box__close,.wm-rc){opacity:0;transition-delay:0s}
+.wm-box.is-flying .wm-pl__ui{opacity:0}
+.wm-box__frame{z-index:1}
+.wm-pl,.wm-box__frame iframe{will-change:transform}
+.wm-pl__still{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wm__tile.is-away{opacity:0}
+.wm-box__frame{position:relative;max-width:100%;max-height:100%;display:flex;flex-direction:column;gap:12px}
+.wm-box__frame video,.wm-box__frame iframe{display:block;max-width:92vw;max-height:80vh;width:auto;height:auto;border:0;border-radius:6px;background:#000}
+/* Known shape up front, so the player does not jump when the video loads. */
+.wm-box__frame video{width:calc(80vh * var(--wm-ratio,16 / 9));aspect-ratio:var(--wm-ratio,16 / 9)}
+.wm-box__frame iframe{width:min(92vw,calc(80vh * 16 / 9));aspect-ratio:16/9;height:auto}
+.wm-box__frame[data-format="v"] iframe{width:min(92vw,calc(80vh * 9 / 16));aspect-ratio:9/16}
+.wm-box__bar{display:flex;justify-content:space-between;gap:1rem;color:#f2f2f2;font-family:var(--mono,monospace);font-size:13px;text-transform:uppercase}
+.wm-box__close{
+ position:fixed;top:2vh;right:2vw;z-index:1;
+ font:inherit;font-family:var(--mono,monospace);font-size:13px;text-transform:uppercase;
+ color:#f2f2f2;background:transparent;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:.6em 1.1em;cursor:pointer;
+}
+.wm-box__close:hover,.wm-box__close:focus-visible{background:#f2f2f2;color:#111}
+
+.wm__tile[data-small] .wm__title{font-size:clamp(13px,1.3vw,24px)}
+.wm__tile[data-small] .wm__kind{display:none}
+@container (max-width:700px){
+ .wm__tile[data-small] .wm__title{font-size:clamp(20px,2.2vw,40px)}
+ .wm__kind{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .wm__shutter{display:none!important}
+ .wm__media,.wm__info,.wm__tc,.wm__kind{transition:none!important;transform:none!important;opacity:1!important}
+ .wm__tile.is-playing .wm__dot{animation:none}
+}
+
+/* Small looping player at the bottom left of the homepage: show the 16:9 film uncropped. */
+#__nuxt .homeMiniVideo .mini-video__button{height:auto;aspect-ratio:16/9}
+
+/* Lightbox player controls: mono timecode, square-cut icons, red playhead as on an edit timeline. */
+.wm-pl{position:relative;display:grid;justify-items:center;overflow:hidden;border-radius:6px;background:#000}
+.wm-pl video{cursor:pointer}
+.wm-pl__ui{
+ position:absolute;inset:auto 0 0;z-index:1;
+ container-type:inline-size;
+ padding:56px 14px 10px;color:#f2f2f2;
+ background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,0));
+ pointer-events:none;
+ transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.wm-pl__ui>*{pointer-events:auto}
+.wm-pl.is-idle{cursor:none}
+.wm-pl.is-idle video{cursor:none}
+.wm-pl.is-idle .wm-pl__ui:not(:has(:focus-visible)){opacity:0;transform:translateY(6px)}
+.wm-pl__row{display:flex;align-items:center;gap:4px;margin:2px -8px 0}
+.wm-pl button{
+ flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;
+ color:inherit;background:none;border:0;border-radius:3px;cursor:pointer;opacity:.85;
+ transition:background .2s,color .2s,opacity .2s;
+}
+.wm-pl button:hover{opacity:1;background:#f2f2f2;color:#111}
+.wm-pl :focus-visible{outline:1.5px solid #fff;outline-offset:2px}
+.wm-pl svg{grid-area:1/1;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square}
+.wm-pl svg .fill{fill:currentColor;stroke:none}
+/* Each button holds two icons and shows the one for its state. */
+.wm-pl__play .is-a,.wm-pl__mute .is-b,.wm-pl__full .is-b{visibility:hidden}
+.is-paused .wm-pl__play .is-a,.is-muted .wm-pl__mute .is-b,.is-full .wm-pl__full .is-b{visibility:visible}
+.is-paused .wm-pl__play .is-b,.is-muted .wm-pl__mute .is-a,.is-full .wm-pl__full .is-a{visibility:hidden}
+.wm-pl__tc{
+ margin:0 auto 0 4px;white-space:nowrap;
+ font-family:var(--mono,monospace);font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.02em;
+}
+.wm-pl__total{opacity:.5;margin-left:.9em}
+.wm-pl.is-loading .wm-pl__now{animation:wm-blink 1s steps(2,end) infinite}
+
+.wm-pl input{
+ -webkit-appearance:none;appearance:none;display:block;margin:0;height:20px;
+ background:none;border:0;border-radius:0;cursor:pointer;--line:2px;
+}
+.wm-pl__seek{width:100%;touch-action:none}
+.wm-pl__level{flex:none;width:64px;margin-right:6px!important}
+.wm-pl__seek:hover,.wm-pl__seek:active{--line:4px}
+.wm-pl input::-webkit-slider-runnable-track{
+ height:20px;
+ background:
+  linear-gradient(#f2f2f2,#f2f2f2) left center/var(--at,0%) var(--line) no-repeat,
+  linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) left center/var(--loaded,0%) var(--line) no-repeat,
+  linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) center/100% var(--line) no-repeat;
+}
+.wm-pl input::-moz-range-track{
+ height:20px;
+ background:
+  linear-gradient(#f2f2f2,#f2f2f2) left center/var(--at,0%) var(--line) no-repeat,
+  linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) left center/var(--loaded,0%) var(--line) no-repeat,
+  linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)) center/100% var(--line) no-repeat;
+}
+.wm-pl input::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:16px;margin-top:2px;border:0;border-radius:0;background:#ff001a}
+.wm-pl input::-moz-range-thumb{width:3px;height:16px;border:0;border-radius:0;background:#ff001a}
+.wm-pl__level::-webkit-slider-thumb{height:10px!important;margin-top:5px!important;background:#f2f2f2!important}
+.wm-pl__level::-moz-range-thumb{height:10px!important;background:#f2f2f2!important}
+
+.wm-box .wm-box__frame .wm-pl:fullscreen{border-radius:0}
+.wm-box .wm-box__frame .wm-pl:fullscreen video{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;object-fit:contain}
+.wm-pl:fullscreen .wm-pl__ui{padding:80px 3vw 2vw}
+
+/* Narrow players (9:16 on short screens): drop the extras so every button stays visible. */
+@container (max-width:365px){.wm-pl .wm-pl__level{display:none}}
+@container (max-width:270px){.wm-pl__total{display:none}}
+@container (max-width:190px){.wm-pl__tc{visibility:hidden;width:0;margin-left:0}}
+
+/* Phones set volume with their own buttons. */
+@media (hover:none),(max-width:600px){
+ .wm-pl__level{display:none!important}
+ .wm-pl button{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+ .wm-pl__ui{transition:none}
+ .wm-pl.is-loading .wm-pl__now{animation:none}
+}
