@@ -1,0 +1,9 @@
+/* The moving titles: a line above, a line below, the words and a dot passing between them.
+   One set of rules for every page; mj-title-strip.js narrows and centres the words.
+   Desktop height and lines come from the site's own .marqueeText (17vw, lines 11.4vw apart). */
+@media (max-width: 600px) {
+  /* The lines stand 4vw above and below the letters at every width, as the letters scale. */
+  #__nuxt .marqueeText {
+    height: calc(8px + 23.77vw);
+  }
+}
