@@ -1,0 +1,110 @@
+/* Homepage order: hero, brand names, selected work, intro, then the rest.
+   mj-order.js moves the intro (with the small video) below the work section. */
+
+/* Brand names come straight after the hero, above the work heading. */
+#homeworks {
+  display: flex;
+  flex-direction: column;
+}
+
+#homeworks > * {
+  order: 2;
+  flex: none;
+}
+
+#homeworks > .homeworks__showcaseHold {
+  order: 1;
+  margin-bottom: clamp(40px, 5vw, 90px);
+}
+
+#homeworks > .wm {
+  order: 3;
+}
+
+/* Each section ends by rising into the colour of the section that now follows. */
+.banner__hero .overlay__lightgrey {
+  --color-bg-overlay: var(--mj-work-bg, #1a1a1a);
+}
+
+.homeworksSection > .overlay__blue {
+  --color-bg-overlay: var(--lightgrey);
+}
+
+/* The small video follows along the bottom left of the intro only. */
+.mj-intro-wrap {
+  position: relative;
+}
+
+#__nuxt .mj-intro-wrap .homeMiniVideo {
+  position: sticky;
+  top: auto;
+  bottom: 0;
+  margin-top: calc(-1 * var(--mini-video-sticky-height));
+  margin-left: 3vw;
+  left: auto;
+}
+
+#__nuxt .mj-intro-wrap .homeMiniVideo .mini-video__button {
+  clip-path: inset(calc((1 - var(--mj-intro-in, 0)) * 100%) 0 0 0 round var(--radius)) !important;
+}
+
+#__nuxt .mj-intro-wrap .homeMiniVideo .mini-video__button video {
+  transform: scale(calc(1.18 - 0.18 * var(--mj-intro-in, 0)));
+}
+
+/* Phones have no free column, so the video sits under the intro instead of over it. */
+@media (max-width: 600px) {
+  .mj-intro-wrap {
+    padding-bottom: 60px;
+    background: var(--lightgrey);
+  }
+
+  .mj-intro-wrap > section {
+    padding-bottom: 0;
+  }
+
+  #__nuxt .mj-intro-wrap .homeMiniVideo {
+    position: relative;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    margin: 0 20px;
+  }
+}
+
+/* Removed from the homepage: Editing packages, Film package, and the link to them.
+   mj-order.js also stops their scroll animations. */
+#__nuxt section:has(#pricing),
+#__nuxt section:has(.branding__imageStack),
+#__nuxt a[href$="#pricing"] {
+  display: none !important;
+}
+
+/* Strips between sections: mj-order.js sets how far each one has closed. */
+#__nuxt .mj-strips {
+  z-index: 11;
+}
+
+#__nuxt .mj-strips > div {
+  transform: scaleY(var(--mj-strip, 0)) !important;
+  transform-origin: 50% 100% !important;
+  opacity: 1 !important;
+}
+
+/* Every section starts the same distance below the strips as the intro does. */
+:root {
+  --mj-join: clamp(34px, 3.3vw, 64px);
+}
+
+#homeworks .homeworks__showcase {
+  margin-top: calc(var(--mj-join) - 4px);
+}
+
+#homeworks > .homeworks__showcaseHold {
+  margin-top: 0;
+}
+
+#__nuxt .benefits__title.layout {
+  margin-top: calc(var(--mj-join) - 28px);
+}
+
