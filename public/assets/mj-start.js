@@ -10,6 +10,40 @@
   const EMAIL = '';
 
   const KINDS = ['Concert', 'Event', 'Brand reel', 'Something else'];
+  // What each button that leads here puts in the form. Keys are the words on the button;
+  // buttons not listed (the plain "Let's talk" ones) leave the form empty.
+  const TOPICS = {
+    'Talk about your show': ['I have footage from a show and want it edited.', 'Concert'],
+    'Plan your next reel': ['I want to plan my next reel.', 'Brand reel'],
+    'Share a reference': ['I have a reference I like and want something in that style. Link: '],
+    'Talk through the cut': ['I have a cut I would like to talk through.'],
+    'Ask for a showreel': ['Could you send me your showreel?', 'Something else'],
+    'Discuss a project': ['I have a project I would like to discuss.'],
+    'Share your brief': ['Here is my brief: '],
+    'Discuss your film': ['I want to discuss a film.'],
+    'Choose Regular edits': ['I am interested in regular edits.'],
+    'Choose More to make': ['I am interested in the "More to make" plan.'],
+  };
+  const EXAMPLE = 'For example: I shot a concert and need a 60-second reel for Instagram by Friday.';
+
+  // mj-curtain.js notes the button that was pressed. Read once, and only if it was just now.
+  let topic = null;
+  try {
+    const note = JSON.parse(localStorage.getItem('mj-topic'));
+    localStorage.removeItem('mj-topic');
+    if (note && Date.now() - note.at < 60000) topic = TOPICS[note.from] || null;
+  } catch (e) { /* storage not available: an empty form */ }
+
+  function prefill(form) {
+    if (!topic) return;
+    const [message, kind] = topic;
+    const box = form.querySelector('textarea');
+    box.value = message;
+    box.dispatchEvent(new Event('input')); // grow to fit
+    const choice = kind && form.querySelector(`input[name="kind"][value="${kind}"]`);
+    if (choice) choice.checked = true;
+  }
+
   const FOOTER = [
     ['Home', '/'], ['About', '/about'], ['Journal', '/journal'],
     ['Back to top', '#top'], ['Service details', '/terms'], ['Privacy', '/privacy'],
@@ -33,7 +67,7 @@
             ${field(2, 'name', 'Your name', '<input id="talk-name" name="name" autocomplete="name" required>')}
             ${field(3, 'email', 'Email (optional)', '<input id="talk-email" name="email" type="email" autocomplete="email">')}
             ${field(4, 'when', 'When do you need it? (optional)', '<input id="talk-when" name="when" autocomplete="off">')}
-            ${field(5, 'about', 'About the video', '<textarea id="talk-about" name="about" rows="3" placeholder="What you shot, where it will be posted, a reel you like" required></textarea>')}
+            ${field(5, 'about', 'About the video', `<textarea id="talk-about" name="about" rows="3" placeholder="${EXAMPLE}" required></textarea>`)}
             <div class="mj-talk__send">
               ${EMAIL && !WHATSAPP ? '' : '<button type="submit" value="whatsapp"><span>Send on WhatsApp</span><span aria-hidden="true">↗</span></button>'}
               ${WHATSAPP && !EMAIL ? '' : '<button type="submit" value="email"><span>Send by email</span><span aria-hidden="true">↗</span></button>'}
@@ -97,6 +131,7 @@
       slot.innerHTML = page();
       slot.querySelector('form').addEventListener('submit', send);
       fit(slot);
+      prefill(slot.querySelector('form'));
     }
     // The footer waits for Nuxt, which would throw out anything added before.
     if (!hydrated || finished) return;
