@@ -12,7 +12,8 @@ const fail = (msg) => {
   console.error("  ✗ " + msg);
 };
 
-const routes = { ...SITE_PAGES, "/journal/example-article": "/journal.html" };
+// null: a React page under app/, not a file in public/
+const routes = { ...SITE_PAGES, "/journal/example-article": "/journal.html", "/lets-talk": null, "/terms": null, "/privacy": null };
 const assets = new Set();
 
 for (const [route, file] of Object.entries(routes)) {
@@ -21,8 +22,10 @@ for (const [route, file] of Object.entries(routes)) {
   const type = res.headers.get("content-type") ?? "";
   if (res.status !== 200) fail(`${route} → HTTP ${res.status}`);
   else if (!type.includes("text/html")) fail(`${route} → content-type ${type}`);
+  else if (!file) console.log(`  ✓ ${route} → app${route}/page.tsx`);
   else if (!(file === "/work.html" ? html.includes("data-all-reels") : html.includes('id="__nuxt"') && html.includes("assets/site-local.js"))) fail(`${route} did not serve ${file}`);
   else console.log(`  ✓ ${route} → ${file}`);
+  if (!file) for (const [, ref] of html.matchAll(/(?:src|href)="(\/(?:assets|_nuxt|img)\/[^"#?]+)/g)) assets.add(ref);
   for (const [, ref] of html.matchAll(/(?:src|href|poster)="\.\/([^"#?]+)/g)) assets.add("/" + ref);
 }
 

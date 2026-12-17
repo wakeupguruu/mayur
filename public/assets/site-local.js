@@ -30,13 +30,14 @@
   }
  }
 
+ const moved={'terms.html':'terms','privacy.html':'privacy','start.html':'lets-talk'}; // now Next.js pages
  const nativeFetch=window.fetch.bind(window);
  window.fetch=function(input,options){
   const address=typeof input==='string'?input:input instanceof URL?input.href:input.url;
   if(address&&address.startsWith('/__nuxt_content/'))return nativeFetch(new URL(address.slice(1),directory),options);
   return nativeFetch(input,options);
  };
- // The page itself is built by mj-start.js. Nuxt calls this once it has taken over (hydrated).
+ // For a Nuxt route to the form (window.MJStart); the form page is now app/(talk)/lets-talk. Nuxt calls this once it has taken over (hydrated).
  function mountForm(hydrated){
   const slot=document.querySelector('.static__embed--content');if(!slot||!window.MJStart)return;
   slot.removeAttribute('data-tf-live');window.MJStart(slot,hydrated);
@@ -67,6 +68,6 @@
   const url=new URL(a.href,location.href);if(url.origin!==location.origin||url.hash)return;
   if(talk&&url.pathname===talk){move(url);return;}
   const local=url.pathname.startsWith(base)?url.pathname.slice(base.length):url.pathname.slice(1);
-  const screen=Object.hasOwn(files,local)?files[local]:Object.values(files).includes(local)?local:null;if(screen)move(new URL(screen,directory));
+  const screen=Object.hasOwn(files,local)?files[local]:Object.values(files).includes(local)?local:null;if(screen)move(new URL(talk&&moved[screen]||screen,directory));
  },true);
 })();

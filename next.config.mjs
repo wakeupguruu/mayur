@@ -9,10 +9,6 @@ export const SITE_PAGES = {
   "/work": "/work.html",
   "/about": "/about.html",
   "/journal": "/journal.html",
-  "/lets-talk": "/start.html",
-  "/start": "/start.html", // the old address; the page changes it to /lets-talk
-  "/terms": "/terms.html",
-  "/privacy": "/privacy.html",
 };
 
 /** @type {import('next').NextConfig} */
@@ -28,6 +24,11 @@ const nextConfig = {
         { source: "/journal/:slug", destination: "/journal.html" },
       ],
     };
+  },
+  // /lets-talk, /terms and /privacy are React pages under app/; these are their old addresses.
+  async redirects() {
+    return Object.entries({ "/start": "/lets-talk", "/start.html": "/lets-talk", "/terms.html": "/terms", "/privacy.html": "/privacy" })
+      .map(([source, destination]) => ({ source, destination, permanent: false }));
   },
   async headers() {
     return [

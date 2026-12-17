@@ -21,7 +21,7 @@ function open(url, page = '', navigate = null) {
 const preview = 'http://127.0.0.1:51420/api/projects/project-id/raw/';
 // Reopening a preview must request an existing HTML file, never its unserved directory.
 assert.deepEqual(open(preview + 'index.html?edit=1#footer'), []);
-for (const page of ['about', 'journal', 'start', 'terms', 'privacy']) {
+for (const page of ['about', 'journal']) {
  assert.deepEqual(open(preview + page + '.html', page), []);
 }
 // Keep canonical routes for the standalone server and keep file URLs untouched.
@@ -32,8 +32,7 @@ assert.deepEqual(open('file:///C:/project/index.html'), []);
 const bundle = fs.readFileSync(path.join(__dirname, '../public/_nuxt/OS4hgONa.js'), 'utf8');
 for (const [name, route, file] of [
  ['index','/','index.html'], ['about','/about','about.html'],
- ['journal','/journal','journal.html'], ['start','/start','start.html'],
- ['terms','/terms','terms.html'], ['privacy','/privacy','privacy.html']
+ ['journal','/journal','journal.html']
 ]) assert.ok(bundle.includes(`name:"${name}",path:"${route}",alias:"/${file}",`));
 assert.ok(local.includes("if(route==='start')mountForm();"));
 // Startup routing and later navigation keep a reloadable HTML address.
@@ -50,7 +49,7 @@ assert.ok(!bundle.includes('Press CTRL+ALT+DEL'));
 for (const origin of ['http://127.0.0.1:51420', 'od://app']) {
  const base = origin + '/api/projects/project-id/preview/session-id/';
  assert.deepEqual(open(base + 'index.html?edit=1#footer'), []);
- for (const page of ['about', 'journal', 'start', 'terms', 'privacy']) {
+ for (const page of ['about', 'journal']) {
   assert.deepEqual(open(base + page + '.html', page), []);
  }
  for (const method of ['replaceState', 'pushState']) {
@@ -60,7 +59,7 @@ for (const origin of ['http://127.0.0.1:51420', 'od://app']) {
 }
 // The preview scopes external script URLs with query parameters. Startup must
 // use #entry too, so components and startup share one Vue/Nuxt module instance.
-for (const file of ['index.html', ...['about', 'journal', 'start', 'terms', 'privacy'].map(page => page + '.html')]) {
+for (const file of ['index.html', ...['about', 'journal'].map(page => page + '.html')]) {
  const html = fs.readFileSync(path.join(__dirname, '..', 'public', file), 'utf8');
  const map = JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]);
  assert.equal(map.imports['#entry'], './_nuxt/OS4hgONa.js');
