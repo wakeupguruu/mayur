@@ -1,0 +1,39 @@
+/* Camera overlay (camera-overlay.js): a viewfinder drawn over a work tile while its
+   preview plays. Hidden while idle. Sits above the footage and scanlines (z-index 1)
+   and below the entrance shutter (z-index 3). */
+.wm-cam{
+ --cam-ink:rgba(255,255,255,.92);
+ --cam-edge:clamp(3px,.3vw,5px);
+ position:absolute;inset:0;z-index:2;pointer-events:none;
+ color:var(--cam-ink);
+ opacity:0;transition:opacity .25s ease;
+}
+.wm__tile.is-playing .wm-cam{opacity:1}
+
+/* Corner brackets: settle inwards from slightly outside when playback starts. */
+.wm-cam__frame{
+ position:absolute;inset:var(--cam-edge);
+ transform:scale(1.04);transition:transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.wm__tile.is-playing .wm-cam__frame{transform:scale(1)}
+.wm-cam__frame i{
+ position:absolute;width:clamp(10px,.9vw,16px);aspect-ratio:1;
+ border:0 solid var(--cam-ink);
+}
+.wm-cam__frame i:nth-child(1){top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.wm-cam__frame i:nth-child(2){top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.wm-cam__frame i:nth-child(3){bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.wm-cam__frame i:nth-child(4){bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+
+/* Centre cross. */
+.wm-cam__cross{
+ position:absolute;left:50%;top:50%;width:14px;height:14px;translate:-50% -50%;
+ background:
+  linear-gradient(var(--cam-ink),var(--cam-ink)) center/100% 1px no-repeat,
+  linear-gradient(var(--cam-ink),var(--cam-ink)) center/1px 100% no-repeat;
+ opacity:.8;
+}
+
+@media (prefers-reduced-motion:reduce){
+ .wm-cam,.wm-cam__frame{transition:none}
+}
