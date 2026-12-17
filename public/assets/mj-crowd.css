@@ -151,3 +151,17 @@ html.mj-footer-title header .logo {
     margin-top: 24px;
   }
 }
+
+/* A phone turned sideways: a narrower wordmark, so all of it fits above the links, beside Menu. */
+
+@media (min-width: 601px) and (max-height: 500px) {
+
+  .mj-title {
+
+    margin-bottom: 8px;
+
+    padding: 0 16vw;
+
+  }
+
+}
