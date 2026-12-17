@@ -34,6 +34,8 @@
 /* Strips between sections, as on the homepage: mj-strips.js sets how far each has closed. */
 #__nuxt .mj-strips {
   z-index: 11;
+  /* Full-width bars. The site sets this per element while loading, and misses ours if they come later. */
+  grid-template-columns: 100% !important;
 }
 
 #__nuxt .mj-strips > div {
