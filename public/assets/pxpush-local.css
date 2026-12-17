@@ -13,8 +13,10 @@
 .local-enquiry .monospace{font-size:12px;line-height:1.5}
 @media(max-width:600px){.local-enquiry{padding:10vh 0}.local-enquiry h1{font-size:48px}}
 /* Embedded previews may capture before the original scroll lifecycle reveals copy. */
-.px-readable [data-splitting],.px-readable .splitting,.px-readable .splitting .line,.px-readable .splitting .line__inner,.px-readable .splitting .char,.px-readable .splitting .word,.px-readable .layout,.px-readable .marqueeText{visibility:visible!important;opacity:1!important}
-.px-readable .splitting .line__inner,.px-readable .splitting .char,.px-readable .splitting .word{transform:none!important}
+.px-readable [data-splitting],.px-readable .splitting,.px-readable .splitting .line,.px-readable .splitting .line__inner,.px-readable .splitting .char,.px-readable .splitting .word:not([data-mj-scrub] .word),.px-readable .layout,.px-readable .marqueeText{visibility:visible!important;opacity:1!important}
+.px-readable .splitting .line__inner,.px-readable .splitting .char,.px-readable .splitting .word:not([data-mj-scrub] .word){transform:none!important}
+/* [data-mj-scrub] words are left to the scroll animation. */
+@media(prefers-reduced-motion:reduce){[data-mj-scrub] .word{opacity:1!important;transform:none!important}}
 .px-readable .homeHeroIntro>.marqueeText{position:absolute;top:10vh}
 .px-readable .marqueeText{--marquee-line-scale:1}
 .px-readable .mini-video__button video{opacity:1!important}
