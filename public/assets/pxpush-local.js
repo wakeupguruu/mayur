@@ -8,6 +8,9 @@
  // File previews must keep a resolvable filename when opened again or full screen.
  const filePreview=/\/api\/projects\/[^/]+\/(?:raw|preview\/[^/]+)\/$/.test(base);
  if(!filePreview&&location.protocol!=='file:'&&location.pathname.endsWith('.html'))history.replaceState(history.state,'',initial);
+ // The site's router knows this page as /start, so /lets-talk is put back once it has started.
+ const talk=!filePreview&&location.protocol!=='file:'?base+'lets-talk':'';
+ if(talk&&route==='start'&&location.pathname.replace(/\/$/,'')===talk)document.addEventListener('readystatechange',()=>history.replaceState(history.state,'',initial),{once:true}); // just before the router starts
  const baseTag=document.createElement('base');baseTag.href=directory.href;document.head.appendChild(baseTag);
  const files={'':'index.html',about:'pxpush-about.html',journal:'pxpush-journal.html',start:'pxpush-start.html',terms:'pxpush-terms.html',privacy:'pxpush-privacy.html'};
  if(filePreview){
@@ -41,6 +44,7 @@
  function inspect(){
   document.querySelectorAll('section,header,main,h1,h2,h3,h4,a,button,input,select,textarea,.pricing__box,.benefits__items--item').forEach((node,i)=>{if(!node.dataset.odId)node.dataset.odId='pxpush-'+node.tagName.toLowerCase()+'-'+i;});
   document.querySelectorAll('a[href^="/cdn-cgi/l/email-protection#"]').forEach(a=>{const hex=a.hash.slice(1),key=parseInt(hex.slice(0,2),16);a.href='mailto:'+Array.from({length:(hex.length-2)/2},(_,i)=>String.fromCharCode(parseInt(hex.slice(i*2+2,i*2+4),16)^key)).join('');});
+  if(talk)document.querySelectorAll('a[href$="pxpush-start.html"],a[href$="/start"]').forEach(a=>{a.href=talk;});
   if(route==='start')mountForm();
  }
  function ensureReadable(){
@@ -54,16 +58,16 @@
    import(new URL('assets/mj-3d.js',directory).href).then(module=>module.mountMJLogo(hero)).catch(error=>console.warn('MJ 3D logo initialization:',error));
   }
  }
- window.PXLocal={base,mountForm};
+ window.PXLocal={base,mountForm(){window.PXLocal.hydrated=true;if(talk)history.replaceState(history.state,'',talk+location.search+location.hash);mountForm(true);}};
  addEventListener('DOMContentLoaded',()=>{inspect();new MutationObserver(inspect).observe(document.body,{childList:true,subtree:true});setTimeout(ensureReadable,2200);});
  // Full document navigation uses local screen files; this also survives a refresh.
  document.addEventListener('click',function(event){
   const a=event.target.closest('a');if(!a||!a.hasAttribute('href')||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||a.target==='_blank')return;
-  if(a.classList.contains('start')||/^(get started|choose |discuss your film)/i.test(a.textContent.trim())){
-   event.preventDefault();event.stopImmediatePropagation();const label=a.textContent.toLowerCase(),target=new URL('pxpush-start.html',directory);
-   if(label.includes('regular'))target.searchParams.set('plan','Regular edits');else if(label.includes('film'))target.searchParams.set('plan','Film package');else if(label.includes('more to make'))target.searchParams.set('plan','More to make');location.assign(target);return;
+  if(a.classList.contains('start')||/^get started/i.test(a.textContent.trim())){
+   event.preventDefault();event.stopImmediatePropagation();location.assign(new URL(talk||'pxpush-start.html',directory));return;
   }
   const url=new URL(a.href,location.href);if(url.origin!==location.origin||url.hash)return;
+  if(talk&&url.pathname===talk){event.preventDefault();event.stopImmediatePropagation();location.assign(url);return;}
   const local=url.pathname.startsWith(base)?url.pathname.slice(base.length):url.pathname.slice(1);
   const screen=Object.hasOwn(files,local)?files[local]:Object.values(files).includes(local)?local:null;if(screen){event.preventDefault();event.stopImmediatePropagation();location.assign(new URL(screen,directory));}
  },true);

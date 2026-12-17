@@ -8,7 +8,8 @@ export const SITE_PAGES = {
   "/": "/index.html",
   "/about": "/pxpush-about.html",
   "/journal": "/pxpush-journal.html",
-  "/start": "/pxpush-start.html",
+  "/lets-talk": "/pxpush-start.html",
+  "/start": "/pxpush-start.html", // the old address; the page changes it to /lets-talk
   "/terms": "/pxpush-terms.html",
   "/privacy": "/pxpush-privacy.html",
 };
