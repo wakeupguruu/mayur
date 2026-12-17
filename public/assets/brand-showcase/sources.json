@@ -1,34 +1,10 @@
 {
-  "collection": "Simple Icons 13.21.0",
-  "collectionLicense": "CC0-1.0",
+  "collection": "Simple Icons 13.21.0 (H&M, Nike, Adidas, BMW); others as listed",
+  "collectionLicense": "CC0-1.0 for Simple Icons files only",
   "licenseUrl": "https://github.com/simple-icons/simple-icons/blob/13.21.0/LICENSE.md",
   "treatment": "Source SVG silhouettes, recolored through existing site foreground; custom local scanline panels.",
-  "use": "Mock brand selection. No client relationship is claimed.",
+  "use": "Brands in Mayur's films, plus H&M, Nike and Adidas at his request. Logos belong to their owners.",
   "assets": [
-    {
-      "name": "Apple",
-      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/apple.svg",
-      "localPath": "assets/brand-showcase/apple.svg",
-      "viewBox": "0 0 24 24"
-    },
-    {
-      "name": "Spotify",
-      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/spotify.svg",
-      "localPath": "assets/brand-showcase/spotify.svg",
-      "viewBox": "0 0 24 24"
-    },
-    {
-      "name": "Netflix",
-      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/netflix.svg",
-      "localPath": "assets/brand-showcase/netflix.svg",
-      "viewBox": "0 0 24 24"
-    },
-    {
-      "name": "Meta",
-      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/meta.svg",
-      "localPath": "assets/brand-showcase/meta.svg",
-      "viewBox": "0 0 24 24"
-    },
     {
       "name": "H&M",
       "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/handm.svg",
@@ -48,10 +24,58 @@
       "viewBox": "0 0 24 24"
     },
     {
-      "name": "Dior",
-      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/dior.svg",
-      "localPath": "assets/brand-showcase/dior.svg",
+      "name": "Nykaa",
+      "source": "https://en.wikipedia.org/wiki/File:Nykaa_New_Logo.svg",
+      "localPath": "assets/brand-showcase/nykaa.svg",
+      "viewBox": "24.469 49.627 463.086 151.297"
+    },
+    {
+      "name": "BMW",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/13.21.0/icons/bmw.svg",
+      "localPath": "assets/brand-showcase/bmw.svg",
       "viewBox": "0 0 24 24"
+    },
+    {
+      "name": "Crocs",
+      "source": "https://en.wikipedia.org/wiki/File:Crocs_wordmark.svg",
+      "localPath": "assets/brand-showcase/crocs.svg",
+      "viewBox": "14.4 9.808 296.407 58.117"
+    },
+    {
+      "name": "Zouk",
+      "source": "traced from the end card of \"zouk 03.mp4\"",
+      "localPath": "assets/brand-showcase/zouk.svg",
+      "viewBox": "57.214 72.358 3001.702 993.051"
+    },
+    {
+      "name": "Comet",
+      "source": "https://www.wearcomet.com",
+      "localPath": "assets/brand-showcase/comet.svg",
+      "viewBox": "0.128 0.111 379.872 80.897"
+    },
+    {
+      "name": "HYROX",
+      "source": "https://en.wikipedia.org/wiki/File:HYROX_logo.svg",
+      "localPath": "assets/brand-showcase/hyrox.svg",
+      "viewBox": "-0.06 0 519.564 71.689"
+    },
+    {
+      "name": "Patrón",
+      "source": "traced from the end card of \"naarma bacardi 11th - 01.mp4\"",
+      "localPath": "assets/brand-showcase/patron.svg",
+      "viewBox": "53.152 0 4050.848 982.89"
+    },
+    {
+      "name": "PAUL",
+      "source": "traced from the end card of \"Paul Reel 1 v2.2.mp4\"",
+      "localPath": "assets/brand-showcase/paul.svg",
+      "viewBox": "15.631 87.158 4126.423 994.784"
+    },
+    {
+      "name": "itel",
+      "source": "https://commons.wikimedia.org/wiki/File:Itel_Mobile_logo_2023.svg",
+      "localPath": "assets/brand-showcase/itel.svg",
+      "viewBox": "6 0 47.3 29.952"
     }
   ]
 }
