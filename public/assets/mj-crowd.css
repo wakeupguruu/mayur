@@ -64,6 +64,7 @@ html.mj-footer-title header .logo {
   padding: 0;
   list-style: none;
   transform: translateY(calc(var(--mj-rise, 0) * -1px));
+  -webkit-tap-highlight-color: transparent; /* Chrome on phones tints a tapped artist blue */
 }
 
 .mj-crowd li {
