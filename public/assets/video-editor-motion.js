@@ -75,7 +75,7 @@
    }
    function prepareText(element){
     if(element.closest(excluded)||element.closest('.pricing__box--price')||element.matches('.pricing__box--price'))return;
-    if(element.querySelector('h1,h2,h3,h4,h5,p,li,.ve-money,svg,video,canvas'))return;
+    if(element.querySelector('h1,h2,h3,h4,h5,p,li,.ve-money,svg,video,canvas,[data-mj-scrub]'))return;
     const text=element.textContent.trim();if(!text||text.length<3||/^[\s\d●+↗→]+$/.test(text))return;
     if(element.parentElement.closest('.ve-reveal'))return;
     const old=records.get(element);
