@@ -251,6 +251,23 @@
       }, () => {});
     }
 
+    // Back and Forward bring a page back as it was left, menu and all. Close it at once, so
+    // it is clear which page you have arrived on.
+    function shut() {
+      if (state === 'closed') return;
+      run += 1;
+      state = 'closed';
+      root.classList.remove('mjn-open', 'mjn-closing');
+      button.setAttribute('aria-expanded', 'false');
+      button.removeAttribute('aria-label');
+      if (document.activeElement && (document.activeElement === button || drawer.contains(document.activeElement))) document.activeElement.blur();
+      reset();
+      drawer.getAnimations().forEach((animation) => animation.cancel());
+      drawer.removeAttribute('style');
+    }
+    addEventListener('pageshow', (e) => { if (e.persisted) shut(); });
+    addEventListener('popstate', shut);
+
     function toggle() {
       if (state === 'open' || state === 'opening') close();
       else open();
