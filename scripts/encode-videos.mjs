@@ -54,7 +54,7 @@ const PIECES = [
 const PREVIEW_SECONDS = 5;
 // Softens the point where the loop restarts.
 const loopFade = `afade=t=in:d=0.15,afade=t=out:st=${PREVIEW_SECONDS - 0.2}:d=0.2`;
-// Small looping player on the homepage (pxpush.mp4) and its fullscreen version (video.mp4).
+// Small looping player on the homepage (mini-reel.mp4) and its fullscreen version (video.mp4).
 // The file names are fixed because the compiled Nuxt bundle refers to them.
 const HERO = { file: "Badshah x jekin 0.2.mp4", from: 6, seconds: 14 };
 // Full-width loop behind the homepage title (hero-video.js), joined from whole shots.
@@ -101,7 +101,7 @@ for (const { slug, file, from, poster = from, short } of PIECES) {
 if (!previewsOnly && (!only.length || only.includes("hero"))) {
   const input = join(source, HERO.file);
   ffmpeg("-i", input, "-map", "0:v:0", "-map", "0:a:0?", "-vf", scale(1080, false), ...x264(23, 3500), ...sound, join(home, "video.mp4"));
-  ffmpeg("-ss", String(HERO.from), "-t", String(HERO.seconds), "-i", input, "-an", "-vf", scale(480, false), ...x264(25, 1200), join(home, "pxpush.mp4"));
+  ffmpeg("-ss", String(HERO.from), "-t", String(HERO.seconds), "-i", input, "-an", "-vf", scale(480, false), ...x264(25, 1200), join(home, "mini-reel.mp4"));
   console.log("  ✓ hero");
 }
 

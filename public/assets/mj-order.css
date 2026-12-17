@@ -33,29 +33,35 @@
 /* The small video follows along the bottom left of the intro only. */
 .mj-intro-wrap {
   position: relative;
+  display: flow-root; /* keeps the video's bottom margin inside */
 }
 
 #__nuxt .mj-intro-wrap .homeMiniVideo {
   position: sticky;
+  z-index: 12; /* above the strips, so it is seen leaving */
   top: auto;
   bottom: 0;
-  margin-top: calc(-1 * var(--mini-video-sticky-height));
+  /* --mj-park (mj-order.js): where it stops, level with the last buttons of the intro. */
+  margin-top: calc(-1 * (var(--mini-video-sticky-height) + var(--mj-park, 0px)));
+  margin-bottom: var(--mj-park, 0px);
   margin-left: 3vw;
   left: auto;
 }
 
 #__nuxt .mj-intro-wrap .homeMiniVideo .mini-video__button {
-  clip-path: inset(calc((1 - var(--mj-intro-in, 0)) * 100%) 0 0 0 round var(--radius)) !important;
+  clip-path: inset(calc((1 - var(--mj-intro-in, 0)) * 100%) 0 calc(var(--mj-intro-out, 0) * 100%) 0 round var(--radius)) !important;
 }
 
 #__nuxt .mj-intro-wrap .homeMiniVideo .mini-video__button video {
-  transform: scale(calc(1.18 - 0.18 * var(--mj-intro-in, 0)));
+  transform: scale(calc(1.18 - 0.18 * var(--mj-intro-in, 0) + 0.18 * var(--mj-intro-out, 0)));
 }
 
 /* Phones have no free column, so the video sits under the intro instead of over it. */
 @media (max-width: 600px) {
   .mj-intro-wrap {
-    padding-bottom: 60px;
+    /* Room under the video, so it can leave before the strips get to it. */
+    padding-bottom: 30vh;
+    padding-bottom: 30svh;
     background: var(--lightgrey);
   }
 
@@ -114,6 +120,13 @@
 /* Room between the lines, so the tails of g and y stay clear of the letters below. */
 #__nuxt .benefits__title h4 {
   line-height: 1.04;
+  font-size: 4.2vw; /* the site's h4 is 6vw, too big here */
+}
+
+@media (max-width: 600px) {
+  #__nuxt .benefits__title h4 {
+    font-size: 7.2vw;
+  }
 }
 
 /* Every title on one line: in the list they stack up with only that line showing. */
@@ -156,9 +169,9 @@
 #__nuxt .benefits__items--item:nth-child(4) { --slot: 4; }
 #__nuxt .benefits__items--item:nth-child(5) { --slot: 5; }
 
-/* Room for the last card to land before the strips start (mj-order.js: 1.35 screens). */
+/* Room for the last card to land before the strips start (timing in mj-order.js). */
 #__nuxt .benefits__items::after {
   content: "";
   display: block;
-  height: max(0px, calc(90lvh - 320px));
+  height: max(0px, calc(60lvh - 213px)); /* two thirds of the old pause, 90lvh - 320px */
 }

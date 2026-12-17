@@ -17,7 +17,7 @@
   const REEL = './img/home/reel';
   const REEL_PORTRAIT = './img/home/reel-portrait';
   const TITLE = ['Mayur Joshi.']; // one entry per line
-  const SUBTITLE = ["The night ends. The film doesn't."];
+  const SUBTITLE = ["The night ends. The vibe doesn't."];
   // Share of the hero scrolled away when the mini video starts and finishes uncovering
   // (same timing as the Film package frame).
   const MINI_FROM = 0.2, MINI_TO = 0.48;

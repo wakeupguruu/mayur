@@ -30,6 +30,7 @@
   const SIDE_LINKS = [
     { label: 'Service details', href: '/terms' },
     { label: 'Privacy', href: '/privacy' },
+    { label: 'Credits', href: '#credits' },
   ];
 
   const UP = 'translateY(-100%)';    // layer or panel hidden above the screen
@@ -42,7 +43,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   function samePage(href) {
-    if (href === '/lets-talk' && /^\/(start|pxpush-start\.html)$/.test(location.pathname)) return true; // while that page loads
+    if (href === '/lets-talk' && /^\/(start|start\.html)$/.test(location.pathname)) return true; // while that page loads
     try { return new URL(href, location.href).pathname.replace(/\/$/, '') === location.pathname.replace(/\/$/, ''); }
     catch (e) { return false; }
   }

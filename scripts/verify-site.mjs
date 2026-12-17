@@ -12,7 +12,7 @@ const fail = (msg) => {
   console.error("  ✗ " + msg);
 };
 
-const routes = { ...SITE_PAGES, "/journal/example-article": "/pxpush-journal.html" };
+const routes = { ...SITE_PAGES, "/journal/example-article": "/journal.html" };
 const assets = new Set();
 
 for (const [route, file] of Object.entries(routes)) {
@@ -21,7 +21,7 @@ for (const [route, file] of Object.entries(routes)) {
   const type = res.headers.get("content-type") ?? "";
   if (res.status !== 200) fail(`${route} → HTTP ${res.status}`);
   else if (!type.includes("text/html")) fail(`${route} → content-type ${type}`);
-  else if (!(file === "/work.html" ? html.includes("data-all-reels") : html.includes('id="__nuxt"') && html.includes("assets/pxpush-local.js"))) fail(`${route} did not serve ${file}`);
+  else if (!(file === "/work.html" ? html.includes("data-all-reels") : html.includes('id="__nuxt"') && html.includes("assets/site-local.js"))) fail(`${route} did not serve ${file}`);
   else console.log(`  ✓ ${route} → ${file}`);
   for (const [, ref] of html.matchAll(/(?:src|href|poster)="\.\/([^"#?]+)/g)) assets.add("/" + ref);
 }
@@ -38,7 +38,7 @@ console.log(`  ✓ ${ok}/${assets.size} referenced local assets resolve`);
 
 const missing = await fetch(new URL("/definitely-not-a-page", base));
 const body = await missing.text();
-if (missing.status !== 404 || !body.includes("Cut from the edit.")) fail(`404 page → HTTP ${missing.status}`);
+if (missing.status !== 404 || !body.includes("make the cut.")) fail(`404 page → HTTP ${missing.status}`);
 else console.log("  ✓ unknown routes render the React 404 page");
 
 if (failures.length) {

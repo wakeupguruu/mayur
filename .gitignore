@@ -8,3 +8,6 @@ next-env.d.ts
 
 # Dinamo trial fonts: evaluation only (EULA s8.8, s9), never commit or publish
 public/assets/fonts/dinamo-trial/
+
+.vercel
+.env*

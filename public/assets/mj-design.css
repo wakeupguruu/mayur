@@ -38,7 +38,7 @@
 }
 
 /* Hero: remove the 3D chrome monogram. Hidden here rather than cut from the
-   markup, because Nuxt owns that element. pxpush-local.js skips loading it. */
+   markup, because Nuxt owns that element. site-local.js skips loading it. */
 .home .logo3d--hero {
   display: none !important;
 }

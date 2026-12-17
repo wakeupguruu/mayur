@@ -28,17 +28,6 @@
       work.after(wrap);
       wrap.append(intro, mini);
 
-      // Uncover the small video as the intro comes up the screen.
-      const reveal = () => {
-        // On phones it sits under the text, so its own position counts there.
-        const from = innerWidth > 600 ? wrap : mini;
-        const t = (innerHeight * (innerWidth > 600 ? 0.7 : 0.95) - from.getBoundingClientRect().top) / (innerHeight * 0.35);
-        mini.style.setProperty('--mj-intro-in', Math.max(0, Math.min(1, t)).toFixed(3));
-      };
-      addEventListener('scroll', reveal, { passive: true });
-      addEventListener('resize', reveal);
-      reveal();
-
       // Strips between sections. The work section still runs the site's own into the intro; these
       // are the other three joins, with the same size, order and timing. Driven here because the
       // site drops and rebuilds its scroll animations while it loads.
@@ -63,12 +52,14 @@
           // join is on screen: first strips, then the wordmark.
           const beforeFooter = Boolean(strips.parentNode.querySelector('.benefits'));
           const each = beforeFooter ? 0.1 : EACH;
+          // The footer strips start later by the third taken off the pause (mj-order.css).
+          const start = beforeFooter ? 1.35 - Math.max(0, 0.3 - 107 / innerHeight) : 1; // screen heights
           const distance = beforeFooter
             ? innerHeight * 1.1
             : Math.min(innerHeight * 0.8, Math.max(1, innerHeight - (join - left) - 4));
           // Closed strips overlap by 3%, or the section behind shows through as hairlines.
           const last = strips.children.length - 1;
-          const time = Math.max(0, Math.min(1, (innerHeight * (beforeFooter ? 1.35 : 1) - join) / distance)) * (ONE + each * last);
+          const time = Math.max(0, Math.min(1, (innerHeight * start - join) / distance)) * (ONE + each * last);
           [...strips.children].forEach((strip, i) => {
             const t = Math.max(0, Math.min(1, (time - each * (last - i)) / ONE));
             strip.style.setProperty('--mj-strip', (1.03 * (1 - Math.pow(1 - t, beforeFooter ? 2 : 5))).toFixed(4));
@@ -78,6 +69,36 @@
       addEventListener('scroll', close, { passive: true });
       addEventListener('resize', close);
       close();
+
+      // The small video. On wide screens it uncovers, from the top edge down, as the intro's
+      // first paragraph and its arrow come onto the screen, follows to the last buttons and stays
+      // level with them. It is taken away from its bottom edge up once the strips show, and is
+      // always gone from a place before they get there. Runs after close(), which moves them.
+      const button = mini.querySelector('.mini-video__button');
+      const reveal = () => {
+        const clamp = (v) => Math.max(0, Math.min(1, v));
+        const height = innerHeight;
+        const wide = innerWidth > 600;
+        const box = wrap.getBoundingClientRect();
+        // How far above the end of the intro the buttons end.
+        const park = wide ? Math.max(0, box.bottom - intro.querySelector('.buttons').getBoundingClientRect().bottom) : 0;
+        mini.style.setProperty('--mj-park', park.toFixed(1) + 'px');
+        const video = button.getBoundingClientRect(); // its full box, whatever is clipped away
+        // On phones it sits under the text, so its own position counts there.
+        const first = wide ? intro.querySelector('[data-mj-intro-reveal="1"]').getBoundingClientRect() : video;
+        const coming = clamp((height - first.top) / (height * 0.25));
+        const risen = [...blue.children].filter((bar) => parseFloat(bar.style.getPropertyValue('--mj-strip')) > 0);
+        const reached = Math.min(Infinity, ...risen.map((bar) => bar.getBoundingClientRect().top));
+        const going = Math.max(
+          clamp((height - box.bottom) / (height * 0.3)),
+          clamp((video.bottom + 16 - reached) / Math.max(1, video.height)),
+        );
+        mini.style.setProperty('--mj-intro-in', coming.toFixed(3));
+        mini.style.setProperty('--mj-intro-out', going.toFixed(3));
+      };
+      addEventListener('scroll', reveal, { passive: true });
+      addEventListener('resize', reveal);
+      reveal();
 
       // The stacked cards leave together only if they are all the same height.
       const evenCards = () => {

@@ -1,6 +1,6 @@
 /*
  * Edit notes: a tile grows over the grid into the full note, and the strips close before the
- * footer. The tiles are in pxpush-journal.html and, the same, in _nuxt/CMp1Mc-4.js; the text of
+ * footer. The tiles are in journal.html and, the same, in _nuxt/CMp1Mc-4.js; the text of
  * the notes comes from video-editor-articles.json.
  */
 (function () {

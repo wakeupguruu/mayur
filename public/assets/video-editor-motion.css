@@ -1,6 +1,6 @@
 /* Motion uses the established typography and palette without changing layout. */
 .ve-reveal,
-.px-readable .ve-reveal{
+.site-readable .ve-reveal{
  opacity:var(--ve-opacity,1)!important;
  visibility:visible!important;
  translate:var(--ve-x,0px) var(--ve-y,0px);
@@ -23,7 +23,7 @@
 .ve-money-reel>span{display:block;height:1em;line-height:1}
 .ve-money-ready{opacity:var(--ve-price-opacity,1);translate:0 var(--ve-price-y,0px)}
 @media(prefers-reduced-motion:reduce){
- .ve-reveal,.px-readable .ve-reveal{opacity:1!important;translate:none!important;clip-path:none!important;filter:none!important}
+ .ve-reveal,.site-readable .ve-reveal{opacity:1!important;translate:none!important;clip-path:none!important;filter:none!important}
  .ve-reveal .ve-word{opacity:1!important;translate:none!important;filter:none!important}
  .ve-money-ready{opacity:1!important;translate:none!important}
  .ve-money-reel{transform:translateY(-500%)!important}

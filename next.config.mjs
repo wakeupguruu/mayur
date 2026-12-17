@@ -7,12 +7,12 @@
 export const SITE_PAGES = {
   "/": "/index.html",
   "/work": "/work.html",
-  "/about": "/pxpush-about.html",
-  "/journal": "/pxpush-journal.html",
-  "/lets-talk": "/pxpush-start.html",
-  "/start": "/pxpush-start.html", // the old address; the page changes it to /lets-talk
-  "/terms": "/pxpush-terms.html",
-  "/privacy": "/pxpush-privacy.html",
+  "/about": "/about.html",
+  "/journal": "/journal.html",
+  "/lets-talk": "/start.html",
+  "/start": "/start.html", // the old address; the page changes it to /lets-talk
+  "/terms": "/terms.html",
+  "/privacy": "/privacy.html",
 };
 
 /** @type {import('next').NextConfig} */
@@ -25,7 +25,7 @@ const nextConfig = {
         ...Object.entries(SITE_PAGES).map(([source, destination]) => ({ source, destination })),
         // Journal articles are a child route of /journal in the Nuxt router; the
         // journal document boots the app and the client router opens the article.
-        { source: "/journal/:slug", destination: "/pxpush-journal.html" },
+        { source: "/journal/:slug", destination: "/journal.html" },
       ],
     };
   },

@@ -165,5 +165,5 @@
   };
 
   // Nuxt was ready before this file had loaded: build the page now.
-  if (window.PXLocal && window.PXLocal.hydrated) window.PXLocal.mountForm();
+  if (window.SiteLocal && window.SiteLocal.hydrated) window.SiteLocal.mountForm();
 })();

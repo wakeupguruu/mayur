@@ -16,15 +16,15 @@
   if (!forced && (fromSite || location.hash)) return;
   const style = document.createElement('style');
   style.textContent = `
-    html.mj-intro header .logo { visibility: hidden; }
-    .mj-intro-screen::before { animation: none; }
-    .mj-intro-logo { position: fixed; z-index: 2147483001; overflow: visible; color: #d9d9d9; pointer-events: none; animation: mj-intro-in .4s ease-out both; }
+    html.mj-intro:not(.mj-intro-landed) header .logo { visibility: hidden; }
+    .mj-intro-logo { position: fixed; z-index: 1; overflow: visible; color: #d9d9d9; pointer-events: none; animation: mj-intro-in .4s ease-out both; }
     @keyframes mj-intro-in { from { opacity: 0; } }`;
   (document.head || root).append(style);
   root.classList.add('mj-intro');
   const screen = document.createElement('div');
   screen.className = 'mj-curtain is-on mj-intro-screen'; // the look comes from mj-curtain.js
   screen.setAttribute('aria-hidden', 'true');
+  window.MJCurtain.dress(screen);
   root.append(screen);
 
   // Ink box of the lettering, in font units (see mj-stretch.js).
@@ -88,7 +88,7 @@
     removeEventListener('keydown', skip, true);
     screen.remove();
     if (logo) logo.remove();
-    root.classList.remove('mj-intro');
+    root.classList.remove('mj-intro', 'mj-intro-landed');
     startVideo();
     // Let the last frame reach the screen before the heavy work starts.
     setTimeout(() => {
@@ -113,7 +113,7 @@
     logo.setAttribute('class', 'mj-intro-logo');
     logo.setAttribute('preserveAspectRatio', 'none');
     logo.setAttribute('aria-hidden', 'true');
-    root.append(logo);
+    screen.append(logo);
     const inkWidth = word.width - TRIM;
 
     // Draw the lettering so that its ink fills this box: longer stems, never distorted curves.
@@ -167,14 +167,16 @@
         const rEdge = centre + width / 2;
         screen.style.clipPath = `path("M0 0H${vw + 40}V${side}C${between(vw, rEdge, 0.4)} ${side} ${between(vw, rEdge, 0.7)} ${edge} ${rEdge} ${edge}H${l}C${l * 0.7} ${edge} ${l * 0.4} ${side} 0 ${side}Z")`;
       }
-      screen.style.opacity = 1 - clamp((time - 1850) / 250); // the strip left behind the logo
+      // Landed: the real logo is underneath, so the strip and this one can fade away together.
+      root.classList.toggle('mj-intro-landed', time >= 1800);
+      screen.style.opacity = 1 - clamp((time - 1850) / 250);
     }
 
     let clock = 0;
     let last = null;
     let smooth = 0;
-    let waited = 0;
     const WAIT_AT = 650; // the logo has appeared and not yet moved
+    const LATEST = 1800; // ms after the address was opened: rise by now, settled or not
     const tick = (now) => {
       if (done) return;
       // A busy page slows the animation down instead of making it jump.
@@ -182,10 +184,11 @@
       clock += Math.min(40, step);
       // Loading the videos and the 3D parts freezes the page for moments. Let that happen
       // while the logo stands still, then rise once the frames arrive on time again.
-      waited += step;
-      const started = document.readyState === 'complete' && document.body.classList.contains('loaded');
+      const started = document.body.classList.contains('loaded');
       smooth = started && step < 40 ? smooth + 1 : 0;
-      if (clock > WAIT_AT && smooth < 30 && waited < 5000) clock = WAIT_AT;
+      if (clock > WAIT_AT && smooth < 8 && performance.now() < LATEST) clock = WAIT_AT;
+      // Past the limit, skip what is left of the wait: a busy page counts the clock slowly.
+      if (performance.now() >= LATEST) clock = Math.max(clock, WAIT_AT);
       last = now;
       if (window.MJ_INTRO_AT !== undefined) clock = window.MJ_INTRO_AT; // for checking a single moment
       draw(Math.min(clock, END));

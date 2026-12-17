@@ -1,0 +1,6 @@
+# Dinamo trial fonts: their licence forbids publishing them
+public/assets/fonts/dinamo-trial/
+node_modules/
+.next/
+docs/
+.env*

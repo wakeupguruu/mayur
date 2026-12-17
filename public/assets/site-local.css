@@ -1,0 +1,23 @@
+/* Local prototype additions; source typography, palette and effects remain bound. */
+:focus-visible{outline:2px solid currentColor!important;outline-offset:5px!important}
+/* Embedded previews may capture before the original scroll lifecycle reveals copy. */
+.site-readable [data-splitting],.site-readable .splitting,.site-readable .splitting .line,.site-readable .splitting .line__inner,.site-readable .splitting .char,.site-readable .splitting .word:not([data-mj-scrub] .word),.site-readable .layout,.site-readable .marqueeText{visibility:visible!important;opacity:1!important}
+.site-readable .splitting .line__inner,.site-readable .splitting .char,.site-readable .splitting .word:not([data-mj-scrub] .word){transform:none!important}
+/* [data-mj-scrub] words are left to the scroll animation. */
+@media(prefers-reduced-motion:reduce){[data-mj-scrub] .word{opacity:1!important;transform:none!important}}
+.site-readable .homeHeroIntro>.marqueeText{position:absolute;top:10vh}
+.site-readable .marqueeText{--marquee-line-scale:1}
+.site-readable .mini-video__button video{opacity:1!important}
+/* Either renderer can mount after the flat fallback was inserted. */
+/* Home intro: light foreground maintains contrast on the requested slate field. */
+.home .section__lightgrey{--color:var(--primarycolor)}
+.home .section__lightgrey .marqueeText:after,.home .section__lightgrey .marqueeText:before{border-color:currentColor}
+.home .section__lightgrey .button:hover{color:var(--black);background-color:var(--primarycolor)}
+.home .section__lightgrey .button:focus-visible{outline-color:var(--primarycolor)}
+.home .logo3d__canvas canvas{display:block;width:100%;height:100%}
+/* Uppercase wordmark retains the previous responsive logo dimensions. */
+header .logo svg.mj-wordmark{width:clamp(154px,16vw,240px);height:auto;overflow:visible}
+.mj-wordmark path,.mj-marquee-wordmark path{fill:currentColor}
+.mj-marquee-name{display:inline-flex;align-items:center}
+.mj-marquee-wordmark{display:block;width:64vw;height:auto;flex:none;overflow:visible}
+@media(max-width:600px){header .logo svg.mj-wordmark{width:160px}.mj-marquee-wordmark{width:96vw}}

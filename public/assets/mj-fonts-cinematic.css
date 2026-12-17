@@ -3,64 +3,61 @@
    in index.html, and the swapped "01 Selected work" / "02 About the edit" labels in
    index.html and _nuxt/D51e8WyG*.js. Put these back after copying from design/home. */
 
-/* Text fonts: ABC Favorit (Dinamo) TRIAL files, for local evaluation only.
-   The trial EULA (s8.8) allows only deciding whether to buy and pitching
-   directions; the site needs a paid Dinamo web licence (WOFF2) before launch.
-   The files are git-ignored and loaded as OTF without conversion (s9).
-   This sheet loads after the site's own @font-face rules, so redefining the
-   same family names here swaps the font everywhere without touching the HTML:
-     Graphik      (body)          -> Favorit Book / Light
-     SemiSqueezed (headings)      -> Favorit Condensed Medium
-     Mono, GeistMono (labels)     -> Diatype Mono Regular */
-@font-face {
-  font-family: Graphik;
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("./fonts/dinamo-trial/ABCFavoritTrial-Book.otf") format("opentype");
-}
-
-@font-face {
-  font-family: Graphik;
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-  src: url("./fonts/dinamo-trial/ABCFavoritTrial-Light.otf") format("opentype");
-}
-
-@font-face {
-  font-family: SemiSqueezed;
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("./fonts/dinamo-trial/ABCFavoritCondensedTrial-Medium.otf") format("opentype");
-}
-
-@font-face {
-  font-family: Mono;
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("./fonts/dinamo-trial/ABCDiatypeMonoTrial-Regular.otf") format("opentype");
-}
-
-@font-face {
-  font-family: GeistMono;
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("./fonts/dinamo-trial/ABCDiatypeMonoTrial-Regular.otf") format("opentype");
-}
-
-/* Hero tagline: Arizona Flare Light (Dinamo trial). */
-@font-face {
-  font-family: "MJ Arizona";
-  font-display: swap;
-  src: url("./fonts/dinamo-trial/ABCArizonaFlareTrial-Light.otf") format("opentype");
-}
+/* Text fonts: free Fontshare fonts (ITF Free Font License), under the site's own family names.
+   This sheet loads after the site's @font-face rules, so these win before anything is fetched.
+     SemiSqueezed (headings)     -> Panchang
+     Graphik, MJ Lead (body)     -> Satoshi
+     Mono, GeistMono (labels)    -> Chillax
+   mj-fontshare.js repeats the first three so that others can be tried from the address bar. */
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:100;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:200;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:300;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:400;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:500;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:600;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:700;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:800;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"SemiSqueezed";src:url("./fonts/fontshare/panchang-600.woff2") format("woff2");font-style:normal;font-weight:900;size-adjust:54%;font-display:swap;ascent-override:93.75%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:100;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:200;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:300;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:400;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:500;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:600;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:700;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:800;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Mono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:900;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:100;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:200;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:300;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-400.woff2") format("woff2");font-style:normal;font-weight:400;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:500;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:600;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:700;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:800;size-adjust:100%;font-display:swap}
+@font-face{font-family:"GeistMono";src:url("./fonts/fontshare/chillax-600.woff2") format("woff2");font-style:normal;font-weight:900;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-400.woff2") format("woff2");font-style:normal;font-weight:100;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-400.woff2") format("woff2");font-style:normal;font-weight:200;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-400.woff2") format("woff2");font-style:normal;font-weight:300;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-400.woff2") format("woff2");font-style:normal;font-weight:400;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:500;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:600;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:700;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:800;size-adjust:100%;font-display:swap}
+@font-face{font-family:"Graphik";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:900;size-adjust:100%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:100;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:200;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:300;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:400;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:500;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:600;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:700;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:800;size-adjust:82%;font-display:swap}
+@font-face{font-family:"MJ Lead";src:url("./fonts/fontshare/satoshi-500.woff2") format("woff2");font-style:normal;font-weight:900;size-adjust:82%;font-display:swap}
 
 .mj-hero-subtitle {
-  font-family: "MJ Arizona", serif;
+  font-family: Graphik, sans-serif; /* Satoshi, as the paragraphs */
+  font-weight: 500;
   font-size: clamp(26px, 2.8vw, 56px);
   line-height: 1.1;
   letter-spacing: -0.015em;

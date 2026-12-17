@@ -1,82 +1,203 @@
-.page {
-  min-height: 100vh;
-  padding: 6vw 3vw;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 2vw;
+@font-face {
+  font-family: "MJ Title";
+  src: url("/assets/fonts/Westgate-Bold.woff2") format("woff2");
+  font-display: swap;
 }
 
-.label {
-  margin: 0;
-  font-family: Mono, monospace;
-  font-size: 14px;
+@font-face {
+  font-family: "MJ Digits";
+  src: url("/assets/fonts/fontshare/panchang-600.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MJ Body";
+  src: url("/assets/fonts/fontshare/satoshi-500.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MJ Label";
+  src: url("/assets/fonts/fontshare/chillax-400.woff2") format("woff2");
+  font-display: swap;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.4vh, 28px);
+  /* out of sight until the page-change screen is up, so it does not flash first */
+  animation: appear 0s 0.6s both;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0 3vw 4vh;
+  font-family: "MJ Body", sans-serif;
+  text-align: center;
+}
+
+/* The screen lines and darkened corners of the rest of the site. */
+.page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, 0.18) 3px 4px);
+  box-shadow: inset 0 0 14vw rgba(0, 0, 0, 0.75);
+}
+
+/* The logo sits where it does on every page: centred, on the Menu button's line. */
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: calc(max(3.35vw, 34px) * 2);
+  font-family: "MJ Label", sans-serif;
+  font-size: 13px;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+}
+
+.name {
+  grid-column: 2;
+}
+
+.code {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  color: #d9d9d9;
+  font-family: "MJ Title", sans-serif;
+  font-size: clamp(44px, 4.3vw, 86px);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* White numbers on a black sheet, multiplied over the film: it shows only inside them. */
+.screen {
+  position: relative;
+  isolation: isolate;
+  mix-blend-mode: lighten; /* the black around the numbers lets the page through */
+  width: min(1100px, 100%);
+  height: min(46vh, 40vw);
+  overflow: hidden;
+}
+
+.reel {
+  position: absolute;
+  inset: 0; /* without it the centred text of the page starts the film half way across */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.5) saturate(1.2);
+}
+
+.number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #fff;
+  font-family: "MJ Digits", sans-serif;
+  font-size: min(36vh, 28vw);
+  line-height: 1;
+  mix-blend-mode: multiply;
+}
+
+/* The darkest frames would leave the numbers invisible, so a faint outline stays. */
+.screen::after {
+  content: "404";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  font-family: "MJ Digits", sans-serif;
+  font-size: min(36vh, 28vw);
+  line-height: 1;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
 }
 
 .title {
-  margin: 0;
-  font-family: SemiSqueezed, sans-serif;
-  font-weight: 400;
-  font-size: 12.5vw;
-  letter-spacing: -0.5vw;
-  line-height: 0.9;
+  margin: 2.4vh 0 0;
   color: #d9d9d9;
+  font-family: "MJ Title", sans-serif;
+  font-size: clamp(34px, 5.2vw, 76px);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 .copy {
-  margin: 0;
-  max-width: 40ch;
-  font-size: 18px;
+  margin: 12px 0 0;
+  font-size: clamp(16px, 1.4vw, 20px);
   line-height: 1.4;
 }
 
-.nav {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+.back {
+  display: inline-flex;
+  gap: 40px;
+  margin-top: 22px;
+  padding: 14px 4px;
   border-top: var(--border);
-  margin-top: 2vw;
-}
-
-.link {
-  display: flex;
-  justify-content: space-between;
-  padding: 1.2vw 0.8vw;
-  color: inherit;
+  border-bottom: var(--border);
+  color: #d9d9d9;
+  font-family: "MJ Label", sans-serif;
   text-decoration: none;
-  font-family: Mono, monospace;
-  font-size: 14px;
   text-transform: uppercase;
-  border-right: var(--border);
-  transition: background 0.2s, color 0.2s;
 }
 
-.link:last-child {
-  border-right: 0;
-}
-
-.link:hover,
-.link:focus-visible {
+.back:hover,
+.back:focus-visible {
   background: var(--primarycolor);
   color: var(--black);
   outline: none;
 }
 
-@media screen and (max-width: 600px) {
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 600px) {
   .page {
-    padding: 60px 16px;
-    gap: 16px;
+    padding: 0 20px 4vh;
   }
-  .title {
-    font-size: 20vw;
+
+  .code {
+    display: none;
   }
-  .nav {
-    grid-template-columns: 1fr;
+
+  .screen {
+    height: 30svh;
   }
-  .link {
-    padding: 16px 0;
-    border-right: 0;
-    border-bottom: var(--border);
+
+  .number,
+  .screen::after {
+    font-size: 25vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    display: none;
+  }
+
+  .screen {
+    background: url("/img/home/reel.webp") center / cover;
   }
 }

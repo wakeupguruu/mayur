@@ -1,7 +1,7 @@
 /*
  * Font trial with Fontshare fonts: one for titles, one for paragraphs, one for small text.
  * Try others from the address bar, for example  ?title=chillax&para=satoshi&small=satoshi
- * The choice is remembered. ?fonts=off brings back the previous fonts, ?fonts=on returns here.
+ * The choice is remembered. ?fonts=off leaves the set in mj-fonts-cinematic.css, ?fonts=on returns here.
  */
 (function () {
   'use strict';
