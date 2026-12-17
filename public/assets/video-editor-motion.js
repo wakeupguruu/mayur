@@ -88,7 +88,9 @@
     const animation=gsap.timeline({paused:true});let refs=[];
     if(mode==='words'){
      const fragment=document.createDocumentFragment(),words=[];
-     for(const token of (element.textContent.match(/\S+|\s+/g)||[])){
+     const lines=element.querySelectorAll('.line');
+     const copy=lines.length?Array.from(lines,line=>line.textContent.trim()).join(' '):element.textContent;
+     for(const token of (copy.match(/\S+|\s+/g)||[])){
       if(/^\s+$/.test(token))fragment.appendChild(document.createTextNode(token));
       else{const word=document.createElement('span');word.className='ve-word';word.textContent=token;words.push(word);fragment.appendChild(word);}
      }
