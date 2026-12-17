@@ -166,9 +166,11 @@
   ['scroll', 'wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown'].forEach((type) =>
     addEventListener(type, wake, { passive: true, capture: true }));
 
-  addEventListener('load', () => {
+  const loaded = () => {
     wake();
     new MutationObserver(rescan).observe(document.body, { childList: true, subtree: true });
     rescan();
-  });
+  };
+  // this file may arrive after the page has loaded
+  if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded);
 })();

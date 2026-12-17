@@ -129,9 +129,11 @@
       privacy.after(a);
     });
   }
-  addEventListener('load', () => {
+  const loaded = () => {
     // after the site has taken over the page, which would otherwise undo the addition
     setTimeout(() => { addButton(); new MutationObserver(addButton).observe(document.body, { childList: true, subtree: true }); }, 600);
     if (location.hash === '#credits') show();
-  });
+  };
+  // this file may arrive after the page has loaded
+  if (document.readyState === 'complete') loaded(); else addEventListener('load', loaded);
 })();

@@ -120,7 +120,7 @@
     reveal();
   }
 
-  // A button that leads to the Let's talk form: remember its words, so mj-start.js can fill the
+  // A button that leads to the Let's talk form: remember its words, so the form can fill the
   // form to match. localStorage, because some of these open in a new tab.
   const note = (e) => {
     const link = e.target.closest && e.target.closest('a[href]');

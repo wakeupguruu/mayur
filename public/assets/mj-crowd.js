@@ -244,7 +244,7 @@
     new ResizeObserver(layout).observe(crowd);
     // A change of height alone (a phone turning, or settling after it opens) counts too.
     addEventListener('resize', layout);
-    addEventListener('load', layout);
+    if (document.readyState !== 'complete') addEventListener('load', layout); else layout();
     setTimeout(layout, 1500);
     document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.mj-crowd button')) show(null); });
 
@@ -298,6 +298,7 @@
       if (size !== lastSize) {
         lastSize = size;
         // The page got longer or shorter: every scroll animation must measure again.
+        if (window.SiteOwn) return; // React pages have none
         clearTimeout(refresh);
         refresh = setTimeout(() => import(new URL('./_nuxt/OS4hgONa.js', document.baseURI).href).then(({ S }) => S.refresh()).catch(() => {}), 150);
       }
