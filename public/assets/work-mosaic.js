@@ -69,9 +69,11 @@
   wide:['h|v','hh|v|v','v|hh|v'],
   narrow:['h','v|v','h','v|v','h','v|hh'],
  };
- // /work has many more vertical films. Its wide-screen rows are written out in full so that the
+ // /work has many more vertical films. Its rows are written out in full so that the
  // 12 wide and 20 vertical films end together; revisit them when films are added or removed.
  const ALL_WIDE=['h|v','hh|q|v','v|hh|v','h|v|v','v|q|hh','hh|v|v','h|v|v','h|v'];
+ // The same for phones: two of the vertical groups hold four films, so only four are left for the end.
+ const ALL_NARROW=['h','v|v','h','v|v','v|v','h','v|hh','h','v|v','h','v|v','v|v','h','v|hh','h','v|v','h','v|v','v|v'];
  const NARROW=700;
  const ratioOf=item=>item.ratio||(item.format==='v'?9/16:16/9);
 
@@ -136,7 +138,7 @@
   const grid=root.querySelector('.wm__grid'),W=grid.clientWidth;
   if(!W)return;
   const gap=parseFloat(getComputedStyle(grid).getPropertyValue('column-gap'))||0;
-  const patterns=W>NARROW?(ALL?ALL_WIDE:PATTERNS.wide):PATTERNS.narrow;
+  const patterns=W>NARROW?(ALL?ALL_WIDE:PATTERNS.wide):(ALL?ALL_NARROW:PATTERNS.narrow);
   const queue={h:[],v:[]};
   [...grid.children].forEach(tile=>queue[tile.dataset.format].push({tile,ratio:ratioOf(ITEMS[tile.dataset.index])}));
   const count=(p,f)=>p.split(f).length-1;
