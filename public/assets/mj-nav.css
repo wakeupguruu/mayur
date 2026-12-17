@@ -450,7 +450,8 @@ header .logo svg.mj-wordmark {
 
   .mjn__side-bottom {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, auto); /* all three on one row, or Credits drops off the drawer */
+    justify-content: space-between;
     gap: 16px;
     width: 100%;
   }
