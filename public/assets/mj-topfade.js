@@ -73,6 +73,7 @@
   }
 
   function update() {
+    if (document.documentElement.classList.contains('mj-intro')) return; // nothing to fade behind the opening
     frame = 0;
     const logo = document.querySelector('header .logo');
     if (!logo) return;
