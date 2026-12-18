@@ -219,6 +219,7 @@ html, body { margin: 0; min-height: 100%; background: #1a1a1a; color: var(--prim
 <script src="/assets/mj-nav.js" data-mode="button" defer></script>
 <script src="/assets/mj-404.js" defer></script>
 <script src="/assets/mj-credits.js" defer></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
 <main class="page">

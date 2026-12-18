@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { siteMetadata, siteViewport } from "../_site/Document";
 
 export const metadata = siteMetadata;
@@ -21,7 +22,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <noscript><style>{".wm__shutter{display:none!important}"}</style></noscript>
         <script src="/assets/mj-fontshare.js" defer />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>{children}<SpeedInsights /></body>
     </html>
   );
 }

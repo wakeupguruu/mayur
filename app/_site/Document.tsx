@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./site.css";
 
 export const siteMetadata: Metadata = {
@@ -50,7 +51,7 @@ export function Document({ bodyClass, styles = [], own = [], head, plain = true,
         <script src="/assets/mj-fontshare.js" defer />
         <script src="/assets/mj-title-strip.js" defer />
       </head>
-      <body className={bodyClass} suppressHydrationWarning>{children}</body>
+      <body className={bodyClass} suppressHydrationWarning>{children}<SpeedInsights /></body>
     </html>
   );
 }
