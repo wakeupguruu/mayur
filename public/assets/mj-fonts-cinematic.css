@@ -79,3 +79,12 @@
 .cursor {
   display: none !important;
 }
+
+/* Every link is set in the face of the footer links ("Mono" is Chillax here, mj-fontshare.js; the
+   404 page knows the same file as "MJ Label"). Not the drawn logo, nor the Journal tiles, which
+   are whole cards with titles of their own. */
+body a:not(.logo, .name, .mj-tile),
+body a:not(.logo, .name, .mj-tile) * {
+  font-family: Mono, "MJ Label", monospace !important;
+  font-weight: 400 !important;
+}
