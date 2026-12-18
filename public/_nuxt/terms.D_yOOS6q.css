@@ -1,1 +1,0 @@
-.pricing-grid{border-collapse:collapse;display:grid;font-size:80%;grid-template-columns:1fr 1fr 2fr;margin:.5vw 0 4vw}@media screen and (max-width:600px){.pricing-grid{margin-bottom:40px}}.pricing-grid .cell{border:1px solid hsla(0,0%,100%,.2);padding:.5vw;text-align:left}.pricing-grid .cell .header{font-weight:700}

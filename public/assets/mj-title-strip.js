@@ -2,13 +2,11 @@
 (function () {
   'use strict';
   const NARROW = 0.68; // width of the title lettering; the height is untouched
-  let gsap = null;
 
   const strips = () => [...document.querySelectorAll('.marqueeText')];
 
   function narrow(strip) {
     if (strip.querySelector('.mj-marquee-wordmark')) return; // drawn to fit already
-    const track = strip.querySelector('.marqueeText__track');
     const titles = strip.querySelectorAll('.marqueeText__title');
     titles.forEach((title) => {
       const dot = title.querySelector('.marqueeText__symbol');
@@ -21,14 +19,6 @@
       title.style.transformOrigin = '0 50%';
       title.style.marginRight = (-(1 - NARROW) * title.offsetWidth) + 'px'; // close the gap left behind
     });
-    // The site measured how far to move before looping; correct it if the titles have changed since.
-    const width = titles[0] && titles[0].getBoundingClientRect().width;
-    const tween = gsap && track && gsap.getTweensOf(track)[0];
-    if (tween && width && typeof tween.vars.x === 'number' && Math.abs(tween.vars.x + width) > 1) {
-      tween.duration(tween.duration() * width / -tween.vars.x);
-      tween.vars.x = -width;
-      tween.invalidate().restart();
-    }
   }
 
   // Put the capitals and the dot halfway between the two lines.
@@ -65,7 +55,7 @@
 
   function start() {
     update();
-    // The site rebuilds the titles as it starts. Placing them again straight away, before the
+    // The titles can be drawn again after this runs. Placing them again straight away, before the
     // screen is drawn, means they are never seen out of place.
     new MutationObserver((changes) => {
       if (changes.some((change) => change.target.closest && change.target.closest('.marqueeText'))) update();
@@ -73,13 +63,7 @@
     document.fonts.ready.then(update);
     document.fonts.addEventListener('loadingdone', update);
     addEventListener('resize', update);
-    addEventListener('load', () => {
-      update();
-      if (window.SiteOwn) return; // React pages: no Nuxt runtime to ask
-      import(new URL('./_nuxt/OS4hgONa.js', document.baseURI).href)
-        .then((runtime) => { gsap = runtime.g; update(); setTimeout(update, 2500); })
-        .catch(() => {}); // Work page: no site runtime, no titles
-    });
+    addEventListener('load', update);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
   else start();

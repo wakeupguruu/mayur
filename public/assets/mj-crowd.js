@@ -273,8 +273,6 @@
     stack.before(title);
     const SQUAT = -0.25; // starts shorter than normal; the letters allow up to -0.29
     let max = 0.5;
-    let lastSize = '';
-    let refresh = 0;
     let runway = 0; // clear black above the wordmark (mj-crowd.css)
     const tallScreen = () => {
       const probe = document.createElement('div');
@@ -293,15 +291,7 @@
       const phone = innerWidth <= 600;
       max = Math.max(0, Math.min(phone ? 4 : 1.1, ((phone ? tallScreen() : innerHeight) - below - 84) / em - 0.71));
       big.frame(max);
-      const size = String(Math.round(title.offsetHeight));
       update();
-      if (size !== lastSize) {
-        lastSize = size;
-        // The page got longer or shorter: every scroll animation must measure again.
-        if (window.SiteOwn) return; // React pages have none
-        clearTimeout(refresh);
-        refresh = setTimeout(() => import(new URL('./_nuxt/OS4hgONa.js', document.baseURI).href).then(({ S }) => S.refresh()).catch(() => {}), 150);
-      }
     };
     const update = () => {
       const top = footer.getBoundingClientRect().top + runway;
