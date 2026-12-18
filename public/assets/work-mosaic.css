@@ -17,7 +17,7 @@
  color:inherit;opacity:.7;
 }
 .wm__head span:last-child{opacity:.55}
-/* Tiles are placed by layout() in work-mosaic.js, each in the exact shape of its video. */
+/* Tiles are placed by app/_site/work/arrange.ts, each in the exact shape of its video. */
 .wm__grid{position:relative;column-gap:var(--wm-gap)}
 .wm__tile{
  position:absolute;overflow:hidden;
@@ -106,7 +106,7 @@
 }
 .wm-box.is-open{background:rgba(10,10,10,.92)}
 .wm-box:not(.is-open){pointer-events:none}
-/* The player itself travels from the tile (see fly() in work-mosaic.js); the rest fades in around it. */
+/* The player itself travels from the tile (see fly() in app/_site/work/Lightbox.tsx); the rest fades in around it. */
 .wm-box__bar,.wm-box__close,.wm-box .wm-rc{transition:opacity .3s .25s}
 .wm-box:not(.is-open) :is(.wm-box__bar,.wm-box__close,.wm-rc){opacity:0;transition-delay:0s}
 .wm-box.is-flying .wm-pl__ui{opacity:0}
@@ -222,4 +222,12 @@
 @media (prefers-reduced-motion:reduce){
  .wm-pl__ui{transition:none}
  .wm-pl.is-loading .wm-pl__now{animation:none}
+}
+
+/* Where each tile goes is written on it (app/_site/work/arrange.ts): wide screens, then phones. */
+.wm__tile { left: var(--l); top: var(--t); width: var(--w); height: var(--h); }
+.wm__grid { height: var(--h); }
+@container (max-width: 700px) {
+  .wm__tile { left: var(--nl); top: var(--nt); width: var(--nw); height: var(--nh); }
+  .wm__grid { height: var(--nh); }
 }

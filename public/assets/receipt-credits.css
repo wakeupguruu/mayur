@@ -1,4 +1,4 @@
-/* Receipt credits (receipt-credits.js): a quiet credits slip beside the lightbox player.
+/* Receipt credits (app/_site/work/Receipt.tsx): a quiet credits slip beside the lightbox player.
    Same type and greys as the mosaic's timecode and tags. Prints once, then stays still. */
 .wm-rc{
  --rc-w:clamp(200px,15vw,240px);

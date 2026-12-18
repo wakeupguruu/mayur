@@ -38,7 +38,7 @@
 
   function hydrated() {
     // Other pages: the site's own footer has started once it has copied its wordmark.
-    if (!document.body.classList.contains('home')) return document.querySelector('.footer__logo--trail, .footer.mj-footer');
+    if (window.SiteOwn || !document.body.classList.contains('home')) return document.querySelector('.footer__logo--trail, .footer.mj-footer');
     const el = document.querySelector('.homeMiniVideo');
     return el && ('_vei' in el || Object.getOwnPropertySymbols(el).some((s) => s.description === '_vei'));
   }

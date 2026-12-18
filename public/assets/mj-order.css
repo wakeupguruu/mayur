@@ -1,5 +1,5 @@
 /* Homepage order: hero, brand names, selected work, intro, then the rest.
-   mj-order.js moves the intro (with the small video) below the work section. */
+   Used by app/(home). */
 
 /* Brand names come straight after the hero, above the work heading. */
 #homeworks {
@@ -41,7 +41,7 @@
   z-index: 12; /* above the strips, so it is seen leaving */
   top: auto;
   bottom: 0;
-  /* --mj-park (mj-order.js): where it stops, level with the last buttons of the intro. */
+  /* --mj-park (app/_site/home/HomeMotion.tsx): where it stops, level with the last buttons of the intro. */
   margin-top: calc(-1 * (var(--mini-video-sticky-height) + var(--mj-park, 0px)));
   margin-bottom: var(--mj-park, 0px);
   margin-left: 3vw;
@@ -79,14 +79,14 @@
 }
 
 /* Removed from the homepage: Editing packages, Film package, and the link to them.
-   mj-order.js also stops their scroll animations. */
+   */
 #__nuxt section:has(#pricing),
 #__nuxt section:has(.branding__imageStack),
 #__nuxt a[href$="#pricing"] {
   display: none !important;
 }
 
-/* Strips between sections: mj-order.js sets how far each one has closed. */
+/* Strips between sections: mj-strips.js sets how far each one has closed. */
 #__nuxt .mj-strips {
   z-index: 11;
   /* Full-width bars. The site sets this per element while loading, and misses ours if they come later. */
@@ -169,7 +169,7 @@
 #__nuxt .benefits__items--item:nth-child(4) { --slot: 4; }
 #__nuxt .benefits__items--item:nth-child(5) { --slot: 5; }
 
-/* Room for the last card to land before the strips start (timing in mj-order.js). */
+/* Room for the last card to land before the strips start (timing in app/_site/site.css). */
 #__nuxt .benefits__items::after {
   content: "";
   display: block;

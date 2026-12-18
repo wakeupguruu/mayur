@@ -15,6 +15,10 @@ const WIDE = ["h|v", "hh|q|v", "v|hh|v", "h|v|v", "v|q|hh", "hh|v|v", "h|v|v", "
 /** Phones: two of the vertical groups hold four films, so only four are left for the end. */
 const NARROW = ["h", "v|v", "h", "v|v", "v|v", "h", "v|hh", "h", "v|v", "h", "v|v", "v|v", "h", "v|hh", "h", "v|v", "h", "v|v", "v|v"];
 
+/** The homepage's ten. */
+const SELECTED_WIDE = ["h|v", "hh|v|v", "v|hh|v"];
+const SELECTED_NARROW = ["h", "v|v", "h", "v|v", "h", "v|hh"];
+
 /** [share of the width, number of gaps] */
 type Length = readonly [number, number];
 const add = (a: Length, b: Length): Length => [a[0] + b[0], a[1] + b[1]];
@@ -68,5 +72,8 @@ function arrange(films: Film[], patterns: string[], perRow: number) {
   return { boxes, height: css(add(top, [0, -1])) };
 }
 
-export const wide = (films: Film[]) => arrange(films, WIDE, 4);
-export const narrow = (films: Film[]) => arrange(films, NARROW, 2);
+/** Every film (/work), or the ten picked for the homepage. */
+export const layouts = (films: Film[], selected?: boolean) => ({
+  wide: arrange(films, selected ? SELECTED_WIDE : WIDE, 4),
+  narrow: arrange(films, selected ? SELECTED_NARROW : NARROW, 2),
+});

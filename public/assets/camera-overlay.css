@@ -1,4 +1,4 @@
-/* Camera overlay (camera-overlay.js): a viewfinder drawn over a work tile while its
+/* Camera overlay (app/_site/work/Tile.tsx): a viewfinder drawn over a work tile while its
    preview plays. Hidden while idle. Sits above the footage and scanlines (z-index 1)
    and below the entrance shutter (z-index 3). */
 .wm-cam{

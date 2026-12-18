@@ -3,7 +3,6 @@
 //   - every local asset referenced by those documents resolves
 //   - unknown routes get the 404 page
 // Usage: node scripts/verify-site.mjs [baseUrl]   (default http://localhost:3000)
-import { SITE_PAGES } from "../next.config.mjs";
 
 const base = process.argv[2] ?? process.env.BASE_URL ?? "http://localhost:3000";
 const failures = [];
@@ -13,7 +12,7 @@ const fail = (msg) => {
 };
 
 // null: a React page under app/, not a file in public/
-const routes = { ...SITE_PAGES, "/journal": null, "/journal/find-the-moment": null, "/lets-talk": null, "/terms": null, "/privacy": null, "/about": null, "/work": null };
+const routes = { "/": null, "/journal": null, "/journal/find-the-moment": null, "/lets-talk": null, "/terms": null, "/privacy": null, "/about": null, "/work": null };
 const assets = new Set();
 
 for (const [route, file] of Object.entries(routes)) {

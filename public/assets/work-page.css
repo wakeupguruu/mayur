@@ -8,11 +8,3 @@ header{position:fixed;top:0;left:0;width:100%;z-index:21}
 header .logo{position:absolute;top:max(3.35vw,34px);left:50%;translate:-50% -50%;color:#f3f3f3}
 header .logo svg{display:block;height:auto}
 @media(max-width:600px){header .logo{top:clamp(32px,9.5vw,37px)}}
-
-/* Where each tile goes is written on it (app/_site/work/arrange.ts): wide screens, then phones. */
-.wm__tile { left: var(--l); top: var(--t); width: var(--w); height: var(--h); }
-.wm__grid { height: var(--h); }
-@container (max-width: 700px) {
-  .wm__tile { left: var(--nl); top: var(--nt); width: var(--nw); height: var(--nh); }
-  .wm__grid { height: var(--nh); }
-}

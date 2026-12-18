@@ -10,13 +10,13 @@
 //   <slug>-preview.mp4  short loop with sound, for hovering a mosaic tile
 //   <slug>.webp         poster
 // To add a piece: add a line here, run the script, then add it to WORK in
-// public/assets/work-mosaic.js.
+// app/_site/work/films.ts.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 // from = where the preview loop starts, in seconds. poster = time of the still (default: from).
-// After re-encoding a piece, raise VERSION in work-mosaic.js so browsers fetch the new files.
+// After re-encoding a piece, raise VERSION in films.ts so browsers fetch the new files.
 const PIECES = [
   { slug: "shreya-ghoshal", file: "Shreya Ghoshal Concert 04 4k.mp4", from: 23, poster: 27.25 },
   { slug: "badshah", file: "Badshah Reel 0.3.mp4", from: 28 },
@@ -57,7 +57,7 @@ const loopFade = `afade=t=in:d=0.15,afade=t=out:st=${PREVIEW_SECONDS - 0.2}:d=0.
 // Small looping player on the homepage (mini-reel.mp4) and its fullscreen version (video.mp4).
 // The file names are fixed because the compiled Nuxt bundle refers to them.
 const HERO = { file: "Badshah x jekin 0.2.mp4", from: 6, seconds: 14 };
-// Full-width loop behind the homepage title (hero-video.js), joined from whole shots.
+// Full-width loop behind the homepage title (app/_site/home/Hero.tsx), joined from whole shots.
 // Kept in its original 4:3: the page fills the screen with it, so wide screens trim the top and
 // bottom, and phones use the full height.
 const BACKGROUND = {

@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { narrow, wide } from "./arrange";
-import { films } from "./films";
+import { layouts } from "./arrange";
+import { films as all } from "./films";
 import { Lightbox, type Opened } from "./Lightbox";
 import { Tile } from "./Tile";
 
@@ -23,8 +23,9 @@ function snapshot(tile: HTMLElement) {
 }
 
 /** The grid of films: hover to play, click to watch in full. */
-export function Mosaic() {
-  const layout = useMemo(() => ({ wide: wide(films), narrow: narrow(films) }), []);
+export function Mosaic({ selected }: { selected?: boolean }) {
+  const films = useMemo(() => (selected ? all.slice(0, 10) : all), [selected]);
+  const layout = useMemo(() => layouts(films, selected), [films, selected]);
   const root = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState<{ index: number; sound: boolean } | null>(null);
   const [arrived, setArrived] = useState<Record<number, number>>({});
@@ -79,7 +80,7 @@ export function Mosaic() {
   return (
     <div className="wm is-armed" ref={root}>
       <div className="wm__head">
-        <span>All work · {films.length} pieces</span>
+        <span>{selected ? "Selected work" : "All work"} · {films.length} pieces</span>
         <span>Hover to play · Click to watch in full</span>
       </div>
       <div className="wm__body">
@@ -95,6 +96,7 @@ export function Mosaic() {
               sound={playing?.index === i && playing.sound}
               arrived={arrived[i]}
               away={opened?.index === i}
+              early={!selected}
               onPlay={play}
               onStop={stop}
               onOpen={open}
@@ -102,6 +104,7 @@ export function Mosaic() {
           ))}
         </div>
       </div>
+      {selected && <a className="wm__all" href="/work">See all work →</a>}
       {opened && <Lightbox {...opened} onClosed={closed} />}
     </div>
   );

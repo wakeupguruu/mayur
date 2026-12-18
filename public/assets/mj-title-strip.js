@@ -4,11 +4,10 @@
   const NARROW = 0.68; // width of the title lettering; the height is untouched
   let gsap = null;
 
-  // The hero is a different design, and the drawn wordmark already fits.
-  const strips = () => [...document.querySelectorAll('.marqueeText')]
-    .filter((strip) => !strip.closest('.homeHeroIntro') && !strip.querySelector('.mj-marquee-wordmark'));
+  const strips = () => [...document.querySelectorAll('.marqueeText')];
 
   function narrow(strip) {
+    if (strip.querySelector('.mj-marquee-wordmark')) return; // drawn to fit already
     const track = strip.querySelector('.marqueeText__track');
     const titles = strip.querySelectorAll('.marqueeText__title');
     titles.forEach((title) => {
@@ -40,13 +39,16 @@
     if (!(bottom > top)) return;
     const middle = (top + bottom) / 2 + 1; // the lines are 2px thick
     strip.querySelectorAll('.marqueeText__name, .marqueeText__symbol').forEach((el) => {
-      if (el.querySelector('svg')) return;
       el.style.transform = 'none';
       // The box around the letters themselves; the element around them is laid out differently.
-      const letters = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
-      if (!letters) return;
-      const range = document.createRange();
-      range.selectNodeContents(letters);
+      // A drawn name is its own box.
+      let range = el.querySelector('svg');
+      if (!range) {
+        const letters = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
+        if (!letters) return;
+        range = document.createRange();
+        range.selectNodeContents(letters);
+      }
       // The letters slide in when the page opens: measure where they will rest, not where they are.
       const moving = [...el.querySelectorAll('.line__inner, .line')].map((part) => [part, part.style.transform]);
       moving.forEach(([part]) => { part.style.transform = 'none'; });

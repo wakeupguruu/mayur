@@ -1,6 +1,6 @@
 /*
  * The strips that close over a section as the next one comes up, for the pages other than the
- * homepage (which has its own in mj-order.js; keep the timing the same).
+ * homepage, which uses app/_site/Strips.tsx.
  *
  *   const update = MJStrips(overlays, slowOverlays); // call update() on scroll and resize
  *   const overlay = MJStrips.make();                  // an overlay with its ten bars

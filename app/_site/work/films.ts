@@ -18,8 +18,7 @@ export type Film = {
 /** Raise after replacing files in public/img/work, so browsers drop their saved copies. */
 const VERSION = 4;
 
-/* Every film, in rough reading order. The homepage still keeps its own copy of this list in
-   public/assets/work-mosaic.js until it is a React page too: change both. */
+/* Every film, in rough reading order. The first ten are the ones on the homepage. */
 const list: Film[] = [
   {title:'Shreya Ghoshal live',client:'Shreya Ghoshal',kind:'Concert',role:'Edit',format:'h',featured:true,duration:118.125,preview:'/img/work/shreya-ghoshal-preview.mp4',poster:'/img/work/shreya-ghoshal.webp',full:'/img/work/shreya-ghoshal.mp4'},
   {title:'Badshah live',client:'Badshah',kind:'Concert',role:'Edit',format:'v',duration:54.04,preview:'/img/work/badshah-preview.mp4',poster:'/img/work/badshah.webp',full:'/img/work/badshah.mp4'},

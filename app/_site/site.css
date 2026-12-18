@@ -136,3 +136,27 @@ body { timeline-scope: --footer; }
       entry-crossing calc(100% - min(35vh, max(0px, 560px - 100vh)) + 110vh * (var(--after) * .1 + .5) / 1.4);
   }
 }
+
+/* ---------- Homepage ---------- */
+/* "hidden" would make the hero a scroller of its own, and the strips would not see the page move. */
+.home section .banner__hero { overflow: clip; }
+/* The lines of the moving title belong to it from the start, before anything has run. */
+.home .marqueeText { position: relative; }
+/* The small film goes on down past the last button before it is cut away, from its bottom edge
+   up: this is the room it needs, so that even its top edge is below the button when it goes
+   (app/_site/home/HomeMotion.tsx). Phones have it under the text already. */
+@media (min-width: 601px) {
+  .home #intro .buttons { margin-bottom: 15vw; }
+}
+.home .ab-word { font-kerning: none; }
+.home #intro .hover_effect { opacity: 1; } /* site-base hides these until something brings them in */
+.home [data-scrub^="random"] { perspective: 1000px; }
+.home [data-scrub^="random"] .ab-word { transform-origin: 50% 100%; }
+/* The strips before the footer start a little later here (a third taken off the pause, mj-order.css). */
+@supports (animation-timeline: view()) {
+  .home .site-joins--footer > div {
+    animation-range:
+      entry-crossing calc(100% - min(35vh, 5vh + 107px) + 110vh * var(--after) * .1 / 1.4)
+      entry-crossing calc(100% - min(35vh, 5vh + 107px) + 110vh * (var(--after) * .1 + .5) / 1.4);
+  }
+}

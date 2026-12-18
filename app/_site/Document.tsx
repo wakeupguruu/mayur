@@ -17,11 +17,20 @@ const after = [
 ];
 const last = ["/assets/mj-fonts-cinematic.css", "/assets/mj-title-strip.css"];
 
-type Props = { bodyClass: string; styles?: string[]; own?: string[]; children: ReactNode };
+type Props = {
+  bodyClass: string;
+  styles?: string[];
+  own?: string[];
+  /** scripts that have to run before anything is drawn */
+  head?: ReactNode;
+  /** false leaves out mj-pages.css, which is for the pages other than the homepage */
+  plain?: boolean;
+  children: ReactNode;
+};
 
 /** The <html> of a page. `styles` go with the built styles, `own` with the page's own. */
-export function Document({ bodyClass, styles = [], own = [], children }: Props) {
-  const sheets = [...before, ...styles, "/_nuxt/Footer.MRJrKAf5.css", ...after, ...own, ...last];
+export function Document({ bodyClass, styles = [], own = [], head, plain = true, children }: Props) {
+  const sheets = [...before, ...styles, "/_nuxt/Footer.MRJrKAf5.css", ...after.filter((href) => plain || !href.endsWith("mj-pages.css")), ...own, ...last];
   return (
     // The shared scripts add classes and attributes of their own to these elements.
     <html lang="en" suppressHydrationWarning>
@@ -29,6 +38,7 @@ export function Document({ bodyClass, styles = [], own = [], children }: Props) 
         {/* The change-of-page animation and Back button have to run before anything is drawn. */}
         <script src="/assets/mj-curtain.js" />
         <script src="/assets/mj-back.js" />
+        {head}
         <script dangerouslySetInnerHTML={{ __html: "window.SiteOwn = true" }} />
         {sheets.map((href) => <link key={href} rel="stylesheet" href={href} />)}
         <link rel="preload" href="/assets/fonts/Westgate-Bold.woff2" as="font" type="font/woff2" crossOrigin="" />

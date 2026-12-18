@@ -1,7 +1,4 @@
-/* Fonts and hero styling that the fonts branch adds on top of design/home.
-   The other additions are mj-order.css and mj-order.js (section order), their tags
-   in index.html, and the swapped "01 Selected work" / "02 About the edit" labels in
-   index.html and _nuxt/D51e8WyG*.js. Put these back after copying from design/home. */
+/* Fonts and hero styling that the fonts branch adds on top of design/home. */
 
 /* Text fonts: free Fontshare fonts (ITF Free Font License), under the site's own family names.
    This sheet loads after the site's @font-face rules, so these win before anything is fetched.
