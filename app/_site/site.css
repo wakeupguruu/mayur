@@ -141,7 +141,7 @@ body { timeline-scope: --footer; }
 /* "hidden" would make the hero a scroller of its own, and the strips would not see the page move. */
 .home section .banner__hero { overflow: clip; }
 /* The lines of the moving title belong to it from the start, before anything has run. */
-.home .marqueeText { position: relative; }
+.home .marqueeText { position: relative; top: 0; } /* the site gives it a top, for the pages that move it */
 /* The small film goes on down past the last button before it is cut away, from its bottom edge
    up: this is the room it needs, so that even its top edge is below the button when it goes
    (app/_site/home/HomeMotion.tsx). Phones have it under the text already. */
