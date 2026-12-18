@@ -131,7 +131,7 @@ html, body { margin: 0; min-height: 100%; background: #1a1a1a; color: var(--prim
   background: #000;
   color: #fff;
   font-family: "MJ Digits", sans-serif;
-  font-size: min(36vh, 28vw);
+  font-size: min(36vh, 26vw, 300px);
   line-height: 1;
   mix-blend-mode: multiply;
 }
@@ -145,7 +145,7 @@ html, body { margin: 0; min-height: 100%; background: #1a1a1a; color: var(--prim
   place-items: center;
   color: transparent;
   font-family: "MJ Digits", sans-serif;
-  font-size: min(36vh, 28vw);
+  font-size: min(36vh, 26vw, 300px);
   line-height: 1;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
 }
