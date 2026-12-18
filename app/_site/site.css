@@ -160,3 +160,23 @@ body { timeline-scope: --footer; }
       entry-crossing calc(100% - min(35vh, 5vh + 107px) + 110vh * (var(--after) * .1 + .5) / 1.4);
   }
 }
+
+/* The title strips: only the first copy is a real heading, the rest are boxes. These are the
+   rules h1.lead gave them (site-base.css), so every copy looks the same whatever its tag. */
+.marqueeText .marqueeText__track .marqueeText__title.lead {
+  margin: 0;
+  font-family: SemiSqueezed, sans-serif;
+  font-weight: 400;
+  font-size: 12vw;
+  letter-spacing: -0.1vw;
+}
+.marqueeText .marqueeText__track .marqueeText__title.lead .line__inner { padding-bottom: 1.5vw; position: relative; top: 1vw; }
+@media screen and (max-width: 600px) {
+  .marqueeText .marqueeText__track .marqueeText__title.lead { font-size: 20vw; }
+}
+
+/* Words for search engines and screen readers that the design already says another way. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}

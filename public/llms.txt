@@ -1,0 +1,15 @@
+# Mayur Joshi (Mayur Graphixer)
+
+> Mayur Joshi is a video editor who cuts concert films, event aftermovies, brand reels and social videos. He picks the moments, cuts to the beat, and works on sound and colour. Enquiries are sent as a WhatsApp message from the form on the Let's talk page.
+
+## Pages
+- [Home](https://mayurgraphixer.com/): selected work and how Mayur edits
+- [All work](https://mayurgraphixer.com/work): every film and reel, with runtimes (concerts, events, brand reels)
+- [About](https://mayurgraphixer.com/about): how a cut is built, and answers to common questions
+- [Journal](https://mayurgraphixer.com/journal): short notes on editing concerts, events and reels
+- [Let's talk](https://mayurgraphixer.com/lets-talk): tell Mayur about the video you need and get a plan and a quote
+- [Service details](https://mayurgraphixer.com/terms): scope, review rounds, delivery
+- [Privacy](https://mayurgraphixer.com/privacy): what happens to details typed in the form
+
+## Sitemap
+https://mayurgraphixer.com/sitemap.xml

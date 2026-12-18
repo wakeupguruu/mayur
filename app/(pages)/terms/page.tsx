@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "../../_site/LegalPage";
 import { pageMetadata } from "../../_site/metadata";
 
-export const metadata: Metadata = pageMetadata("/terms", "Service details, Mayur Joshi", "What to discuss before an edit, including the brief, scope, review rounds, file delivery and project agreement.");
+export const metadata: Metadata = pageMetadata("/terms", "Service Details & Terms | Mayur Joshi", "What to discuss before an edit, including the brief, scope, review rounds, file delivery and project agreement.", { image: "/img/og/legal.jpg" });
 
 export default function TermsPage() {
   return (

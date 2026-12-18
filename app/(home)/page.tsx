@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Chrome } from "../_site/Chrome";
 import { Effects } from "../_site/Effects";
 import { Footer, siteLinks } from "../_site/Footer";
+import { JsonLd } from "../_site/JsonLd";
 import { stripName } from "../_site/home/art";
 import { Brands } from "../_site/home/Brands";
 import { HeroVideo } from "../_site/home/Hero";
@@ -10,13 +11,15 @@ import { Marquee } from "../_site/Marquee";
 import { MiniVideo } from "../_site/home/MiniVideo";
 import { SelectedWork } from "../_site/home/SelectedWork";
 import { pageMetadata } from "../_site/metadata";
+import { entities, ref, videoObject } from "../_site/seo";
 import { Strips } from "../_site/Strips";
+import { films } from "../_site/work/films";
 import { Words } from "../_site/Words";
 
-const TITLE = "Mayur Joshi, Video editor";
-const DESCRIPTION = "Video editing for creators, brands and teams. From raw footage to a thoughtful final cut, with care for story, pacing, sound and colour.";
+const TITLE = "Mayur Joshi | Video Editor for Concerts, Events & Brand Reels";
+const DESCRIPTION = "Video editor Mayur Joshi (Mayur Graphixer) cuts concert films, event aftermovies and brand reels for Shreya Ghoshal, Badshah, BMW and more. See the work.";
 
-export const metadata: Metadata = pageMetadata("/", TITLE, DESCRIPTION);
+export const metadata: Metadata = pageMetadata("/", TITLE, DESCRIPTION, { alt: "Mayur Joshi, video editor: video that holds your attention" });
 
 const scripts = ["site-local", "mj-crowd", "mj-strips", "mj-pointer", "mj-nav", "mj-credits", "mj-topfade"];
 
@@ -36,9 +39,24 @@ const together = [
   ["Room to change", "Some months call for a single film. Others need a run of social cuts. We can plan the work around your release schedule and adjust the brief as your needs change.", "Person in an open field with pages in the air"],
 ];
 
+const featured = films.filter((film) => film.featured || films.indexOf(film) < 10);
+
+const graph = [
+  ...entities(),
+  {
+    "@type": "WebPage", "@id": "https://mayurgraphixer.com/#webpage", url: "https://mayurgraphixer.com/", name: TITLE, description: DESCRIPTION,
+    isPartOf: ref.site, about: ref.person, primaryImageOfPage: { "@type": "ImageObject", url: "https://mayurgraphixer.com/img/og/index.jpg", width: 1200, height: 630 },
+  },
+  {
+    "@type": "ItemList", name: "Selected work by Mayur Joshi",
+    itemListElement: featured.map((film, i) => ({ "@type": "ListItem", position: i + 1, item: videoObject(film, "/work") })),
+  },
+];
+
 export default function HomePage() {
   return (
     <Chrome>
+      <JsonLd graph={graph} />
       <div className="homeHeroIntro">
         <h1 className="home__name">Video That Holds Your Attention</h1>
         <section className="section no__p">
@@ -58,6 +76,7 @@ export default function HomePage() {
       <section className="section section__grey no__pt homeworksSection">
         <div className="topOverlay topOverlay__section" />
         <div className="homeworks" id="homeworks">
+          <h2 className="sr-only">Selected work: concert films, event aftermovies and brand reels</h2>
           <div className="layout">
             <div className="layout__third" />
             <div className="layout__second">
@@ -84,7 +103,8 @@ export default function HomePage() {
         <section className="section section__lightgrey no__pt">
           <div className="topOverlay topOverlay__section" />
           <div className="intro" id="intro">
-            <Marquee title="Mayur Graphixer" art={stripName} scrub="wipe clear" />
+            <h2 className="sr-only">About Mayur Joshi, video editor</h2>
+            <Marquee title="Mayur Graphixer" art={stripName} scrub="wipe clear" level={0} />
             <div className="layout">
               <div className="layout__third monospace"><span data-scrub="random"><Words text="02 About the edit" /></span></div>
               <div className="layout__second" data-scrub="read">
@@ -105,6 +125,7 @@ export default function HomePage() {
       <section className="section section__blue no__pt">
         <div className="topOverlay topOverlay__section" />
         <div className="benefits">
+          <h2 className="sr-only">Working together: clear scope, clear schedule, one place for everything</h2>
           <div className="benefits__title layout">
             <div className="layout__third monospace"><span className="block" data-scrub="random-long" data-reveal="rise"><Words text="03 Working together" /></span></div>
             <div className="layout__second">

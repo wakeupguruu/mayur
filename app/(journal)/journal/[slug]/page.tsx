@@ -12,7 +12,7 @@ export const generateStaticParams = () => notes.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const note = notes.find((n) => n.slug === slug);
-  return note ? pageMetadata(note.href, `${note.title} · Mayur Joshi`, note.excerpt) : {};
+  return note ? pageMetadata(note.href, `${note.title} | Mayur Joshi`, note.excerpt, { image: note.photo, size: [1280, 720], type: "article", alt: note.title, keywords: note.keywords }) : {};
 }
 
 /** The same page, with this note already open. */

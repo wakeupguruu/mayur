@@ -4,12 +4,15 @@ import { Accordion } from "../../_site/Accordion";
 import { Chrome } from "../../_site/Chrome";
 import { Effects } from "../../_site/Effects";
 import { Footer, siteLinks } from "../../_site/Footer";
+import { JsonLd } from "../../_site/JsonLd";
 import { Marquee } from "../../_site/Marquee";
+import { faqs } from "../../_site/faqs";
 import { pageMetadata } from "../../_site/metadata";
+import { breadcrumb, entities, ref } from "../../_site/seo";
 import { Strips } from "../../_site/Strips";
 import { Words } from "../../_site/Words";
 
-export const metadata: Metadata = pageMetadata("/about", "About Mayur Joshi: how the edits are made", "Meet Mayur Joshi, a video editor of concert videos, event recaps and brand reels. How the edits are made and answers to common questions.");
+export const metadata: Metadata = pageMetadata("/about", "About Mayur Joshi | Concert & Event Video Editor", "Meet Mayur Joshi, a video editor of concert films, event recaps and brand reels. How a cut is built, from the moment to the beat, sound and colour, plus common questions.", { image: "/img/og/about.jpg" });
 
 const scripts = ["site-local", "mj-stretch", "mj-crowd", "mj-strips", "mj-pointer", "mj-nav", "mj-credits", "mj-topfade"];
 
@@ -36,9 +39,25 @@ const chapters = [
   },
 ];
 
+const graph = [
+  ...entities(),
+  breadcrumb(["About", "/about"]),
+  {
+    "@type": "AboutPage", "@id": "https://mayurgraphixer.com/about#page", url: "https://mayurgraphixer.com/about",
+    name: "About Mayur Joshi", isPartOf: ref.site, about: ref.person, mainEntity: ref.person,
+  },
+  {
+    "@type": "FAQPage", "@id": "https://mayurgraphixer.com/about#faq", url: "https://mayurgraphixer.com/about",
+    mainEntity: faqs.flatMap((group) => group.items).map(([question, answer]) => ({
+      "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
+
 export default function AboutPage() {
   return (
     <Chrome>
+      <JsonLd graph={graph} />
       <section className="section section__grey about__intro">
         <div className="layout">
           <div className="layout__third monospace"><span>01 Behind the timeline</span></div>
@@ -58,7 +77,7 @@ export default function AboutPage() {
 
       <section className="section section__blue no__pt team">
         <div className="topOverlay topOverlay__section" />
-        <Marquee title="Inside the edit" scrub="wipe away" />
+        <Marquee title="Inside the edit" scrub="wipe away" level={2} />
         <div className="layout team__intro">
           <div className="layout__third" />
           <div className="layout__second">
@@ -103,7 +122,7 @@ export default function AboutPage() {
       <div className="faqs">
         <section className="section no__p">
           <div className="topOverlay topOverlay__section" />
-          <Marquee title="A few useful answers" scrub="wipe away" />
+          <Marquee title="A few useful answers" scrub="wipe away" level={2} />
         </section>
         <Accordion />
         <Strips join="footer" />

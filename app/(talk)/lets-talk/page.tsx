@@ -5,13 +5,16 @@ import { Footer, type FooterLink } from "../../_site/Footer";
 import { Marquee } from "../../_site/Marquee";
 import { pageMetadata } from "../../_site/metadata";
 import { Strips } from "../../_site/Strips";
+import { JsonLd } from "../../_site/JsonLd";
+import { abs, breadcrumb, entities, ref } from "../../_site/seo";
 import { TalkForm } from "../../_site/TalkForm";
 import { TalkStage } from "../../_site/TalkStage";
 
 export const metadata: Metadata = pageMetadata(
   "/lets-talk",
-  "Talk to Mayur Joshi",
-  "Draft a video editing brief with your idea, audience, footage and delivery needs.",
+  "Hire a Video Editor: Get a Quote | Mayur Joshi",
+  "Tell Mayur Joshi about the video you need: concert, event or brand reel. Share your idea, footage and deadline and get a plan and a quote on WhatsApp.",
+  { image: "/img/og/lets-talk.jpg" },
 );
 
 const scripts = ["site-local", "mj-stretch", "mj-crowd", "mj-strips", "mj-nav", "mj-credits", "mj-topfade"];
@@ -25,9 +28,19 @@ const links: FooterLink[] = [
   { label: "Privacy", href: "/privacy" },
 ];
 
+const graph = [
+  ...entities(),
+  breadcrumb(["Let’s talk", "/lets-talk"]),
+  {
+    "@type": "ContactPage", "@id": abs("/lets-talk") + "#page", url: abs("/lets-talk"), name: "Talk to Mayur Joshi about your video",
+    isPartOf: ref.site, about: ref.business,
+  },
+];
+
 export default function LetsTalkPage() {
   return (
     <Chrome>
+      <JsonLd graph={graph} />
       <TalkStage after={<Footer className="mj-footer" links={links} />}>
         <Marquee title="Let’s talk" />
         <div className="layout mj-talk__body">

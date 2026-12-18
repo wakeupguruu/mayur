@@ -4,7 +4,12 @@ import "./site.css";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL("https://mayurgraphixer.com"),
-  icons: { icon: "/favicon.png" },
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon.png", type: "image/png", sizes: "512x512" }],
+    apple: "/apple-touch-icon.png",
+  },
+  applicationName: "Mayur Joshi",
+  referrer: "origin-when-cross-origin",
 };
 
 export const siteViewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1a1a1a" };

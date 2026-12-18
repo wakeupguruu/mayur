@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage } from "../../_site/LegalPage";
 import { pageMetadata } from "../../_site/metadata";
 
-export const metadata: Metadata = pageMetadata("/privacy", "Privacy, Mayur Joshi", "What happens to the details you type in the enquiry form, and what this website stores.");
+export const metadata: Metadata = pageMetadata("/privacy", "Privacy | Mayur Joshi", "What happens to the details you type in the enquiry form, and what this website stores.", { image: "/img/og/legal.jpg" });
 
 export default function PrivacyPage() {
   return (
