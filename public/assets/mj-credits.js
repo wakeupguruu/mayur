@@ -8,7 +8,7 @@
   // [heading, [name, line, link]...]; line may also be a list of [text, link]
   const ROLL = [
     ['Films and edits', ['Mayur Joshi']],
-    ['Website designed and built by', ['Guru Vyas', [['guruvyas.vercel.app', 'https://guruvyas.vercel.app'], ['Instagram @guruthlesss', 'https://www.instagram.com/guruthlesss/']]]],
+    ['Website designed and built by', ['Guru Vyas', [['guruvyas.vercel.app', 'https://guruvyas.vercel.app'], ['Instagram @guruthlesss', 'https://www.instagram.com/guruthlesss/'], ['vyasguruwork@gmail.com', 'mailto:vyasguruwork@gmail.com']]]],
     ['With inspiration from', ['PXPush', 'pxpush.com', 'https://pxpush.com']],
     ['Logo lettering', ['Westgate Bold', 'Giang Nguyen, Behalf Studio / Republish · SIL Open Font License']],
     ['Titles', ['Panchang', 'Indian Type Foundry · Fontshare', FONTS + 'panchang']],
@@ -66,7 +66,7 @@
         if (!line) return;
         (Array.isArray(line) ? line : [[line, link]]).forEach(([text, href]) => {
           const p = make('p', href ? '' : text, part);
-          if (href) Object.assign(make('a', text, p), { href, target: '_blank', rel: 'noopener' });
+          if (href) Object.assign(make('a', text, p), href.startsWith('mailto:') ? { href } : { href, target: '_blank', rel: 'noopener' });
         });
       });
     });

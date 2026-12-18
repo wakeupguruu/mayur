@@ -46,7 +46,7 @@ const list: Film[] = [
   {title:'Bastian Club',client:'Bastian',kind:'Event',role:'Edit',format:'v',duration:35.875,preview:'/img/work/beach-club-preview.mp4',poster:'/img/work/beach-club.webp',full:'/img/work/beach-club.mp4'},
   {title:'Disha Patani IPL BTS',client:'Disha Patani',kind:'Event',role:'Edit',format:'v',duration:39.833,preview:'/img/work/rehearsal-preview.mp4',poster:'/img/work/rehearsal.webp',full:'/img/work/rehearsal.mp4'},
   {title:'Rohit Zinjurke',client:'Rohit Zinjurke',kind:'Reel',role:'Edit',format:'v',duration:28.375,preview:'/img/work/rohit-preview.mp4',poster:'/img/work/rohit.webp',full:'/img/work/rohit.mp4'},
-  {title:'Shameless Money',client:'Shameless Money',kind:'Brand',role:'Edit',format:'h',duration:45.417,preview:'/img/work/tov-preview.mp4',poster:'/img/work/tov.webp',full:'/img/work/tov.mp4'},
+  {title:'Shameless Mani',client:'Shameless Mani',kind:'Brand',role:'Edit',format:'h',duration:45.417,preview:'/img/work/tov-preview.mp4',poster:'/img/work/tov.webp',full:'/img/work/tov.mp4'},
   {title:'Paul',client:'Paul',kind:'Reel',role:'Edit',format:'v',duration:52.333,preview:'/img/work/paul-preview.mp4',poster:'/img/work/paul.webp',full:'/img/work/paul.mp4'},
   {title:'Purva reel',client:'Purva',kind:'Reel',role:'Edit',format:'v',duration:44.083,preview:'/img/work/purva-reel-preview.mp4',poster:'/img/work/purva-reel.webp',full:'/img/work/purva-reel.mp4'},
   {title:'itel brand reel',client:'itel',kind:'Reel',role:'Edit',format:'v',duration:32.0,preview:'/img/work/phone-reel-3-preview.mp4',poster:'/img/work/phone-reel-3.webp',full:'/img/work/phone-reel-3.mp4'},
