@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { Box } from "./arrange";
-import type { Film } from "./films";
+import { altOf, type Film } from "./films";
 import { setText, timecode } from "./timecode";
 
 const SLATS = 6;
@@ -114,7 +114,7 @@ export function Tile({ film, index, wide, narrow, playing, sound, arrived, away,
     >
       <div className="wm__media">
         {/* the first films are on screen at once: fetch their pictures first */}
-        <img src={film.poster} alt="" loading={early && index < 5 ? "eager" : "lazy"} fetchPriority={early && index < 3 ? "high" : undefined} decoding="async" />
+        <img src={film.poster} alt={altOf(film)} loading={early && index < 5 ? "eager" : "lazy"} fetchPriority={early && index < 3 ? "high" : undefined} decoding="async" />
         <video ref={video} muted loop playsInline preload="none" aria-hidden="true" onError={() => { if (playing) onStop(index); }} />
       </div>
       <div className="wm__tc"><span className="wm__dot" /><span className="wm__time" ref={time}>{timecode(film.duration)}</span></div>

@@ -62,3 +62,8 @@ export const films: Film[] = list.map((film) => ({
 }));
 
 export const ratioOf = (film: Film) => film.ratio ?? (film.format === "v" ? 9 / 16 : 16 / 9);
+
+const EDIT: Record<string, string> = { Concert: "concert video edit", Event: "event video edit", Brand: "brand reel edit" };
+
+/** Picture text for search engines and screen readers: "B Praak live, concert video edit by Mayur Joshi". */
+export const altOf = (film: Film) => `${film.title}, ${EDIT[film.kind] ?? "video edit"} by Mayur Joshi`;

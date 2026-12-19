@@ -7,7 +7,7 @@ export const siteLinks = (path: string): FooterLink[] => [
   { label: "Ask for a showreel", href: "/lets-talk", newTab: true },
   { label: "Discuss a project", href: "/lets-talk", newTab: true },
   { label: "Share your brief", href: "/lets-talk", newTab: true },
-  { label: "Talk to Mayur", href: "/lets-talk", title: "Send us an email" },
+  { label: "Talk to me", href: "/lets-talk", title: "Send us an email" },
   { label: "Service details", href: "/terms", current: path === "/terms" },
   { label: "Privacy", href: "/privacy", current: path === "/privacy" },
 ];
