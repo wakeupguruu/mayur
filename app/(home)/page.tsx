@@ -88,7 +88,7 @@ export default function HomePage() {
           <div className="layout">
             <div className="layout__third monospace opacity__50"><span data-scrub="random"><Words text="01 Selected work" /></span></div>
             <div className="layout__second" data-scrub="read">
-              <p className="lead lead__indent last"><Words text="Brand films, interviews, social cuts and videos for YouTube. Different formats, with the same care for the story. I shape the footage, sound and pacing around what your video needs to say." /></p>
+              <p className="lead lead__indent last"><Words text="Concerts, music videos, brand films, interviews, social cuts and videos for YouTube. Different formats, with the same care for the story. I shape the footage, sound and pacing around what your video needs to say." /></p>
             </div>
           </div>
           <div className="homeworks__showcaseHold">

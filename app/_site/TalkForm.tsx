@@ -89,13 +89,13 @@ export function TalkForm() {
         </div>
       </fieldset>
       <Field n={2} name="name" label="Your name">
-        <input id="talk-name" name="name" autoComplete="name" required />
+        <input id="talk-name" name="name" autoComplete="name" placeholder="Rahul Sharma" required />
       </Field>
       <Field n={3} name="email" label="Email (optional)">
-        <input id="talk-email" name="email" type="email" autoComplete="email" />
+        <input id="talk-email" name="email" type="email" autoComplete="email" placeholder="rahul@example.com" />
       </Field>
       <Field n={4} name="when" label="When do you need it? (optional)">
-        <input id="talk-when" name="when" autoComplete="off" />
+        <input id="talk-when" name="when" autoComplete="off" placeholder="By Friday, or 20 January" />
       </Field>
       <Field n={5} name="about" label="About the video">
         <textarea id="talk-about" name="about" rows={3} required onInput={(e) => grow(e.currentTarget)}
