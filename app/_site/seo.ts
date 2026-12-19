@@ -5,8 +5,8 @@ export const SITE = "https://mayurgraphixer.com";
 export const NAME = "Mayur Joshi";
 export const BRAND = "Mayur Graphixer";
 export const ROLE = "Video editor";
-/** The date the films were put on this site: VideoObject needs an upload date. */
-export const PUBLISHED = "2026-11-18";
+/** When the films were put on this site. Google wants a time and a time zone here, not just a date. */
+export const PUBLISHED = "2026-11-18T12:00:00+05:30";
 export const INSTAGRAM = "https://www.instagram.com/mayur_graphixer/";
 export const INDEXNOW_KEY = "ef05fc3e1a5ce1cfba9fcdb2d3dfd68b";
 export const WHATSAPP_URL = "https://wa.me/919978580156";
